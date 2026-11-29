@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>המדריך שלי לבתי קפה, מאפיות ועגלות קפה</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            surface: '#FFFFFF',
+            espresso: '#2C1E16',
+            roast: '#8C4A27',
+            roastLight: '#F3E7DF',
+            sage: '#3D6B52',
+            sageLight: '#E5EFE9',
+            gold: '#D49A35',
+            goldLight: '#FBF3E4',
+            sand: '#EAE3D9',
+          },
+          fontFamily: {
+            heading: ['Rubik', 'sans-serif'],
+            body: ['Assistant', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Assistant', sans-serif;
+      background-color: #FAF7F2;
+      color: #2C1E16;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Rubik', sans-serif;
+    }
+    /* Hide scrollbars on horizontal filter rows while keeping smooth touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso min-h-screen pb-28">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-sand shadow-xs">
+    <div class="max-w-3xl mx-auto px-4 pt-3.5 pb-2.5">
+      <!-- Title & Counters -->
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-espresso leading-tight tracking-tight">
+            ☕ המדריך שלי לבתי קפה ומאפיות
+          </h1>
+          <div class="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm font-semibold">
+            <span id="totalBadge" class="inline-flex items-center gap-1 bg-roastLight text-roast px-2.5 py-0.5 rounded-full">
+              133 מקומות במאגר
+            </span>
+            <span id="visitedBadge" class="inline-flex items-center gap-1 bg-sageLight text-sage px-2.5 py-0.5 rounded-full">
+              ✓ 0 ביקרתי
+            </span>
+            <span id="favBadge" class="inline-flex items-center gap-1 bg-goldLight text-amber-800 px-2.5 py-0.5 rounded-full">
+              ⭐ 0 מועדפים
+            </span>
+          </div>
+        </div>
+
+        <!-- Randomizer & Backup Actions -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="randomBtn"
+            type="button"
+            title="הגרל מקום אקראי"
+            class="bg-roast hover:bg-espresso text-white font-heading font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1"
+          >
+            <span>🎲</span>
+            <span>תגריל לי</span>
+          </button>
+          <button
+            id="backupBtn"
+            type="button"
+            title="גיבוי ושחזור JSON"
+            class="bg-surface border border-sand hover:bg-sand/40 text-espresso text-xs sm:text-sm px-2.5 py-2 rounded-xl transition active:scale-95"
+          >
+            💾
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative mb-2.5">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="חפש שם, עיר, יישוב, שכונה, שעות או הערות..."
+          class="w-full bg-surface border border-sand focus:border-roast focus:ring-2 focus:ring-roast/20 rounded-xl py-2.5 pr-10 pl-9 text-sm sm:text-base text-espresso placeholder:text-espresso/45 outline-none transition"
+        />
+        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-espresso/50 pointer-events-none">🔍</span>
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-sand/70 text-espresso text-xs flex items-center justify-center"
+          aria-label="נקה חיפוש"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Row 1: Main Regions -->
+      <div id="regionPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
+
+      <!-- Dynamic Sub-Regions Row -->
+      <div id="subRegionPills" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 pb-0.5"></div>
+
+      <!-- Row 2: Category & Status Filters -->
+      <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5 pb-0.5"></div>
+    </div>
+  </header>
+
+  <!-- Main Content List -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+    <!-- Active Filter Summary Bar -->
+    <div class="flex items-center justify-between text-xs sm:text-sm text-espresso/75 mb-3 px-0.5">
+      <span id="showingCountText" class="font-semibold">מציג 133 מקומות</span>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="hidden text-roast font-bold underline underline-offset-2"
+      >
+        אפס סינון
+      </button>
+    </div>
+
+    <!-- Cards Container -->
+    <div id="placesList" class="grid grid-cols-1 gap-3"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-surface border border-sand rounded-2xl p-8 text-center mt-4 shadow-xs">
+      <div class="text-4xl mb-2">🥐</div>
+      <h3 class="font-heading font-bold text-lg text-espresso mb-1">לא נמצאו מקומות תואמים</h3>
+      <p class="text-sm text-espresso/70 mb-4">נסה לשנות את מילות החיפוש או לנקות את הסינון הפעיל.</p>
+      <button
+        id="emptyResetBtn"
+        type="button"
+        class="bg-roast text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-xl shadow-xs active:scale-95 transition"
+      >
+        הצג את כל 133 המקומות
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Add Button -->
+  <div class="fixed bottom-5 inset-x-0 z-30 pointer-events-none">
+    <div class="max-w-3xl mx-auto px-4 flex justify-center sm:justify-end">
+      <button
+        id="openAddModalBtn"
+        type="button"
+        class="pointer-events-auto bg-espresso hover:bg-roast text-white font-heading font-bold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-espresso/25 flex items-center gap-2 transition active:scale-95"
+      >
+        <span class="text-lg leading-none">+</span>
+        <span>הוסף מקום חדש</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
+  ></div>
+
+  <!-- Add / Edit Place Modal -->
+  <div id="placeModal" class="fixed inset-0 z-40 hidden bg-espresso/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modalTitle" class="font-heading font-extrabold text-xl text-espresso">הוספת מקום חדש</h2>
+        <button id="closePlaceModalBtn" type="button" class="w-9 h-9 rounded-full bg-cream text-espresso flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <form id="placeForm" class="space-y-3.5">
+        <input type="hidden" id="editPlaceId" />
+
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">שם המקום *</label>
+          <input
+            id="fieldName"
+            type="text"
+            required
+            placeholder="לדוגמה: קפה נחת / עגלת קפה..."
+            class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">אזור ראשי *</label>
+            <select id="fieldRegion" class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3 py-2.5 text-sm outline-none">
+              <option value="תל אביב">תל אביב</option>
+              <option value="פרדס חנה והסביבה">פרדס חנה והסביבה</option>
+              <option value="חיפה">חיפה</option>
+              <option value="צפון">צפון</option>
+              <option value="ירושלים והרי יהודה">ירושלים והרי יהודה</option>
+              <option value="דרום וים המלח">דרום וים המלח</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">תת-אזור (אופציונלי)</label>
+            <input
+              id="fieldSubRegion"
+              type="text"
+              placeholder="לדוגמה: חוף כרמל / עמק יזרעאל / הרי יהודה"
+              class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2.5 text-sm outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">כתובת / יישוב / שכונה</label>
+          <input
+            id="fieldAddress"
+            type="text"
+            placeholder="לדוגמה: שינקין 28, תל אביב"
+            class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">שעות פעילות</label>
+          <input
+            id="fieldHours"
+            type="text"
+            placeholder="לדוגמה: א'-ה' 08:00-16:00, ו' עד 14:00"
+            class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1.5">תגיות</label>
+          <div class="flex flex-wrap gap-2" id="modalTagsContainer">
+            <label class="cursor-pointer">
+              <input type="checkbox" value="שבת" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-goldLight peer-checked:border-gold peer-checked:text-amber-900">☀️ פתוח בשבת</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="מאפייה" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-roastLight peer-checked:border-roast peer-checked:text-roast">🥐 מאפייה</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="עגלת קפה" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-sageLight peer-checked:border-sage peer-checked:text-sage">🚐 עגלת קפה</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="ספיישלטי" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-espresso peer-checked:border-espresso peer-checked:text-white">☕ ספיישלטי</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="חדש" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-purple-100 peer-checked:border-purple-400 peer-checked:text-purple-900">✨ חדש</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">הערות והמלצות</label>
+          <textarea
+            id="fieldNotes"
+            rows="2"
+            placeholder="מה מומלץ להזמין, אווירה, כשרות, טבעוני/ללא גלוטן..."
+            class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2 text-sm outline-none"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center gap-4 pt-1">
+          <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+            <input id="fieldFav" type="checkbox" class="w-4 h-4 accent-gold rounded" />
+            <span>⭐ מועדף</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+            <input id="fieldVisited" type="checkbox" class="w-4 h-4 accent-sage rounded" />
+            <span>✓ ביקרתי</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button
+            type="submit"
+            class="flex-1 bg-roast hover:bg-espresso text-white font-heading font-bold py-3 rounded-xl shadow-sm transition active:scale-95"
+          >
+            שמור מקום
+          </button>
+          <button
+            id="cancelPlaceModalBtn"
+            type="button"
+            class="px-5 py-3 rounded-xl bg-cream border border-sand font-semibold text-sm text-espresso"
+          >
+            ביטול
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Randomizer Result Modal -->
+  <div id="randomModal" class="fixed inset-0 z-40 hidden bg-espresso/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-surface w-full max-w-md rounded-3xl p-6 shadow-2xl text-center">
+      <div class="text-4xl mb-2">🎲</div>
+      <div class="text-xs font-bold text-roast uppercase tracking-wide mb-1">ההגרלה בחרה עבורך:</div>
+      <h3 id="randomName" class="font-heading font-extrabold text-2xl text-espresso mb-1"></h3>
+      <p id="randomLocation" class="text-sm font-semibold text-espresso/75 mb-2"></p>
+      <p id="randomNotes" class="text-xs sm:text-sm text-espresso/70 bg-cream rounded-xl p-3 mb-4"></p>
+      <div class="flex items-center gap-2">
+        <a
+          id="randomWazeLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-heading font-bold py-3 rounded-xl shadow-xs flex items-center justify-center gap-1.5"
+        >
+          <span>🚗</span>
+          <span>נווט ב-Waze</span>
+        </a>
+        <button
+          id="rerollBtn"
+          type="button"
+          class="px-4 py-3 rounded-xl bg-roastLight text-roast font-heading font-bold text-sm"
+        >
+          הגרל שוב 🎲
+        </button>
+        <button
+          id="closeRandomModalBtn"
+          type="button"
+          class="px-4 py-3 rounded-xl bg-cream border border-sand font-semibold text-sm"
+        >
+          סגור
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Export-Import Modal -->
+  <div id="backupModal" class="fixed inset-0 z-40 hidden bg-espresso/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-heading font-extrabold text-lg text-espresso">💾 גיבוי ושחזור נתונים (JSON)</h2>
+        <button id="closeBackupModalBtn" type="button" class="w-8 h-8 rounded-full bg-cream text-espresso flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-espresso/75 mb-3">
+        כאן תוכל לייצא את כל המקומות, המועדפים והסימונים שלך לקובץ גיבוי או להדביק קובץ גיבוי קיים.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mb-3">
+        <button
+          id="downloadJsonBtn"
+          type="button"
+          class="flex-1 bg-roast text-white font-heading font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl"
+        >
+          ⬇️ הורד קובץ גיבוי
+        </button>
+        <button
+          id="copyJsonBtn"
+          type="button"
+          class="flex-1 bg-cream border border-sand text-espresso font-heading font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl"
+        >
+          📋 העתק JSON
+        </button>
+      </div>
+
+      <textarea
+        id="backupTextarea"
+        rows="6"
+        dir="ltr"
+        class="w-full bg-cream border border-sand rounded-xl p-3 text-xs font-mono text-espresso mb-3 outline-none"
+      ></textarea>
+
+      <div class="flex items-center justify-between gap-2">
+        <button
+          id="importJsonBtn"
+          type="button"
+          class="flex-1 bg-sage text-white font-heading font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl"
+        >
+          ⬆️ טען ושחזר מהטקסט למעלה
+        </button>
+        <button
+          id="resetDefaultsBtn"
+          type="button"
+          class="bg-red-50 border border-red-200 text-red-700 font-semibold text-xs py-2.5 px-3 rounded-xl"
+        >
+          איפוס לברירת מחדל
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'gadi_coffee_guide_v10_clean';
+
+    // Full dataset of all 133 unique places across Israel
+    const INITIAL_PLACES = [
+      // ================= TEL AVIV (45) =================
+      { id: 'tlv-1', name: 'P.O.C Cafe', region: 'תל אביב', subRegion: 'דרום / שוק לוינסקי', address: 'כפר גלעדי 48, שוק לוינסקי, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'קפה ספיישלטי מעולה בשוק לוינסקי, פתוח בשבת.', fav: false, visited: false },
+      { id: 'tlv-2', name: 'קופי קלאב (Coffee Club)', region: 'תל אביב', subRegion: 'פלורנטין / לילינבלום', address: 'פלורנטין / לילינבלום, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'קפה מוקפד ואווירה תל אביבית בשבת.', fav: false, visited: false },
+      { id: 'tlv-3', name: 'HOC (House of Coffee)', region: 'תל אביב', subRegion: 'כרם התימנים', address: 'התבור 2, כרם התימנים, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'מקדש קפה ספיישלטי בכרם, חליטות מיוחדות וקפה קר.', fav: false, visited: false },
+      { id: 'tlv-4', name: 'קפה 38', region: 'תל אביב', subRegion: 'לב העיר', address: 'הירקון 38 / אלנבי, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'בית קפה שכונתי חדש, פתוח בשבת.', fav: false, visited: false },
+      { id: 'tlv-5', name: 'טימוטי (Timothy)', region: 'תל אביב', subRegion: 'רוטשילד', address: 'שדרות רוטשילד, תל אביב', hours: '', tags: ['שבת'], notes: 'קפה קלוי במקום לאורך השדרה, פתוח בשבת.', fav: false, visited: false },
+      { id: 'tlv-6', name: '6 במאי', region: 'תל אביב', subRegion: 'כיכר דיזנגוף', address: 'כיכר דיזנגוף / ריינס, תל אביב', hours: '', tags: ['שבת'], notes: 'בית קפה שכונתי ותיק ליד כיכר דיזנגוף, פתוח בשבת.', fav: false, visited: false },
+      { id: 'tlv-7', name: 'קפה נחת', region: 'תל אביב', subRegion: 'כיכר דיזנגוף', address: 'כיכר דיזנגוף 1, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'בית קלייה וקפה ספיישלטי מהמובילים בארץ, מול הכיכר.', fav: false, visited: false },
+      { id: 'tlv-8', name: 'בוקה (Bocca)', region: 'תל אביב', subRegion: 'הצפון הישן / לב העיר', address: 'יהודה המכבי / אחד העם, תל אביב', hours: '', tags: ['שבת'], notes: 'בראנץ׳, מאפים וקפה מעולה בשבת.', fav: false, visited: false },
+      { id: 'tlv-9', name: 'דה סטריטס (The Streets)', region: 'תל אביב', subRegion: 'מרכז העיר', address: "קינג ג'ורג' 70, תל אביב", hours: '', tags: ['שבת'], notes: 'פתוח כל השבוע כולל שבת, אוכל וקפה.', fav: false, visited: false },
+      { id: 'tlv-10', name: 'נורדיניו', region: 'תל אביב', subRegion: 'נחלת בנימין', address: 'נחלת בנימין 27, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'מאפים מופלאים מבית קפה נורדוי וקפה מעולה.', fav: false, visited: false },
+      { id: 'tlv-11', name: 'אדא חנינא', region: 'תל אביב', subRegion: 'שוק הפשפשים יפו', address: 'רבי חנינא 9, שוק הפשפשים, יפו', hours: '', tags: ['שבת'], notes: 'פנינה יפואית בלב שוק הפשפשים, פתוח בשבת.', fav: false, visited: false },
+      { id: 'tlv-12', name: 'התחתית', region: 'תל אביב', subRegion: 'לב העיר', address: 'לינקולן 9, תל אביב', hours: '', tags: ['שבת'], notes: 'מוסד תל אביבי קלאסי הפתוח בשבת.', fav: false, visited: false },
+      { id: 'tlv-13', name: 'בוסר (Bosser)', region: 'תל אביב', subRegion: 'גן החשמל', address: 'החשמל 5, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'קפה, יין ואווירה מיוחדת בגן החשמל.', fav: false, visited: false },
+      { id: 'tlv-14', name: 'קפה ברזילי', region: 'תל אביב', subRegion: 'גן החשמל', address: 'ברזילי 5, תל אביב', hours: '', tags: ['שבת'], notes: 'קפה שכונתי באזור ברזילי / החשמל.', fav: false, visited: false },
+      { id: 'tlv-15', name: 'קפה בית', region: 'תל אביב', subRegion: 'לבונטין / גן החשמל', address: 'לבונטין / גן החשמל, תל אביב', hours: '', tags: ['שבת'], notes: 'בית קפה חמים ונעים בשבת.', fav: false, visited: false },
+      { id: 'tlv-16', name: 'קפה עוטף', region: 'תל אביב', subRegion: 'שרונה / מתחם התחנה', address: 'שרונה / מתחם התחנה, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'בית קפה חברתי מבית עוטף עזה עם תוצרת מעולה.', fav: false, visited: false },
+      { id: 'tlv-17', name: 'קפה Blue / בלו קפה', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'בן יהודה / הצפון הישן, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'בית קפה שכונתי פתוח בשבת.', fav: false, visited: false },
+      { id: 'tlv-18', name: 'גרציאני', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'אבן גבירול / דיזנגוף, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'בית קפה ומאפייה משובחת.', fav: false, visited: false },
+      { id: 'tlv-19', name: 'איטס בית חנה (Eats)', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'שדרות בן גוריון 75, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'מאפים, עוגות וקפה משובח בבית חנה.', fav: false, visited: false },
+      { id: 'tlv-20', name: 'הבייקרי (The Bakery)', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'יד חרוצים / אבן גבירול, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'המאפייה של R2M – לחמים, קרואסונים וקפה.', fav: false, visited: false },
+      { id: 'tlv-21', name: 'עמיתה', region: 'תל אביב', subRegion: 'פלורנטין / דרך שלמה', address: 'דרך שלמה 10, פלורנטין, תל אביב', hours: '', tags: ['מאפייה', 'שבת'], notes: 'מאפיית בוטיק מובילה ללחמי מחמצת ומאפי בוקר.', fav: false, visited: false },
+      { id: 'tlv-22', name: 'חגי והלחם', region: 'תל אביב', subRegion: 'נחלת יצחק / מרכז ת"א', address: 'נחלת יצחק / מרכז תל אביב', hours: '', tags: ['מאפייה'], notes: 'מאפיית מחמצת ארטיזנלית מעולה.', fav: false, visited: false },
+      { id: 'tlv-23', name: 'שרויטמן', region: 'תל אביב', subRegion: 'נחלת יצחק', address: 'נחלת יצחק 30, תל אביב', hours: '', tags: ['מאפייה'], notes: 'המאפייה של ערן שרויטמן – פרעצלים, לחמים ומאפים.', fav: false, visited: false },
+      { id: 'tlv-24', name: 'שאור', region: 'תל אביב', subRegion: 'מרכז תל אביב', address: 'מרכז תל אביב', hours: '', tags: ['מאפייה'], notes: 'מאפיית לחמי מחמצת ומאפים.', fav: false, visited: false },
+      { id: 'tlv-25', name: 'אלון שבו שינקין', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 26, תל אביב', hours: '', tags: ['מאפייה', 'חדש'], notes: 'פטיסרי מרהיב של אלון שבו בלב שינקין.', fav: false, visited: false },
+      { id: 'tlv-26', name: "קפה אלג'יר", region: 'תל אביב', subRegion: 'מרכז ת"א', address: "אלג'יר / מרכז תל אביב", hours: '', tags: ['חדש'], notes: 'בית קפה חדש ומסקרן במרכז העיר.', fav: false, visited: false },
+      { id: 'tlv-27', name: 'קפה וילנד', region: 'תל אביב', subRegion: 'נווה צדק', address: 'וילנד / נווה צדק, תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש באזור נווה צדק.', fav: false, visited: false },
+      { id: 'tlv-28', name: 'קפה בלפור', region: 'תל אביב', subRegion: 'לב העיר', address: 'בלפור, לב העיר, תל אביב', hours: '', tags: ['חדש'], notes: 'קפה שכונתי חדש ברחוב בלפור.', fav: false, visited: false },
+      { id: 'tlv-29', name: 'עפאים', region: 'תל אביב', subRegion: 'מרכז ת"א', address: 'תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'תוצרת חקלאית אורגנית, לחמים, גבינות וקפה מבית משק עפאים.', fav: false, visited: false },
+      { id: 'tlv-30', name: 'Common People', region: 'תל אביב', subRegion: 'לב העיר', address: 'אחד העם 32, תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'בית קפה חדש באחד העם 32.', fav: false, visited: false },
+      { id: 'tlv-31', name: 'נומנה (Nomena)', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש', 'מאפייה', 'ספיישלטי'], notes: 'מאפייה ובית קפה מומלץ במיוחד.', fav: true, visited: false },
+      { id: 'tlv-32', name: "צ'אצ'וס (Chacho's)", region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'בית קפה חדש ומומלץ בתל אביב.', fav: true, visited: false },
+      { id: 'tlv-33', name: 'קפה ספסל', region: 'תל אביב', subRegion: 'רוטשילד / לב העיר', address: 'רוטשילד / לב העיר, תל אביב', hours: '', tags: ['חדש'], notes: 'קפה שכונתי באווירת רחוב קלילה.', fav: false, visited: false },
+      { id: 'tlv-34', name: 'קפה נחמני', region: 'תל אביב', subRegion: 'לב העיר', address: 'נחמני, לב העיר, תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה ברחוב נחמני.', fav: false, visited: false },
+      { id: 'tlv-35', name: 'קפה דייזי (Daisy)', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
+      { id: 'tlv-36', name: 'עמיתא ביאליק', region: 'תל אביב', subRegion: 'לב העיר', address: 'ביאליק, לב העיר, תל אביב', hours: '', tags: ['חדש', 'מאפייה'], notes: 'הסניף של מאפיית עמיתה ברחוב ביאליק.', fav: false, visited: false },
+      { id: 'tlv-37', name: 'אדא לוינסקי', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'לוינסקי 41, תל אביב', hours: '', tags: ['חדש'], notes: 'הסניף של אדא בשוק לוינסקי.', fav: false, visited: false },
+      { id: 'tlv-38', name: 'עילה', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 28, תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה בשינקין 28.', fav: false, visited: false },
+      { id: 'tlv-39', name: 'Mae Coffee', region: 'תל אביב', subRegion: 'לב העיר / מרכז', address: 'מונטיפיורי / אבן גבירול, תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'בית קלייה וקפה ספיישלטי משובח.', fav: false, visited: false },
+      { id: 'tlv-40', name: 'קפה בר', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'קפה ובר שכונתי.', fav: false, visited: false },
+      { id: 'tlv-41', name: 'Fugazi', region: 'תל אביב', subRegion: 'פלורנטין / נווה צדק', address: 'פלורנטין / נווה צדק, תל אביב', hours: '', tags: ['חדש'], notes: 'מקום חדש בתל אביב.', fav: false, visited: false },
+      { id: 'tlv-42', name: 'Norish', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
+      { id: 'tlv-43', name: 'Coffee Lane', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'קפה ספיישלטי חדש בתל אביב.', fav: false, visited: false },
+      { id: 'tlv-44', name: 'Paraiso', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
+      { id: 'tlv-45', name: 'Lima', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
+
+      // ================= HAIFA TOP 10 (10) =================
+      { id: 'hfa-1', name: 'ברדא (מקום 1 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'הנמל 6, העיר התחתית, חיפה', hours: '', tags: ['מאפייה', 'ספיישלטי'], notes: 'מקום 1 בדירוג חיפה – מאפייה ארטיזנלית ובית קפה בעיר התחתית.', fav: true, visited: false },
+      { id: 'hfa-2', name: 'סאלי (מקום 2 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'העיר התחתית, חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 2 בדירוג חיפה – מאפים מופלאים וקפה מצוין.', fav: false, visited: false },
+      { id: 'hfa-3', name: 'קפה קוקו (מקום 3 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'מסדה / הדר, חיפה', hours: '', tags: ['ספיישלטי'], notes: 'מקום 3 בדירוג חיפה – קפה ספיישלטי ואווירה שכונתית.', fav: false, visited: false },
+      { id: 'hfa-4', name: 'OOGA (מקום 4 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'הכרמל / העיר התחתית, חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 4 בדירוג חיפה – מאפים ועוגות בעבודת יד.', fav: false, visited: false },
+      { id: 'hfa-5', name: 'סאנפלאוור בייקרי (מקום 5 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 5 בדירוג חיפה – מאפייה ובית קפה.', fav: false, visited: false },
+      { id: 'hfa-6', name: 'גל בייקרי (מקום 6 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 6 בדירוג חיפה – בייקרי וקפה ותיק ואהוב.', fav: false, visited: false },
+      { id: 'hfa-7', name: 'סארו (מקום 7 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: ['מאפייה', 'ספיישלטי'], notes: 'מקום 7 בדירוג חיפה – קפה ומאפים משובחים.', fav: false, visited: false },
+      { id: 'hfa-8', name: 'קפה טלק (מקום 8 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'סירקין / תלפיות, חיפה', hours: '', tags: ['ספיישלטי'], notes: 'מקום 8 בדירוג חיפה – קפה ספיישלטי בשוק תלפיות.', fav: false, visited: false },
+      { id: 'hfa-9', name: 'קפה נעימה (מקום 9 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: [], notes: 'מקום 9 בדירוג חיפה – בית קפה נעים וביתי.', fav: false, visited: false },
+      { id: 'hfa-10', name: 'יורדי (מקום 10 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: [], notes: 'מקום 10 בדירוג חיפה.', fav: false, visited: false },
+
+      // ================= PARDES HANNA & SURROUNDINGS (13) =================
+      { id: 'ph-1', name: 'לפה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'מאפייה ובייקרי בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-2', name: 'לה מוזה פטיסרי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'פטיסרי ומאפים צרפתיים בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-3', name: 'אלחנן תרבות לחם', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'קיבוץ משמרות (פרדס חנה)', hours: '', tags: ['מאפייה'], notes: 'מאפיית לחמי מחמצת ומאפים מהמפורסמות בארץ בקיבוץ משמרות.', fav: true, visited: false },
+      { id: 'ph-4', name: 'נוני ופורטונה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'מאפייה ובית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-5', name: 'קפה ויעל', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-6', name: 'בלומס (Blooms)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['עגלת קפה', 'מאפייה'], notes: 'עגלת קפה ובייקרי בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-7', name: 'קפה הצבי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ובית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-8', name: 'גליל 42', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'הגליל 42, פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה ברחוב הגליל 42, פרדס חנה.', fav: false, visited: false },
+      { id: 'ph-9', name: 'גבריאלה ורות', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'בייקרי ובית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-10', name: 'קפה איזבלה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-11', name: 'נוילנד', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-12', name: 'ליוון', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
+      { id: 'ph-13', name: 'קפה בחורשה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה באווירה ירוקה בחורשה, פרדס חנה.', fav: false, visited: false },
+
+      // ================= NORTH: UPPER GALILEE (3) =================
+      { id: 'nr-ug-1', name: 'עגלת קפה זהבה / פארק הזהב', region: 'צפון', subRegion: 'גליל עליון', address: 'אורי אילן 6, פארק הזהב, קריית שמונה', hours: "ב'-ד' 08:00-15:00, ה' 08:00-22:00, ו' 08:00-13:00", tags: ['עגלת קפה'], notes: 'לגדות נחל עין הזהב. כשרות מהדרין, כריכים, סלטים, מאפים, פיצות ומרקים + אופציות ללא גלוטן.', fav: false, visited: false },
+      { id: 'nr-ug-2', name: 'החווה בכפר הנשיא', region: 'צפון', subRegion: 'גליל עליון', address: 'כפר הנשיא', hours: "ב'-ד' ו-ו' 08:00-14:00, ה' עד 22:00, שבת עד 16:00", tags: ['עגלת קפה', 'שבת'], notes: 'מרחב פסטורלי עם חיות משק מול נופי העמק וההרים. שפע אופציות טבעוניות (קציצות זוקיני, סלטים, גרנולה).', fav: false, visited: false },
+      { id: 'nr-ug-3', name: 'אפרתוש / אביטל', region: 'צפון', subRegion: 'גליל עליון', address: 'אביטל, הגליל העליון', hours: '', tags: ['עגלת קפה'], notes: 'במרחבים פתוחים מול נופי העמק וההרים – פינת קסם לאוכל, קפה ודרינק.', fav: false, visited: false },
+
+      // ================= NORTH: HOF HACARMEL (16) =================
+      { id: 'nr-hc-1', name: 'בתקה', region: 'צפון', subRegion: 'חוף כרמל', address: 'שדות ים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ שדות ים.', fav: false, visited: false },
+      { id: 'nr-hc-2', name: 'הסגלגלה', region: 'צפון', subRegion: 'חוף כרמל', address: 'שדה יצחק', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בשדה יצחק.', fav: false, visited: false },
+      { id: 'nr-hc-3', name: "מאנז'", region: 'צפון', subRegion: 'חוף כרמל', address: 'הבונים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב הבונים.', fav: false, visited: false },
+      { id: 'nr-hc-4', name: 'נוף הגבעה', region: 'צפון', subRegion: 'חוף כרמל', address: 'זכרון יעקב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בזכרון יעקב.', fav: false, visited: false },
+      { id: 'nr-hc-5', name: 'טראק במושבה', region: 'צפון', subRegion: 'חוף כרמל', address: 'בת שלמה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבת שלמה.', fav: false, visited: false },
+      { id: 'nr-hc-6', name: 'קפה תים', region: 'צפון', subRegion: 'חוף כרמל', address: 'ברקאי', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ ברקאי.', fav: false, visited: false },
+      { id: 'nr-hc-7', name: 'קפה דאז', region: 'צפון', subRegion: 'חוף כרמל', address: 'בנימינה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבנימינה.', fav: false, visited: false },
+      { id: 'nr-hc-8', name: 'קפה טוב', region: 'צפון', subRegion: 'חוף כרמל', address: 'עין כרמל', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ עין כרמל.', fav: false, visited: false },
+      { id: 'nr-hc-9', name: 'בבושקה', region: 'צפון', subRegion: 'חוף כרמל', address: 'פרדס חנה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בפרדס חנה.', fav: false, visited: false },
+      { id: 'nr-hc-10', name: 'גרין קפה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מגדים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב מגדים.', fav: false, visited: false },
+      { id: 'nr-hc-11', name: 'ברטה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מגדים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב מגדים.', fav: false, visited: false },
+      { id: 'nr-hc-12', name: 'קרטא', region: 'צפון', subRegion: 'חוף כרמל', address: 'עתלית', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בעתלית.', fav: false, visited: false },
+      { id: 'nr-hc-13', name: 'שרקפה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מאור', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב מאור.', fav: false, visited: false },
+      { id: 'nr-hc-14', name: 'בבונס', region: 'צפון', subRegion: 'חוף כרמל', address: 'החותרים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ החותרים.', fav: false, visited: false },
+      { id: 'nr-hc-15', name: 'אתאטורק', region: 'צפון', subRegion: 'חוף כרמל', address: 'יער עופר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ביער עופר.', fav: false, visited: false },
+      { id: 'nr-hc-16', name: 'הברוש', region: 'צפון', subRegion: 'חוף כרמל', address: 'צומת עופר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בצומת עופר.', fav: false, visited: false },
+
+      // ================= NORTH: JEZREEL VALLEY (18) =================
+      { id: 'nr-jv-1', name: 'הנודדת', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית אלפא', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ בית אלפא.', fav: false, visited: false },
+      { id: 'nr-jv-2', name: 'קפה קירשנר', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית לחם הגלילית', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבית לחם הגלילית.', fav: false, visited: false },
+      { id: 'nr-jv-3', name: 'קפה על הקצה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'קרית טבעון', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקרית טבעון.', fav: false, visited: false },
+      { id: 'nr-jv-4', name: 'קפה 79', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הסוללים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ הסוללים.', fav: false, visited: false },
+      { id: 'nr-jv-5', name: 'עגלושקי', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בת הגלבוע', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבת הגלבוע.', fav: false, visited: false },
+      { id: 'nr-jv-6', name: 'קפה יער', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית לחם הגלילית', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבית לחם הגלילית.', fav: false, visited: false },
+      { id: 'nr-jv-7', name: 'אתנחתא', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'קרית טבעון', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקרית טבעון.', fav: false, visited: false },
+      { id: 'nr-jv-8', name: 'הקרון בעמק', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'גבת', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ גבת.', fav: false, visited: false },
+      { id: 'nr-jv-9', name: 'הצריף', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'היוגב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב היוגב.', fav: false, visited: false },
+      { id: 'nr-jv-10', name: 'איריסקו', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'תל עדשים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב תל עדשים.', fav: false, visited: false },
+      { id: 'nr-jv-11', name: 'רוזמרי', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'עדי', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ביישוב עדי.', fav: false, visited: false },
+      { id: 'nr-jv-12', name: "יענקל'ה", region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הזורע', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ הזורע.', fav: false, visited: false },
+      { id: 'nr-jv-13', name: 'עספורה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הרדוף', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ הרדוף.', fav: false, visited: false },
+      { id: 'nr-jv-14', name: 'קפה הבית', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'יפעת', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ יפעת.', fav: false, visited: false },
+      { id: 'nr-jv-15', name: 'קפה דורה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'מזרע', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ מזרע.', fav: false, visited: false },
+      { id: 'nr-jv-16', name: "ברנצ'ו", region: 'צפון', subRegion: 'עמק יזרעאל', address: 'ציפורי', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב ציפורי.', fav: false, visited: false },
+      { id: 'nr-jv-17', name: 'משק אופיר', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'אלון הגליל', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במשק אופיר, אלון הגליל.', fav: false, visited: false },
+      { id: 'nr-jv-18', name: 'הקטפת', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית שערים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבית שערים.', fav: false, visited: false },
+
+      // ================= NORTH: KINNERET & LOWER GALILEE (11) =================
+      { id: 'nr-kl-1', name: 'מולה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'תל קציר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ תל קציר מול הכנרת.', fav: false, visited: false },
+      { id: 'nr-kl-2', name: 'ארתור קפה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'חצר כנרת', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בחצר כנרת.', fav: false, visited: false },
+      { id: 'nr-kl-3', name: 'שישו קפה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'הזורעים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב הזורעים.', fav: false, visited: false },
+      { id: 'nr-kl-4', name: 'מוישה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'לביא', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ לביא.', fav: false, visited: false },
+      { id: 'nr-kl-5', name: 'עיישה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'גבעת אבני', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בגבעת אבני.', fav: false, visited: false },
+      { id: 'nr-kl-6', name: 'פיק אנד גו', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'שרונה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב שרונה.', fav: false, visited: false },
+      { id: 'nr-kl-7', name: "אמיצ'י", region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'כרכום', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב כרכום.', fav: false, visited: false },
+      { id: 'nr-kl-8', name: 'קפה דידי', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'אילניה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה באילניה.', fav: false, visited: false },
+      { id: 'nr-kl-9', name: 'מי עלמה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'יובלים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ביישוב יובלים.', fav: false, visited: false },
+      { id: 'nr-kl-10', name: 'העגלה בלוטם', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'לוטם', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ לוטם.', fav: false, visited: false },
+      { id: 'nr-kl-11', name: 'קפה חמה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'מבוא חמה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במבוא חמה.', fav: false, visited: false },
+
+      // ================= JERUSALEM & JUDEAN HILLS (6) =================
+      { id: 'jlm-1', name: 'Agalala (עגללה)', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'רחוב יפו 97, ירושלים', hours: "א'-ה' 09:00-18:00", tags: ['עגלת קפה'], notes: 'עגלת קפה במרכז ירושלים, רחוב יפו 97.', fav: false, visited: false },
+      { id: 'jlm-2', name: 'קפה רבידה', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'דרך יוסף וייץ (סמוך לכביש 16), ירושלים', hours: "א'-ה' 08:30-15:00, ו' עד 13:00", tags: ['עגלת קפה'], notes: 'עגלת קפה בירושלים סמוך לכביש 16.', fav: false, visited: false },
+      { id: 'jlm-3', name: 'מחתיפתלי', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: "רחוב המלאכה ב', מושב אורה", hours: "א'-ה' 08:00-18:00, ו' עד 14:00", tags: [], notes: 'בית קפה ומאפים במושב אורה.', fav: false, visited: false },
+      { id: 'jlm-4', name: 'קפה בארזה', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'רחוב לודוויג בלום, מוצא עילית', hours: "א' 08:00-16:00, ב'-ד' עד 17:00/18:00, ה' עד 18:30, ו' עד 16:30", tags: [], notes: 'בית קפה במוצא עילית.', fav: false, visited: false },
+      { id: 'jlm-5', name: 'קפה עמית - עגלת קפה חברתית', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'מושב מסילת ציון', hours: "ה' ושבת 09:00-18:00, ו' 09:00-15:00", tags: ['עגלת קפה', 'שבת'], notes: 'עגלת קפה חברתית במושב מסילת ציון, פתוחה בשבת.', fav: false, visited: false },
+      { id: 'jlm-6', name: 'אלה קפה בעמק', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'משק 83, גבעת ישעיהו', hours: "א'-ה' 08:00-16:00, ו' עד 14:00", tags: ['עגלת קפה'], notes: 'עגלת קפה במשק 83, גבעת ישעיהו.', fav: false, visited: false },
+
+      // ================= SOUTH & DEAD SEA (11) =================
+      { id: 'sth-1', name: 'קפאלה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'כרמים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ כרמים ליד באר שבע.', fav: false, visited: false },
+      { id: 'sth-2', name: 'פלחה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'להב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ להב ליד באר שבע.', fav: false, visited: false },
+      { id: 'sth-3', name: 'קדמא', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'סוסיא', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בסוסיא.', fav: false, visited: false },
+      { id: 'sth-4', name: 'סיפור אחר', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'גבעת בר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בגבעת בר ליד באר שבע.', fav: false, visited: false },
+      { id: 'sth-5', name: 'קפה תמר', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'משמר הנגב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ משמר הנגב.', fav: false, visited: false },
+      { id: 'sth-6', name: 'קפסולה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'בית קמה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ בית קמה.', fav: false, visited: false },
+      { id: 'sth-7', name: 'אינתה קפה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'קיבוץ משאבי שדה', hours: "א'-ה' 08:00-13:00", tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ משאבי שדה.', fav: false, visited: false },
+      { id: 'sth-8', name: 'גלנדריה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'שדה בוקר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ שדה בוקר.', fav: false, visited: false },
+      { id: 'sth-9', name: 'קפה ברקאי', region: 'דרום וים המלח', subRegion: 'ים המלח', address: 'מתחם תיירות ים המלח, אבנת', hours: "א'-ה' 09:00-16:30, ו' עד 16:00", tags: [], notes: 'בית קפה במתחם תיירות ים המלח באבנת.', fav: false, visited: false },
+      { id: 'sth-10', name: 'עגלת קפה לכישה', region: 'דרום וים המלח', subRegion: 'לכיש והנגב', address: 'רחוב השריג, כרמי קטיף', hours: "א'-ג', ה' 09:00-14:00, ו' 08:30-13:00, מוצ\"ש 19:00-23:00", tags: ['עגלת קפה'], notes: 'עגלת קפה בכרמי קטיף.', fav: false, visited: false },
+      { id: 'sth-11', name: 'הדבשת - עגלת קפה במדבר', region: 'דרום וים המלח', subRegion: 'באר שבע', address: 'מעלה החטיבה 1, באר שבע', hours: "א'-ב' 08:00-16:00, ג'-ה' 08:00-22:00, ו' עד 14:30", tags: ['עגלת קפה'], notes: 'עגלת קפה במדבר במעלה החטיבה 1, באר שבע.', fav: false, visited: false }
+    ];
+
+    const REGIONS = [
+      { id: 'all', label: 'הכל' },
+      { id: 'תל אביב', label: '🏙️ תל אביב' },
+      { id: 'פרדס חנה והסביבה', label: '🍊 פרדס חנה והסביבה' },
+      { id: 'חיפה', label: '🌊 חיפה' },
+      { id: 'צפון', label: '🌲 צפון' },
+      { id: 'ירושלים והרי יהודה', label: '🕌 ירושלים והרי יהודה' },
+      { id: 'דרום וים המלח', label: '🏜️ דרום וים המלח' }
+    ];
+
+    const SUB_REGIONS_MAP = {
+      'צפון': ['גליל עליון', 'חוף כרמל', 'עמק יזרעאל', 'כנרת וגליל תחתון'],
+      'ירושלים והרי יהודה': ['ירושלים', 'הרי יהודה'],
+      'דרום וים המלח': ['באר שבע', 'ליד באר שבע', 'ים המלח', 'לכיש והנגב']
+    };
+
+    const CATEGORIES = [
+      { id: 'fav', label: 'מועדפים ⭐' },
+      { id: 'שבת', label: 'פתוח בשבת ☀️' },
+      { id: 'מאפייה', label: 'מאפיות 🥐' },
+      { id: 'חדש', label: 'חדש ✨' },
+      { id: 'ספיישלטי', label: 'ספיישלטי ☕' },
+      { id: 'עגלת קפה', label: 'עגלות קפה 🚐' },
+      { id: 'visited', label: 'ביקרתי ✓' }
+    ];
+
+    // App State
+    let places = [];
+    let selectedRegion = 'all';
+    let selectedSubRegion = 'all';
+    let selectedCategory = 'all';
+    let searchQuery = '';
+    let lastRandomPlace = null;
+
+    // Load or initialize places in clean localStorage key
+    function loadPlaces() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            places = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage, falling back to default dataset.', e);
+      }
+      places = JSON.parse(JSON.stringify(INITIAL_PLACES));
+      savePlaces();
+    }
+
+    function savePlaces() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(places));
+      } catch (e) {
+        console.warn('Could not save to localStorage.', e);
+      }
+    }
+
+    // Toast feedback helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // Escape HTML to prevent XSS on user input
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Filter places according to active region, subRegion, category, and search query
+    function getFilteredPlaces() {
+      const q = searchQuery.trim().toLowerCase();
+      return places.filter((p) => {
+        // Region filter
+        if (selectedRegion !== 'all' && p.region !== selectedRegion) {
+          return false;
+        }
+        // Sub-region filter
+        if (selectedSubRegion !== 'all' && p.subRegion !== selectedSubRegion) {
+          return false;
+        }
+        // Category filter
+        if (selectedCategory !== 'all') {
+          if (selectedCategory === 'fav' && !p.fav) return false;
+          if (selectedCategory === 'visited' && !p.visited) return false;
+          if (selectedCategory !== 'fav' && selectedCategory !== 'visited') {
+            if (!Array.isArray(p.tags) || !p.tags.includes(selectedCategory)) {
+              return false;
+            }
+          }
+        }
+        // Search filter
+        if (q) {
+          const haystack = [
+            p.name,
+            p.region,
+            p.subRegion,
+            p.address,
+            p.hours,
+            p.notes,
+            ...(p.tags || [])
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // Render Region, Sub-Region, and Category Pills
+    function renderFilters() {
+      const regionContainer = document.getElementById('regionPills');
+      regionContainer.innerHTML = REGIONS.map((r) => {
+        const count = r.id === 'all' ? places.length : places.filter((p) => p.region === r.id).length;
+        const active = selectedRegion === r.id;
+        return `
+          <button
+            type="button"
+            data-region="${escapeHtml(r.id)}"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold transition ${
+              active
+                ? 'bg-espresso text-white shadow-xs'
+                : 'bg-surface border border-sand text-espresso hover:bg-sand/50'
+            }"
+          >
+            ${escapeHtml(r.label)} <span class="opacity-75 text-[11px]">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      // Sub-region pills
+      const subContainer = document.getElementById('subRegionPills');
+      const subs = SUB_REGIONS_MAP[selectedRegion];
+      if (subs && subs.length > 0) {
+        subContainer.classList.remove('hidden');
+        const allSubCount = places.filter((p) => p.region === selectedRegion).length;
+        const allChip = `
+          <button
+            type="button"
+            data-subregion="all"
+            class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition ${
+              selectedSubRegion === 'all'
+                ? 'bg-roast text-white'
+                : 'bg-roastLight text-roast hover:bg-roast/20'
+            }"
+          >
+            כל האזור (${allSubCount})
+          </button>
+        `;
+        const subChips = subs.map((sr) => {
+          const cnt = places.filter((p) => p.region === selectedRegion && p.subRegion === sr).length;
+          const isAct = selectedSubRegion === sr;
+          return `
+            <button
+              type="button"
+              data-subregion="${escapeHtml(sr)}"
+              class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition ${
+                isAct
+                  ? 'bg-roast text-white'
+                  : 'bg-roastLight text-roast hover:bg-roast/20'
+              }"
+            >
+              ${escapeHtml(sr)} (${cnt})
+            </button>
+          `;
+        }).join('');
+        subContainer.innerHTML = allChip + subChips;
+      } else {
+        subContainer.classList.add('hidden');
+        subContainer.innerHTML = '';
+      }
+
+      // Category pills
+      const catContainer = document.getElementById('categoryPills');
+      catContainer.innerHTML = CATEGORIES.map((c) => {
+        const active = selectedCategory === c.id;
+        return `
+          <button
+            type="button"
+            data-category="${escapeHtml(c.id)}"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition ${
+              active
+                ? 'bg-sage text-white shadow-xs'
+                : 'bg-surface border border-sand text-espresso/85 hover:bg-sageLight/60'
+            }"
+          >
+            ${escapeHtml(c.label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render Tag Badge
+    function renderTagBadge(tag) {
+      const styles = {
+        'שבת': 'bg-goldLight text-amber-900 border-amber-200',
+        'מאפייה': 'bg-roastLight text-roast border-roast/20',
+        'עגלת קפה': 'bg-sageLight text-sage border-sage/20',
+        'ספיישלטי': 'bg-stone-100 text-espresso border-stone-300',
+        'חדש': 'bg-purple-50 text-purple-800 border-purple-200'
+      };
+      const icons = {
+        'שבת': '☀️',
+        'מאפייה': '🥐',
+        'עגלת קפה': '🚐',
+        'ספיישלטי': '☕',
+        'חדש': '✨'
+      };
+      const cls = styles[tag] || 'bg-cream text-espresso border-sand';
+      const icon = icons[tag] || '🏷️';
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cls}">${icon} ${escapeHtml(tag)}</span>`;
+    }
+
+    // Render Header Stats & Filtered Place Cards
+    function renderApp() {
+      const total = places.length;
+      const visitedCount = places.filter((p) => p.visited).length;
+      const favCount = places.filter((p) => p.fav).length;
+
+      document.getElementById('totalBadge').textContent = `${total} מקומות במאגר`;
+      document.getElementById('visitedBadge').textContent = `✓ ${visitedCount} ביקרתי`;
+      document.getElementById('favBadge').textContent = `⭐ ${favCount} מועדפים`;
+
+      renderFilters();
+
+      const filtered = getFilteredPlaces();
+      const listEl = document.getElementById('placesList');
+      const emptyEl = document.getElementById('emptyState');
+      const showingText = document.getElementById('showingCountText');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      const hasActiveFilters =
+        selectedRegion !== 'all' ||
+        selectedSubRegion !== 'all' ||
+        selectedCategory !== 'all' ||
+        searchQuery.trim() !== '';
+
+      showingText.textContent = hasActiveFilters
+        ? `מציג ${filtered.length} מתוך ${total} מקומות`
+        : `מציג את כל ${total} המקומות`;
+
+      resetBtn.classList.toggle('hidden', !hasActiveFilters);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map((place) => {
+        const wazeQuery = encodeURIComponent(`${place.name} ${place.address || place.region}`);
+        const wazeUrl = `https://waze.com/ul?q=${wazeQuery}&navigate=yes`;
+        const locationLabel = place.subRegion && place.subRegion !== place.region
+          ? `${place.region} • ${place.subRegion}`
+          : place.region;
+
+        return `
+          <article class="bg-surface border ${place.visited ? 'border-sage/50 bg-sageLight/10' : 'border-sand'} rounded-2xl p-4 shadow-xs transition">
+            <!-- Top Row: Title & Favorite Star -->
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-[11px] font-bold text-roast bg-roastLight/80 px-2 py-0.5 rounded-md">
+                    ${escapeHtml(locationLabel)}
+                  </span>
+                  ${place.visited ? '<span class="text-[11px] font-bold text-sage bg-sageLight px-2 py-0.5 rounded-md">✓ ביקרתי</span>' : ''}
+                </div>
+                <h2 class="font-heading font-bold text-base sm:text-lg text-espresso leading-snug">
+                  ${escapeHtml(place.name)}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                data-action="toggle-fav"
+                data-id="${escapeHtml(place.id)}"
+                aria-label="סמן כמועדף"
+                class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 transition active:scale-90 ${
+                  place.fav ? 'bg-goldLight text-amber-500' : 'bg-cream text-espresso/30 hover:text-amber-500'
+                }"
+              >
+                ${place.fav ? '⭐' : '☆'}
+              </button>
+            </div>
+
+            <!-- Address & Opening Hours -->
+            <div class="mt-2 space-y-1 text-xs sm:text-sm text-espresso/80">
+              ${place.address ? `<div class="flex items-start gap-1.5"><span>📍</span><span>${escapeHtml(place.address)}</span></div>` : ''}
+              ${place.hours ? `<div class="flex items-start gap-1.5 text-sage font-semibold"><span>🕒</span><span>${escapeHtml(place.hours)}</span></div>` : ''}
+              ${place.notes ? `<p class="text-xs sm:text-sm text-espresso/75 pt-0.5 leading-relaxed">${escapeHtml(place.notes)}</p>` : ''}
+            </div>
+
+            <!-- Tags -->
+            ${Array.isArray(place.tags) && place.tags.length > 0 ? `
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${place.tags.map(renderTagBadge).join('')}
+              </div>
+            ` : ''}
+
+            <!-- Action Buttons Row -->
+            <div class="flex items-center justify-between gap-2 mt-3.5 pt-3 border-t border-sand/70">
+              <div class="flex items-center gap-2">
+                <a
+                  href="${wazeUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-heading font-semibold text-xs px-3 py-2 rounded-xl transition active:scale-95"
+                >
+                  <span>🚗</span>
+                  <span>Waze</span>
+                </a>
+
+                <button
+                  type="button"
+                  data-action="toggle-visited"
+                  data-id="${escapeHtml(place.id)}"
+                  class="inline-flex items-center gap-1 font-heading font-semibold text-xs px-3 py-2 rounded-xl border transition active:scale-95 ${
+                    place.visited
+                      ? 'bg-sage text-white border-sage'
+                      : 'bg-cream hover:bg-sageLight/60 text-espresso border-sand'
+                  }"
+                >
+                  <span>✓</span>
+                  <span>${place.visited ? 'ביקרתי!' : 'סמן ביקור'}</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  data-action="edit"
+                  data-id="${escapeHtml(place.id)}"
+                  title="ערוך"
+                  class="p-2 rounded-xl text-espresso/60 hover:text-espresso hover:bg-cream text-xs font-semibold transition"
+                >
+                  ✏️ עריכה
+                </button>
+                <button
+                  type="button"
+                  data-action="delete"
+                  data-id="${escapeHtml(place.id)}"
+                  title="מחק"
+                  class="p-2 rounded-xl text-red-500/75 hover:text-red-600 hover:bg-red-50 text-xs font-semibold transition"
+                >
+                  🗑️
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Event Delegation for Filter Pills
+    document.getElementById('regionPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-region]');
+      if (!btn) return;
+      selectedRegion = btn.getAttribute('data-region');
+      selectedSubRegion = 'all';
+      renderApp();
+    });
+
+    document.getElementById('subRegionPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-subregion]');
+      if (!btn) return;
+      selectedSubRegion = btn.getAttribute('data-subregion');
+      renderApp();
+    });
+
+    document.getElementById('categoryPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-category]');
+      if (!btn) return;
+      const cat = btn.getAttribute('data-category');
+      selectedCategory = selectedCategory === cat ? 'all' : cat;
+      renderApp();
+    });
+
+    // Search Events
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderApp();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderApp();
+    });
+
+    function resetAllFilters() {
+      selectedRegion = 'all';
+      selectedSubRegion = 'all';
+      selectedCategory = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderApp();
+    }
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+    // Card Actions (Favorite, Visited, Edit, Delete)
+    document.getElementById('placesList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+      const id = btn.getAttribute('data-id');
+      const idx = places.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+
+      if (action === 'toggle-fav') {
+        places[idx].fav = !places[idx].fav;
+        savePlaces();
+        renderApp();
+        showToast(places[idx].fav ? '⭐ נוסף למועדפים' : 'הוסר מהמועדפים');
+      } else if (action === 'toggle-visited') {
+        places[idx].visited = !places[idx].visited;
+        savePlaces();
+        renderApp();
+        showToast(places[idx].visited ? '✓ סומן שביקרת במקום!' : 'הוסר סימון ביקור');
+      } else if (action === 'edit') {
+        openPlaceModal(places[idx]);
+      } else if (action === 'delete') {
+        const removed = places.splice(idx, 1)[0];
+        savePlaces();
+        renderApp();
+        showToast(`🗑️ "${removed.name}" הוסר מהרשימה`);
+      }
+    });
+
+    // Add / Edit Modal Logic
+    const placeModal = document.getElementById('placeModal');
+    const placeForm = document.getElementById('placeForm');
+
+    function openPlaceModal(place = null) {
+      document.getElementById('modalTitle').textContent = place ? 'עריכת מקום' : 'הוספת מקום חדש';
+      document.getElementById('editPlaceId').value = place ? place.id : '';
+      document.getElementById('fieldName').value = place ? place.name : '';
+      document.getElementById('fieldRegion').value = place ? place.region : (selectedRegion !== 'all' ? selectedRegion : 'תל אביב');
+      document.getElementById('fieldSubRegion').value = place ? (place.subRegion || '') : (selectedSubRegion !== 'all' ? selectedSubRegion : '');
+      document.getElementById('fieldAddress').value = place ? (place.address || '') : '';
+      document.getElementById('fieldHours').value = place ? (place.hours || '') : '';
+      document.getElementById('fieldNotes').value = place ? (place.notes || '') : '';
+      document.getElementById('fieldFav').checked = place ? Boolean(place.fav) : false;
+      document.getElementById('fieldVisited').checked = place ? Boolean(place.visited) : false;
+
+      const checkboxes = document.querySelectorAll('#modalTagsContainer input[type="checkbox"]');
+      checkboxes.forEach((cb) => {
+        cb.checked = place && Array.isArray(place.tags) ? place.tags.includes(cb.value) : false;
+      });
+
+      placeModal.classList.remove('hidden');
+    }
+
+    function closePlaceModal() {
+      placeModal.classList.add('hidden');
+    }
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => openPlaceModal(null));
+    document.getElementById('closePlaceModalBtn').addEventListener('click', closePlaceModal);
+    document.getElementById('cancelPlaceModalBtn').addEventListener('click', closePlaceModal);
+
+    placeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editPlaceId').value;
+      const name = document.getElementById('fieldName').value.trim();
+      if (!name) return;
+
+      const region = document.getElementById('fieldRegion').value;
+      const subRegion = document.getElementById('fieldSubRegion').value.trim() || region;
+      const address = document.getElementById('fieldAddress').value.trim();
+      const hours = document.getElementById('fieldHours').value.trim();
+      const notes = document.getElementById('fieldNotes').value.trim();
+      const fav = document.getElementById('fieldFav').checked;
+      const visited = document.getElementById('fieldVisited').checked;
+      const tags = Array.from(document.querySelectorAll('#modalTagsContainer input[type="checkbox"]:checked')).map((cb) => cb.value);
+
+      if (id) {
+        const idx = places.findIndex((p) => p.id === id);
+        if (idx !== -1) {
+          places[idx] = { ...places[idx], name, region, subRegion, address, hours, notes, fav, visited, tags };
+          showToast('✓ השינויים נשמרו');
+        }
+      } else {
+        const newPlace = {
+          id: 'custom-' + Date.now(),
+          name,
+          region,
+          subRegion,
+          address,
+          hours,
+          tags,
+          notes,
+          fav,
+          visited
+        };
+        places.unshift(newPlace);
+        showToast(`☕ "${name}" נוסף לרשימה!`);
+      }
+
+      savePlaces();
+      closePlaceModal();
+      renderApp();
+    });
+
+    // Randomizer Modal Logic
+    const randomModal = document.getElementById('randomModal');
+    function pickRandomPlace() {
+      const pool = getFilteredPlaces();
+      if (pool.length === 0) {
+        showToast('אין מקומות בסינון הנוכחי להגרלה');
+        return;
+      }
+      let chosen = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && lastRandomPlace && chosen.id === lastRandomPlace.id) {
+        chosen = pool[(pool.indexOf(chosen) + 1) % pool.length];
+      }
+      lastRandomPlace = chosen;
+
+      document.getElementById('randomName').textContent = chosen.name;
+      document.getElementById('randomLocation').textContent = `${chosen.region}${chosen.address ? ' • ' + chosen.address : ''}`;
+      document.getElementById('randomNotes').textContent = chosen.notes || 'הגיע הזמן לבדוק את המקום הזה!';
+      const wazeQ = encodeURIComponent(`${chosen.name} ${chosen.address || chosen.region}`);
+      document.getElementById('randomWazeLink').href = `https://waze.com/ul?q=${wazeQ}&navigate=yes`;
+      randomModal.classList.remove('hidden');
+    }
+
+    document.getElementById('randomBtn').addEventListener('click', pickRandomPlace);
+    document.getElementById('rerollBtn').addEventListener('click', pickRandomPlace);
+    document.getElementById('closeRandomModalBtn').addEventListener('click', () => randomModal.classList.add('hidden'));
+
+    // Backup / Export-Import Logic
+    const backupModal = document.getElementById('backupModal');
+    const backupTextarea = document.getElementById('backupTextarea');
+
+    document.getElementById('backupBtn').addEventListener('click', () => {
+      backupTextarea.value = JSON.stringify(places, null, 2);
+      backupModal.classList.remove('hidden');
+    });
+
+    document.getElementById('closeBackupModalBtn').addEventListener('click', () => {
+      backupModal.classList.add('hidden');
+    });
+
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(places, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `coffee-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ קובץ הגיבוי הורד');
+    });
+
+    document.getElementById('copyJsonBtn').addEventListener('click', () => {
+      backupTextarea.select();
+      document.execCommand('copy');
+      showToast('📋 ה-JSON הועתק ללוח');
+    });
+
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(backupTextarea.value);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('Invalid format');
+        }
+        places = parsed;
+        savePlaces();
+        resetAllFilters();
+        backupModal.classList.add('hidden');
+        showToast(`✓ שוחזרו ${places.length} מקומות בהצלחה`);
+      } catch (err) {
+        showToast('⚠️ שגיאה: פורמט JSON לא תקין');
+      }
+    });
+
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      places = JSON.parse(JSON.stringify(INITIAL_PLACES));
+      savePlaces();
+      resetAllFilters();
+      backupModal.classList.add('hidden');
+      showToast('✓ המאגר אופס לכל 133 המקומות');
+    });
+
+    // Initialize App
+    loadPlaces();
+    renderApp();
+  </script>
+</body>
+</html>
