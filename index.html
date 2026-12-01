@@ -65,7 +65,7 @@
           </h1>
           <div class="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm font-semibold">
             <span id="totalBadge" class="inline-flex items-center gap-1 bg-roastLight text-roast px-2.5 py-0.5 rounded-full">
-              133 מקומות במאגר
+              135 מקומות במאגר
             </span>
             <span id="visitedBadge" class="inline-flex items-center gap-1 bg-sageLight text-sage px-2.5 py-0.5 rounded-full">
               ✓ 0 ביקרתי
@@ -132,7 +132,7 @@
   <main class="max-w-3xl mx-auto px-4 pt-4">
     <!-- Active Filter Summary Bar -->
     <div class="flex items-center justify-between text-xs sm:text-sm text-espresso/75 mb-3 px-0.5">
-      <span id="showingCountText" class="font-semibold">מציג 133 מקומות</span>
+      <span id="showingCountText" class="font-semibold">מציג 135 מקומות</span>
       <button
         id="resetFiltersBtn"
         type="button"
@@ -155,7 +155,7 @@
         type="button"
         class="bg-roast text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-xl shadow-xs active:scale-95 transition"
       >
-        הצג את כל 133 המקומות
+        הצג את כל 135 המקומות
       </button>
     </div>
   </main>
@@ -403,11 +403,14 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'gadi_coffee_guide_v10_clean';
+    const STORAGE_KEY = 'gadi_coffee_guide_v12';
+    const LEGACY_STORAGE_KEYS = ['gadi_coffee_guide_v11', 'gadi_coffee_guide_v10_clean'];
 
-    // Full dataset of all 133 unique places across Israel
+    // Full dataset of all 135 unique places across Israel
     const INITIAL_PLACES = [
-      // ================= TEL AVIV (45) =================
+      // ================= TEL AVIV (47) =================
+      { id: 'tlv-d298', name: 'D298', region: 'תל אביב', subRegion: 'צפון הישן / דיזנגוף', address: 'דיזנגוף 298, תל אביב-יפו', hours: "א'-ה' 07:30-20:00, ו' 07:30-17:00, שבת 08:00-20:00", tags: ['שבת', 'חדש', 'ספיישלטי'], notes: 'בית קפה שכונתי בצפון דיזנגוף (טלפון: 073-727-2988, טווח מחירים 1–50 ₪). פתוח רצוף כל השבוע כולל שבת מ-08:00.', fav: true, visited: false },
+      { id: 'tlv-gat-rimon', name: 'גת רימון (Gat Rimon Coffee & Wine)', region: 'תל אביב', subRegion: 'פארק המסילה / גן החשמל', address: 'גת רימון 13, פארק המסילה, תל אביב-יפו', hours: "א'-ה' 08:00-23:00, ו' 08:00-17:00, שבת 09:00-23:00", tags: ['שבת', 'חדש', 'ספיישלטי'], notes: 'בית קפה ויין על פארק המסילה • דירוג 4.7 ⭐ (186 ביקורות).', fav: true, visited: false },
       { id: 'tlv-1', name: 'P.O.C Cafe', region: 'תל אביב', subRegion: 'דרום / שוק לוינסקי', address: 'כפר גלעדי 48, שוק לוינסקי, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'קפה ספיישלטי מעולה בשוק לוינסקי, פתוח בשבת.', fav: false, visited: false },
       { id: 'tlv-2', name: 'קופי קלאב (Coffee Club)', region: 'תל אביב', subRegion: 'פלורנטין / לילינבלום', address: 'פלורנטין / לילינבלום, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'קפה מוקפד ואווירה תל אביבית בשבת.', fav: false, visited: false },
       { id: 'tlv-3', name: 'HOC (House of Coffee)', region: 'תל אביב', subRegion: 'כרם התימנים', address: 'התבור 2, כרם התימנים, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'מקדש קפה ספיישלטי בכרם, חליטות מיוחדות וקפה קר.', fav: false, visited: false },
@@ -572,20 +575,19 @@
     const SUB_REGIONS_MAP = {
       'צפון': ['גליל עליון', 'חוף כרמל', 'עמק יזרעאל', 'כנרת וגליל תחתון'],
       'ירושלים והרי יהודה': ['ירושלים', 'הרי יהודה'],
-      'דרום וים המלח': ['באר שבע', 'ליד באר שבע', 'ים המלח', 'לכיש והנגב']
+      'דרום וים המלח': ['ליד באר שבע', 'באר שבע', 'ים המלח', 'לכיש והנגב']
     };
 
     const CATEGORIES = [
-      { id: 'fav', label: 'מועדפים ⭐' },
-      { id: 'שבת', label: 'פתוח בשבת ☀️' },
-      { id: 'מאפייה', label: 'מאפיות 🥐' },
-      { id: 'חדש', label: 'חדש ✨' },
-      { id: 'ספיישלטי', label: 'ספיישלטי ☕' },
-      { id: 'עגלת קפה', label: 'עגלות קפה 🚐' },
-      { id: 'visited', label: 'ביקרתי ✓' }
+      { id: 'fav', label: '⭐ מועדפים' },
+      { id: 'שבת', label: '☀️ פתוח בשבת' },
+      { id: 'מאפייה', label: '🥐 מאפיות' },
+      { id: 'חדש', label: '✨ חדש' },
+      { id: 'ספיישלטי', label: '☕ ספיישלטי' },
+      { id: 'עגלת קפה', label: '🚐 עגלות קפה' },
+      { id: 'visited', label: '✓ ביקרתי' }
     ];
 
-    // App State
     let places = [];
     let selectedRegion = 'all';
     let selectedSubRegion = 'all';
@@ -593,15 +595,45 @@
     let searchQuery = '';
     let lastRandomPlace = null;
 
-    // Load or initialize places in clean localStorage key
+    // Load or initialize places in localStorage with automatic migration from v11/v10
     function loadPlaces() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            places = parsed;
+            const savedById = new Map(parsed.map((item) => [item.id, item]));
+            const baseIds = new Set(INITIAL_PLACES.map((item) => item.id));
+            const merged = INITIAL_PLACES.map((baseItem) => {
+              const prev = savedById.get(baseItem.id);
+              return prev ? { ...baseItem, ...prev } : baseItem;
+            });
+            const customItems = parsed.filter((item) => !baseIds.has(item.id));
+            places = [...customItems, ...merged];
+            savePlaces();
             return;
+          }
+        }
+
+        // Migrate any prior edits, favorites, or visits from v11 or v10
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+          const legacyRaw = localStorage.getItem(legacyKey);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw);
+            if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
+              const legacyById = new Map(legacyParsed.map((item) => [item.id, item]));
+              const baseIds = new Set(INITIAL_PLACES.map((item) => item.id));
+
+              const merged = INITIAL_PLACES.map((baseItem) => {
+                const prev = legacyById.get(baseItem.id);
+                return prev ? { ...baseItem, ...prev } : baseItem;
+              });
+
+              const customItems = legacyParsed.filter((item) => !baseIds.has(item.id));
+              places = [...customItems, ...merged];
+              savePlaces();
+              return;
+            }
           }
         }
       } catch (e) {
@@ -1167,7 +1199,7 @@
       savePlaces();
       resetAllFilters();
       backupModal.classList.add('hidden');
-      showToast('✓ המאגר אופס לכל 133 המקומות');
+      showToast('✓ המאגר אופס לכל 135 המקומות');
     });
 
     // Initialize App
