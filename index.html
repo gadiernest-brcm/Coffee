@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>המדריך שלי לבתי קפה, מאפיות ועגלות קפה</title>
+  <title>המדריך הקולינרי של גדי — בתי קפה, מאפיות, עגלות ומסעדות</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -23,10 +23,12 @@
             gold: '#D49A35',
             goldLight: '#FBF3E4',
             sand: '#EAE3D9',
+            terracotta: '#C25934',
+            terracottaLight: '#FBECE7',
           },
           fontFamily: {
-            heading: ['Rubik', 'sans-serif'],
-            body: ['Assistant', 'sans-serif'],
+            sans: ['Heebo', 'sans-serif'],
+            heading: ['Heebo', 'sans-serif'],
           },
         },
       },
@@ -34,15 +36,11 @@
   </script>
   <style>
     body {
-      font-family: 'Assistant', sans-serif;
+      font-family: 'Heebo', sans-serif;
       background-color: #FAF7F2;
       color: #2C1E16;
       -webkit-tap-highlight-color: transparent;
     }
-    h1, h2, h3, .font-heading {
-      font-family: 'Rubik', sans-serif;
-    }
-    /* Hide scrollbars on horizontal filter rows while keeping smooth touch scroll */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -60,15 +58,18 @@
       <!-- Title & Counters -->
       <div class="flex items-start justify-between gap-2 mb-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-espresso leading-tight tracking-tight">
-            ☕ המדריך שלי לבתי קפה ומאפיות
+          <h1 class="text-lg sm:text-2xl font-black text-espresso leading-tight tracking-tight">
+            🍽️ המדריך הקולינרי של גדי
           </h1>
-          <div class="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm font-semibold">
+          <p class="text-[11px] sm:text-xs font-semibold text-espresso/65 mt-0.5">
+            בתי קפה • מאפיות • עגלות קפה • מסעדות ושווקים
+          </p>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-xs font-bold">
             <span id="totalBadge" class="inline-flex items-center gap-1 bg-roastLight text-roast px-2.5 py-0.5 rounded-full">
-              135 מקומות במאגר
+              157 מקומות במאגר
             </span>
             <span id="visitedBadge" class="inline-flex items-center gap-1 bg-sageLight text-sage px-2.5 py-0.5 rounded-full">
-              ✓ 0 ביקרתי
+              ✅ 0 ביקרתי
             </span>
             <span id="favBadge" class="inline-flex items-center gap-1 bg-goldLight text-amber-800 px-2.5 py-0.5 rounded-full">
               ⭐ 0 מועדפים
@@ -82,10 +83,10 @@
             id="randomBtn"
             type="button"
             title="הגרל מקום אקראי"
-            class="bg-roast hover:bg-espresso text-white font-heading font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1"
+            class="bg-roast hover:bg-espresso text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1"
           >
             <span>🎲</span>
-            <span>תגריל לי</span>
+            <span>תגריל לי מקום</span>
           </button>
           <button
             id="backupBtn"
@@ -103,7 +104,7 @@
         <input
           id="searchInput"
           type="search"
-          placeholder="חפש שם, עיר, יישוב, שכונה, שעות או הערות..."
+          placeholder="חפש מקום, שוק, עיר, יישוב, שעות או הערות..."
           class="w-full bg-surface border border-sand focus:border-roast focus:ring-2 focus:ring-roast/20 rounded-xl py-2.5 pr-10 pl-9 text-sm sm:text-base text-espresso placeholder:text-espresso/45 outline-none transition"
         />
         <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-espresso/50 pointer-events-none">🔍</span>
@@ -132,7 +133,7 @@
   <main class="max-w-3xl mx-auto px-4 pt-4">
     <!-- Active Filter Summary Bar -->
     <div class="flex items-center justify-between text-xs sm:text-sm text-espresso/75 mb-3 px-0.5">
-      <span id="showingCountText" class="font-semibold">מציג 135 מקומות</span>
+      <span id="showingCountText" class="font-bold">מציג 157 מקומות</span>
       <button
         id="resetFiltersBtn"
         type="button"
@@ -147,15 +148,15 @@
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden bg-surface border border-sand rounded-2xl p-8 text-center mt-4 shadow-xs">
-      <div class="text-4xl mb-2">🥐</div>
-      <h3 class="font-heading font-bold text-lg text-espresso mb-1">לא נמצאו מקומות תואמים</h3>
+      <div class="text-4xl mb-2">🍽️</div>
+      <h3 class="font-extrabold text-lg text-espresso mb-1">לא נמצאו מקומות תואמים</h3>
       <p class="text-sm text-espresso/70 mb-4">נסה לשנות את מילות החיפוש או לנקות את הסינון הפעיל.</p>
       <button
         id="emptyResetBtn"
         type="button"
-        class="bg-roast text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-xl shadow-xs active:scale-95 transition"
+        class="bg-roast text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-xs active:scale-95 transition"
       >
-        הצג את כל 135 המקומות
+        הצג את כל 157 המקומות
       </button>
     </div>
   </main>
@@ -166,7 +167,7 @@
       <button
         id="openAddModalBtn"
         type="button"
-        class="pointer-events-auto bg-espresso hover:bg-roast text-white font-heading font-bold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-espresso/25 flex items-center gap-2 transition active:scale-95"
+        class="pointer-events-auto bg-espresso hover:bg-roast text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-espresso/25 flex items-center gap-2 transition active:scale-95"
       >
         <span class="text-lg leading-none">+</span>
         <span>הוסף מקום חדש</span>
@@ -177,14 +178,14 @@
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
   ></div>
 
   <!-- Add / Edit Place Modal -->
   <div id="placeModal" class="fixed inset-0 z-40 hidden bg-espresso/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="modalTitle" class="font-heading font-extrabold text-xl text-espresso">הוספת מקום חדש</h2>
+        <h2 id="modalTitle" class="font-black text-xl text-espresso">הוספת מקום חדש</h2>
         <button id="closePlaceModalBtn" type="button" class="w-9 h-9 rounded-full bg-cream text-espresso flex items-center justify-center text-lg">✕</button>
       </div>
 
@@ -197,7 +198,7 @@
             id="fieldName"
             type="text"
             required
-            placeholder="לדוגמה: קפה נחת / עגלת קפה..."
+            placeholder="לדוגמה: קפה נחת / הבסטה / עגלת קפה..."
             class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2.5 text-sm outline-none"
           />
         </div>
@@ -206,22 +207,56 @@
           <div>
             <label class="block text-xs font-bold text-espresso/80 mb-1">אזור ראשי *</label>
             <select id="fieldRegion" class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3 py-2.5 text-sm outline-none">
-              <option value="תל אביב">תל אביב</option>
-              <option value="פרדס חנה והסביבה">פרדס חנה והסביבה</option>
-              <option value="חיפה">חיפה</option>
-              <option value="צפון">צפון</option>
-              <option value="ירושלים והרי יהודה">ירושלים והרי יהודה</option>
-              <option value="דרום וים המלח">דרום וים המלח</option>
+              <option value="תל אביב">🏙️ תל אביב</option>
+              <option value="פרדס חנה והסביבה">🍊 פרדס חנה והסביבה</option>
+              <option value="חיפה והסביבה">🌊 חיפה והסביבה</option>
+              <option value="צפון">🌲 צפון</option>
+              <option value="ירושלים והרי יהודה">🕌 ירושלים והרי יהודה</option>
+              <option value="דרום וים המלח">🏜️ דרום וים המלח</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-espresso/80 mb-1">תת-אזור (אופציונלי)</label>
+            <label class="block text-xs font-bold text-espresso/80 mb-1">תת-אזור / שוק (אופציונלי)</label>
             <input
               id="fieldSubRegion"
               type="text"
-              placeholder="לדוגמה: חוף כרמל / עמק יזרעאל / הרי יהודה"
+              placeholder="לדוגמה: שוק הכרמל / חוף כרמל / הרי יהודה"
               class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2.5 text-sm outline-none"
             />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-espresso/80 mb-1">סוג מקום וקטגוריות</label>
+          <div class="flex flex-wrap gap-2" id="modalTagsContainer">
+            <label class="cursor-pointer">
+              <input type="checkbox" value="cafe" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-espresso peer-checked:border-espresso peer-checked:text-white">☕ בית קפה</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="bakery" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-roastLight peer-checked:border-roast peer-checked:text-roast">🥐 מאפייה</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="cart" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-sageLight peer-checked:border-sage peer-checked:text-sage">🚐 עגלת קפה</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="restaurant" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-terracottaLight peer-checked:border-terracotta peer-checked:text-terracotta">🍽️ מסעדה ואוכל</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="shabbat" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-goldLight peer-checked:border-gold peer-checked:text-amber-900">☀️ פתוח בשבת</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="specialty" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-stone-200 peer-checked:border-stone-500 peer-checked:text-espresso">✨ ספיישלטי</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="new" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-purple-100 peer-checked:border-purple-400 peer-checked:text-purple-900">🆕 חדש</span>
+            </label>
           </div>
         </div>
 
@@ -230,7 +265,7 @@
           <input
             id="fieldAddress"
             type="text"
-            placeholder="לדוגמה: שינקין 28, תל אביב"
+            placeholder="לדוגמה: הכרמל 39, תל אביב"
             class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2.5 text-sm outline-none"
           />
         </div>
@@ -246,63 +281,37 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-espresso/80 mb-1.5">תגיות</label>
-          <div class="flex flex-wrap gap-2" id="modalTagsContainer">
-            <label class="cursor-pointer">
-              <input type="checkbox" value="שבת" class="peer sr-only" />
-              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-goldLight peer-checked:border-gold peer-checked:text-amber-900">☀️ פתוח בשבת</span>
-            </label>
-            <label class="cursor-pointer">
-              <input type="checkbox" value="מאפייה" class="peer sr-only" />
-              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-roastLight peer-checked:border-roast peer-checked:text-roast">🥐 מאפייה</span>
-            </label>
-            <label class="cursor-pointer">
-              <input type="checkbox" value="עגלת קפה" class="peer sr-only" />
-              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-sageLight peer-checked:border-sage peer-checked:text-sage">🚐 עגלת קפה</span>
-            </label>
-            <label class="cursor-pointer">
-              <input type="checkbox" value="ספיישלטי" class="peer sr-only" />
-              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-espresso peer-checked:border-espresso peer-checked:text-white">☕ ספיישלטי</span>
-            </label>
-            <label class="cursor-pointer">
-              <input type="checkbox" value="חדש" class="peer sr-only" />
-              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-purple-100 peer-checked:border-purple-400 peer-checked:text-purple-900">✨ חדש</span>
-            </label>
-          </div>
-        </div>
-
-        <div>
           <label class="block text-xs font-bold text-espresso/80 mb-1">הערות והמלצות</label>
           <textarea
             id="fieldNotes"
             rows="2"
-            placeholder="מה מומלץ להזמין, אווירה, כשרות, טבעוני/ללא גלוטן..."
+            placeholder="מה מומלץ להזמין, מנות דגל, כשרות, אווירה..."
             class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3.5 py-2 text-sm outline-none"
           ></textarea>
         </div>
 
         <div class="flex items-center gap-4 pt-1">
-          <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+          <label class="inline-flex items-center gap-2 text-sm font-bold cursor-pointer">
             <input id="fieldFav" type="checkbox" class="w-4 h-4 accent-gold rounded" />
             <span>⭐ מועדף</span>
           </label>
-          <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+          <label class="inline-flex items-center gap-2 text-sm font-bold cursor-pointer">
             <input id="fieldVisited" type="checkbox" class="w-4 h-4 accent-sage rounded" />
-            <span>✓ ביקרתי</span>
+            <span>✅ ביקרתי</span>
           </label>
         </div>
 
         <div class="flex items-center gap-2 pt-2">
           <button
             type="submit"
-            class="flex-1 bg-roast hover:bg-espresso text-white font-heading font-bold py-3 rounded-xl shadow-sm transition active:scale-95"
+            class="flex-1 bg-roast hover:bg-espresso text-white font-extrabold py-3 rounded-xl shadow-sm transition active:scale-95"
           >
             שמור מקום
           </button>
           <button
             id="cancelPlaceModalBtn"
             type="button"
-            class="px-5 py-3 rounded-xl bg-cream border border-sand font-semibold text-sm text-espresso"
+            class="px-5 py-3 rounded-xl bg-cream border border-sand font-bold text-sm text-espresso"
           >
             ביטול
           </button>
@@ -315,17 +324,17 @@
   <div id="randomModal" class="fixed inset-0 z-40 hidden bg-espresso/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-surface w-full max-w-md rounded-3xl p-6 shadow-2xl text-center">
       <div class="text-4xl mb-2">🎲</div>
-      <div class="text-xs font-bold text-roast uppercase tracking-wide mb-1">ההגרלה בחרה עבורך:</div>
-      <h3 id="randomName" class="font-heading font-extrabold text-2xl text-espresso mb-1"></h3>
-      <p id="randomLocation" class="text-sm font-semibold text-espresso/75 mb-2"></p>
-      <p id="randomNotes" class="text-xs sm:text-sm text-espresso/70 bg-cream rounded-xl p-3 mb-4"></p>
+      <div class="text-xs font-extrabold text-roast uppercase tracking-wide mb-1">ההגרלה בחרה עבורך:</div>
+      <h3 id="randomName" class="font-black text-2xl text-espresso mb-1"></h3>
+      <p id="randomLocation" class="text-sm font-bold text-espresso/75 mb-2"></p>
+      <p id="randomNotes" class="text-xs sm:text-sm text-espresso/75 bg-cream rounded-xl p-3 mb-4"></p>
       <div class="flex items-center gap-2">
         <a
           id="randomWazeLink"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-heading font-bold py-3 rounded-xl shadow-xs flex items-center justify-center gap-1.5"
+          class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-3 rounded-xl shadow-xs flex items-center justify-center gap-1.5"
         >
           <span>🚗</span>
           <span>נווט ב-Waze</span>
@@ -333,14 +342,14 @@
         <button
           id="rerollBtn"
           type="button"
-          class="px-4 py-3 rounded-xl bg-roastLight text-roast font-heading font-bold text-sm"
+          class="px-4 py-3 rounded-xl bg-roastLight text-roast font-extrabold text-sm"
         >
           הגרל שוב 🎲
         </button>
         <button
           id="closeRandomModalBtn"
           type="button"
-          class="px-4 py-3 rounded-xl bg-cream border border-sand font-semibold text-sm"
+          class="px-4 py-3 rounded-xl bg-cream border border-sand font-bold text-sm"
         >
           סגור
         </button>
@@ -352,25 +361,25 @@
   <div id="backupModal" class="fixed inset-0 z-40 hidden bg-espresso/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-heading font-extrabold text-lg text-espresso">💾 גיבוי ושחזור נתונים (JSON)</h2>
+        <h2 class="font-black text-lg text-espresso">💾 גיבוי ושחזור נתונים (JSON)</h2>
         <button id="closeBackupModalBtn" type="button" class="w-8 h-8 rounded-full bg-cream text-espresso flex items-center justify-center">✕</button>
       </div>
       <p class="text-xs text-espresso/75 mb-3">
-        כאן תוכל לייצא את כל המקומות, המועדפים והסימונים שלך לקובץ גיבוי או להדביק קובץ גיבוי קיים.
+        כאן תוכל לייצא את כל 157 המקומות, המועדפים והסימונים שלך לקובץ גיבוי או להדביק קובץ גיבוי קיים.
       </p>
 
       <div class="flex flex-wrap gap-2 mb-3">
         <button
           id="downloadJsonBtn"
           type="button"
-          class="flex-1 bg-roast text-white font-heading font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl"
+          class="flex-1 bg-roast text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl"
         >
           ⬇️ הורד קובץ גיבוי
         </button>
         <button
           id="copyJsonBtn"
           type="button"
-          class="flex-1 bg-cream border border-sand text-espresso font-heading font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl"
+          class="flex-1 bg-cream border border-sand text-espresso font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl"
         >
           📋 העתק JSON
         </button>
@@ -387,14 +396,14 @@
         <button
           id="importJsonBtn"
           type="button"
-          class="flex-1 bg-sage text-white font-heading font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl"
+          class="flex-1 bg-sage text-white font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl"
         >
           ⬆️ טען ושחזר מהטקסט למעלה
         </button>
         <button
           id="resetDefaultsBtn"
           type="button"
-          class="bg-red-50 border border-red-200 text-red-700 font-semibold text-xs py-2.5 px-3 rounded-xl"
+          class="bg-red-50 border border-red-200 text-red-700 font-bold text-xs py-2.5 px-3 rounded-xl"
         >
           איפוס לברירת מחדל
         </button>
@@ -403,189 +412,274 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'gadi_coffee_guide_v12';
-    const LEGACY_STORAGE_KEYS = ['gadi_coffee_guide_v11', 'gadi_coffee_guide_v10_clean'];
+    const STORAGE_KEY = 'gadi_coffee_guide_v14';
+    const LEGACY_STORAGE_KEYS = ['gadi_coffee_guide_v13', 'gadi_coffee_guide_v12', 'gadi_coffee_guide_v11', 'gadi_coffee_guide_v10_clean'];
 
-    // Full dataset of all 135 unique places across Israel
+    // Normalize legacy Hebrew tags into canonical keys so filters & badges stay consistent
+    const TAG_NORMALIZATION_MAP = {
+      'שבת': 'shabbat',
+      'מאפייה': 'bakery',
+      'עגלת קפה': 'cart',
+      'ספיישלטי': 'specialty',
+      'חדש': 'new',
+      'מסעדה': 'restaurant',
+      'shabbat': 'shabbat',
+      'bakery': 'bakery',
+      'cart': 'cart',
+      'specialty': 'specialty',
+      'new': 'new',
+      'restaurant': 'restaurant',
+      'cafe': 'cafe'
+    };
+
+    function normalizeTags(tags) {
+      if (!Array.isArray(tags)) return [];
+      const set = new Set();
+      tags.forEach((t) => {
+        const mapped = TAG_NORMALIZATION_MAP[t];
+        if (mapped) set.add(mapped);
+      });
+      return Array.from(set);
+    }
+
+    // Full dataset of all 157 places (Moshitz Coffee Roastery + 156 accumulated places)
     const INITIAL_PLACES = [
-      // ================= TEL AVIV (47) =================
-      { id: 'tlv-d298', name: 'D298', region: 'תל אביב', subRegion: 'צפון הישן / דיזנגוף', address: 'דיזנגוף 298, תל אביב-יפו', hours: "א'-ה' 07:30-20:00, ו' 07:30-17:00, שבת 08:00-20:00", tags: ['שבת', 'חדש', 'ספיישלטי'], notes: 'בית קפה שכונתי בצפון דיזנגוף (טלפון: 073-727-2988, טווח מחירים 1–50 ₪). פתוח רצוף כל השבוע כולל שבת מ-08:00.', fav: true, visited: false },
-      { id: 'tlv-gat-rimon', name: 'גת רימון (Gat Rimon Coffee & Wine)', region: 'תל אביב', subRegion: 'פארק המסילה / גן החשמל', address: 'גת רימון 13, פארק המסילה, תל אביב-יפו', hours: "א'-ה' 08:00-23:00, ו' 08:00-17:00, שבת 09:00-23:00", tags: ['שבת', 'חדש', 'ספיישלטי'], notes: 'בית קפה ויין על פארק המסילה • דירוג 4.7 ⭐ (186 ביקורות).', fav: true, visited: false },
-      { id: 'tlv-1', name: 'P.O.C Cafe', region: 'תל אביב', subRegion: 'דרום / שוק לוינסקי', address: 'כפר גלעדי 48, שוק לוינסקי, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'קפה ספיישלטי מעולה בשוק לוינסקי, פתוח בשבת.', fav: false, visited: false },
-      { id: 'tlv-2', name: 'קופי קלאב (Coffee Club)', region: 'תל אביב', subRegion: 'פלורנטין / לילינבלום', address: 'פלורנטין / לילינבלום, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'קפה מוקפד ואווירה תל אביבית בשבת.', fav: false, visited: false },
-      { id: 'tlv-3', name: 'HOC (House of Coffee)', region: 'תל אביב', subRegion: 'כרם התימנים', address: 'התבור 2, כרם התימנים, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'מקדש קפה ספיישלטי בכרם, חליטות מיוחדות וקפה קר.', fav: false, visited: false },
-      { id: 'tlv-4', name: 'קפה 38', region: 'תל אביב', subRegion: 'לב העיר', address: 'הירקון 38 / אלנבי, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'בית קפה שכונתי חדש, פתוח בשבת.', fav: false, visited: false },
-      { id: 'tlv-5', name: 'טימוטי (Timothy)', region: 'תל אביב', subRegion: 'רוטשילד', address: 'שדרות רוטשילד, תל אביב', hours: '', tags: ['שבת'], notes: 'קפה קלוי במקום לאורך השדרה, פתוח בשבת.', fav: false, visited: false },
-      { id: 'tlv-6', name: '6 במאי', region: 'תל אביב', subRegion: 'כיכר דיזנגוף', address: 'כיכר דיזנגוף / ריינס, תל אביב', hours: '', tags: ['שבת'], notes: 'בית קפה שכונתי ותיק ליד כיכר דיזנגוף, פתוח בשבת.', fav: false, visited: false },
-      { id: 'tlv-7', name: 'קפה נחת', region: 'תל אביב', subRegion: 'כיכר דיזנגוף', address: 'כיכר דיזנגוף 1, תל אביב', hours: '', tags: ['שבת', 'ספיישלטי'], notes: 'בית קלייה וקפה ספיישלטי מהמובילים בארץ, מול הכיכר.', fav: false, visited: false },
-      { id: 'tlv-8', name: 'בוקה (Bocca)', region: 'תל אביב', subRegion: 'הצפון הישן / לב העיר', address: 'יהודה המכבי / אחד העם, תל אביב', hours: '', tags: ['שבת'], notes: 'בראנץ׳, מאפים וקפה מעולה בשבת.', fav: false, visited: false },
-      { id: 'tlv-9', name: 'דה סטריטס (The Streets)', region: 'תל אביב', subRegion: 'מרכז העיר', address: "קינג ג'ורג' 70, תל אביב", hours: '', tags: ['שבת'], notes: 'פתוח כל השבוע כולל שבת, אוכל וקפה.', fav: false, visited: false },
-      { id: 'tlv-10', name: 'נורדיניו', region: 'תל אביב', subRegion: 'נחלת בנימין', address: 'נחלת בנימין 27, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'מאפים מופלאים מבית קפה נורדוי וקפה מעולה.', fav: false, visited: false },
-      { id: 'tlv-11', name: 'אדא חנינא', region: 'תל אביב', subRegion: 'שוק הפשפשים יפו', address: 'רבי חנינא 9, שוק הפשפשים, יפו', hours: '', tags: ['שבת'], notes: 'פנינה יפואית בלב שוק הפשפשים, פתוח בשבת.', fav: false, visited: false },
-      { id: 'tlv-12', name: 'התחתית', region: 'תל אביב', subRegion: 'לב העיר', address: 'לינקולן 9, תל אביב', hours: '', tags: ['שבת'], notes: 'מוסד תל אביבי קלאסי הפתוח בשבת.', fav: false, visited: false },
-      { id: 'tlv-13', name: 'בוסר (Bosser)', region: 'תל אביב', subRegion: 'גן החשמל', address: 'החשמל 5, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'קפה, יין ואווירה מיוחדת בגן החשמל.', fav: false, visited: false },
-      { id: 'tlv-14', name: 'קפה ברזילי', region: 'תל אביב', subRegion: 'גן החשמל', address: 'ברזילי 5, תל אביב', hours: '', tags: ['שבת'], notes: 'קפה שכונתי באזור ברזילי / החשמל.', fav: false, visited: false },
-      { id: 'tlv-15', name: 'קפה בית', region: 'תל אביב', subRegion: 'לבונטין / גן החשמל', address: 'לבונטין / גן החשמל, תל אביב', hours: '', tags: ['שבת'], notes: 'בית קפה חמים ונעים בשבת.', fav: false, visited: false },
-      { id: 'tlv-16', name: 'קפה עוטף', region: 'תל אביב', subRegion: 'שרונה / מתחם התחנה', address: 'שרונה / מתחם התחנה, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'בית קפה חברתי מבית עוטף עזה עם תוצרת מעולה.', fav: false, visited: false },
-      { id: 'tlv-17', name: 'קפה Blue / בלו קפה', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'בן יהודה / הצפון הישן, תל אביב', hours: '', tags: ['שבת', 'חדש'], notes: 'בית קפה שכונתי פתוח בשבת.', fav: false, visited: false },
-      { id: 'tlv-18', name: 'גרציאני', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'אבן גבירול / דיזנגוף, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'בית קפה ומאפייה משובחת.', fav: false, visited: false },
-      { id: 'tlv-19', name: 'איטס בית חנה (Eats)', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'שדרות בן גוריון 75, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'מאפים, עוגות וקפה משובח בבית חנה.', fav: false, visited: false },
-      { id: 'tlv-20', name: 'הבייקרי (The Bakery)', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'יד חרוצים / אבן גבירול, תל אביב', hours: '', tags: ['שבת', 'מאפייה'], notes: 'המאפייה של R2M – לחמים, קרואסונים וקפה.', fav: false, visited: false },
-      { id: 'tlv-21', name: 'עמיתה', region: 'תל אביב', subRegion: 'פלורנטין / דרך שלמה', address: 'דרך שלמה 10, פלורנטין, תל אביב', hours: '', tags: ['מאפייה', 'שבת'], notes: 'מאפיית בוטיק מובילה ללחמי מחמצת ומאפי בוקר.', fav: false, visited: false },
-      { id: 'tlv-22', name: 'חגי והלחם', region: 'תל אביב', subRegion: 'נחלת יצחק / מרכז ת"א', address: 'נחלת יצחק / מרכז תל אביב', hours: '', tags: ['מאפייה'], notes: 'מאפיית מחמצת ארטיזנלית מעולה.', fav: false, visited: false },
-      { id: 'tlv-23', name: 'שרויטמן', region: 'תל אביב', subRegion: 'נחלת יצחק', address: 'נחלת יצחק 30, תל אביב', hours: '', tags: ['מאפייה'], notes: 'המאפייה של ערן שרויטמן – פרעצלים, לחמים ומאפים.', fav: false, visited: false },
-      { id: 'tlv-24', name: 'שאור', region: 'תל אביב', subRegion: 'מרכז תל אביב', address: 'מרכז תל אביב', hours: '', tags: ['מאפייה'], notes: 'מאפיית לחמי מחמצת ומאפים.', fav: false, visited: false },
-      { id: 'tlv-25', name: 'אלון שבו שינקין', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 26, תל אביב', hours: '', tags: ['מאפייה', 'חדש'], notes: 'פטיסרי מרהיב של אלון שבו בלב שינקין.', fav: false, visited: false },
-      { id: 'tlv-26', name: "קפה אלג'יר", region: 'תל אביב', subRegion: 'מרכז ת"א', address: "אלג'יר / מרכז תל אביב", hours: '', tags: ['חדש'], notes: 'בית קפה חדש ומסקרן במרכז העיר.', fav: false, visited: false },
-      { id: 'tlv-27', name: 'קפה וילנד', region: 'תל אביב', subRegion: 'נווה צדק', address: 'וילנד / נווה צדק, תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש באזור נווה צדק.', fav: false, visited: false },
-      { id: 'tlv-28', name: 'קפה בלפור', region: 'תל אביב', subRegion: 'לב העיר', address: 'בלפור, לב העיר, תל אביב', hours: '', tags: ['חדש'], notes: 'קפה שכונתי חדש ברחוב בלפור.', fav: false, visited: false },
-      { id: 'tlv-29', name: 'עפאים', region: 'תל אביב', subRegion: 'מרכז ת"א', address: 'תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'תוצרת חקלאית אורגנית, לחמים, גבינות וקפה מבית משק עפאים.', fav: false, visited: false },
-      { id: 'tlv-30', name: 'Common People', region: 'תל אביב', subRegion: 'לב העיר', address: 'אחד העם 32, תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'בית קפה חדש באחד העם 32.', fav: false, visited: false },
-      { id: 'tlv-31', name: 'נומנה (Nomena)', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש', 'מאפייה', 'ספיישלטי'], notes: 'מאפייה ובית קפה מומלץ במיוחד.', fav: true, visited: false },
-      { id: 'tlv-32', name: "צ'אצ'וס (Chacho's)", region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'בית קפה חדש ומומלץ בתל אביב.', fav: true, visited: false },
-      { id: 'tlv-33', name: 'קפה ספסל', region: 'תל אביב', subRegion: 'רוטשילד / לב העיר', address: 'רוטשילד / לב העיר, תל אביב', hours: '', tags: ['חדש'], notes: 'קפה שכונתי באווירת רחוב קלילה.', fav: false, visited: false },
-      { id: 'tlv-34', name: 'קפה נחמני', region: 'תל אביב', subRegion: 'לב העיר', address: 'נחמני, לב העיר, תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה ברחוב נחמני.', fav: false, visited: false },
-      { id: 'tlv-35', name: 'קפה דייזי (Daisy)', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
-      { id: 'tlv-36', name: 'עמיתא ביאליק', region: 'תל אביב', subRegion: 'לב העיר', address: 'ביאליק, לב העיר, תל אביב', hours: '', tags: ['חדש', 'מאפייה'], notes: 'הסניף של מאפיית עמיתה ברחוב ביאליק.', fav: false, visited: false },
-      { id: 'tlv-37', name: 'אדא לוינסקי', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'לוינסקי 41, תל אביב', hours: '', tags: ['חדש'], notes: 'הסניף של אדא בשוק לוינסקי.', fav: false, visited: false },
-      { id: 'tlv-38', name: 'עילה', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 28, תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה בשינקין 28.', fav: false, visited: false },
-      { id: 'tlv-39', name: 'Mae Coffee', region: 'תל אביב', subRegion: 'לב העיר / מרכז', address: 'מונטיפיורי / אבן גבירול, תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'בית קלייה וקפה ספיישלטי משובח.', fav: false, visited: false },
-      { id: 'tlv-40', name: 'קפה בר', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'קפה ובר שכונתי.', fav: false, visited: false },
-      { id: 'tlv-41', name: 'Fugazi', region: 'תל אביב', subRegion: 'פלורנטין / נווה צדק', address: 'פלורנטין / נווה צדק, תל אביב', hours: '', tags: ['חדש'], notes: 'מקום חדש בתל אביב.', fav: false, visited: false },
-      { id: 'tlv-42', name: 'Norish', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
-      { id: 'tlv-43', name: 'Coffee Lane', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש', 'ספיישלטי'], notes: 'קפה ספיישלטי חדש בתל אביב.', fav: false, visited: false },
-      { id: 'tlv-44', name: 'Paraiso', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
-      { id: 'tlv-45', name: 'Lima', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', tags: ['חדש'], notes: 'בית קפה חדש בתל אביב.', fav: false, visited: false },
+      // ================= NEW TOP ITEM - NORTH / UPPER GALILEE =================
+      { id: 'nr-ug-moshitz', name: 'קפה מושיץ (Moshitz Coffee Roastery)', region: 'צפון', subRegion: 'גליל עליון', address: 'קיבוץ מחניים', hours: 'נפתח ב-08:00 (סגור בימי א׳)', categories: ['cafe', 'specialty'], notes: 'דירוג 4.8 ⭐ (357 ביקורות) | 1–50 ₪ | בית קלייה ובית קפה מעולה במחניים • טלפון: 04-693-3281.', favorite: true, visited: false },
 
-      // ================= HAIFA TOP 10 (10) =================
-      { id: 'hfa-1', name: 'ברדא (מקום 1 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'הנמל 6, העיר התחתית, חיפה', hours: '', tags: ['מאפייה', 'ספיישלטי'], notes: 'מקום 1 בדירוג חיפה – מאפייה ארטיזנלית ובית קפה בעיר התחתית.', fav: true, visited: false },
-      { id: 'hfa-2', name: 'סאלי (מקום 2 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'העיר התחתית, חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 2 בדירוג חיפה – מאפים מופלאים וקפה מצוין.', fav: false, visited: false },
-      { id: 'hfa-3', name: 'קפה קוקו (מקום 3 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'מסדה / הדר, חיפה', hours: '', tags: ['ספיישלטי'], notes: 'מקום 3 בדירוג חיפה – קפה ספיישלטי ואווירה שכונתית.', fav: false, visited: false },
-      { id: 'hfa-4', name: 'OOGA (מקום 4 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'הכרמל / העיר התחתית, חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 4 בדירוג חיפה – מאפים ועוגות בעבודת יד.', fav: false, visited: false },
-      { id: 'hfa-5', name: 'סאנפלאוור בייקרי (מקום 5 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 5 בדירוג חיפה – מאפייה ובית קפה.', fav: false, visited: false },
-      { id: 'hfa-6', name: 'גל בייקרי (מקום 6 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: ['מאפייה'], notes: 'מקום 6 בדירוג חיפה – בייקרי וקפה ותיק ואהוב.', fav: false, visited: false },
-      { id: 'hfa-7', name: 'סארו (מקום 7 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: ['מאפייה', 'ספיישלטי'], notes: 'מקום 7 בדירוג חיפה – קפה ומאפים משובחים.', fav: false, visited: false },
-      { id: 'hfa-8', name: 'קפה טלק (מקום 8 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'סירקין / תלפיות, חיפה', hours: '', tags: ['ספיישלטי'], notes: 'מקום 8 בדירוג חיפה – קפה ספיישלטי בשוק תלפיות.', fav: false, visited: false },
-      { id: 'hfa-9', name: 'קפה נעימה (מקום 9 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: [], notes: 'מקום 9 בדירוג חיפה – בית קפה נעים וביתי.', fav: false, visited: false },
-      { id: 'hfa-10', name: 'יורדי (מקום 10 בחיפה)', region: 'חיפה', subRegion: 'חיפה', address: 'חיפה', hours: '', tags: [], notes: 'מקום 10 בדירוג חיפה.', fav: false, visited: false },
+      // ================= NEW 21 RESTAURANTS & CULINARY SPOTS =================
+      { id: 'new-nesher-1', name: 'הטאבון של אסתר', region: 'חיפה והסביבה', subRegion: 'נשר', address: 'נשר', hours: '', categories: ['restaurant', 'bakery'], notes: "דירוג 5.0 ⭐ (30 ביקורות) | 50–100 ₪ | מאפייה ומסעדת טאבון בשרית וכשרה בנשר, מתמחה במאפים חמים מטאבון אבן, סמבוסק, פרנה ולחמעג'ון באווירה ביתית.", favorite: true, visited: false },
+
+      // Tel Aviv Market Culinary Tour - Shuk HaCarmel (5)
+      { id: 'tlv-mkt-carmel-1', name: 'בורקס תורכי אמיתי', region: 'תל אביב', subRegion: 'שוק הכרמל', address: 'הכרמל 39, תל אביב', hours: '', categories: ['restaurant', 'bakery'], notes: 'סיור קולינרי בשוק הכרמל • בורקס תורכי פריך וחם מהתנור.', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-2', name: 'הכרמל 40 (כריך דייגים)', region: 'תל אביב', subRegion: 'שוק הכרמל', address: 'הכרמל 40, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק הכרמל • כריכי דגים טריים ולוהטים בלב השוק.', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-3', name: 'M25', region: 'תל אביב', subRegion: 'שוק הכרמל', address: 'הכרמל 30, תל אביב', hours: '', categories: ['restaurant'], notes: 'מסעדת בשרים של השפים ירון קסטנבוים ויהונתן בורוביץ׳ בלב שוק הכרמל.', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-4', name: "המלבי'ה", region: 'תל אביב', subRegion: 'שוק הכרמל', address: 'גדרה 28, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק הכרמל • מלבי קרמי קלאסי ועצירה מתוקה.', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-5', name: 'הבסטה', region: 'תל אביב', subRegion: 'שוק הכרמל', address: 'השומר 40, תל אביב', hours: '', categories: ['restaurant', 'shabbat'], notes: 'סיור קולינרי בשוק הכרמל • מסעדת שוק אייקונית עם תפריט עונתי משתנה ויין מעולה.', favorite: true, visited: false },
+
+      // Tel Aviv Market Culinary Tour - Shuk Levinsky (5)
+      { id: 'tlv-mkt-levinsky-1', name: 'קפה קאימק', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'לוינסקי 49, תל אביב', hours: '', categories: ['restaurant', 'shabbat'], notes: 'סיור קולינרי בשוק לוינסקי • אוכל בלקני-ים תיכוני באווירה שמחה.', favorite: false, visited: false },
+      { id: 'tlv-mkt-levinsky-2', name: 'מעדניית יום טוב', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'לוינסקי 43, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק לוינסקי • מעדנייה ותיקה לגבינות, דגים כבושים ומטעמים.', favorite: false, visited: false },
+      { id: 'tlv-mkt-levinsky-3', name: 'פיתה לוינסקי', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'זבולון 7, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק לוינסקי • פיתות חמות מלאות בכל טוב.', favorite: false, visited: false },
+      { id: 'tlv-mkt-levinsky-4', name: 'דולי בייקרי', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'החלוצים 2, תל אביב', hours: '', categories: ['restaurant', 'bakery'], notes: 'סיור קולינרי בשוק לוינסקי • מאפייה וקונדיטוריה מעולה.', favorite: false, visited: false },
+      { id: 'tlv-mkt-levinsky-5', name: 'הקטן', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'לוינסקי 46, תל אביב', hours: '', categories: ['restaurant', 'shabbat'], notes: 'סיור קולינרי בשוק לוינסקי • בר-אוכל שכונתי קטן ומדויק.', favorite: false, visited: false },
+
+      // Tel Aviv Market Culinary Tour - Flea Market / Shuk HaPishpeshim (5)
+      { id: 'tlv-mkt-flea-1', name: 'קפה פועה', region: 'תל אביב', subRegion: 'שוק הפשפשים', address: 'רבי יוחנן 6, יפו, תל אביב', hours: '', categories: ['restaurant', 'shabbat'], notes: 'סיור קולינרי בשוק הפשפשים • מוסד יפואי אהוב לארוחות בוקר, צהריים וקפה.', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-2', name: 'הבורקס של ליאון', region: 'תל אביב', subRegion: 'שוק הפשפשים', address: 'עולי ציון 17, יפו, תל אביב', hours: '', categories: ['restaurant', 'bakery'], notes: 'סיור קולינרי בשוק הפשפשים • בורקס פילו בולגרי אגדי ביפו.', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-3', name: 'ויטושה (קבב בולגרי)', region: 'תל אביב', subRegion: 'שוק הפשפשים', address: 'יהודה הימית 3, יפו, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק הפשפשים • קבב בולגרי קלאסי על האש.', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-4', name: 'איטלקיה בפשפשים', region: 'תל אביב', subRegion: 'שוק הפשפשים', address: 'עולי ציון 16, יפו, תל אביב', hours: '', categories: ['restaurant', 'shabbat'], notes: 'סיור קולינרי בשוק הפשפשים • פסטות בעבודת יד, פיצות ויין בלב השוק.', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-5', name: 'כנאפה אלמהדי', region: 'תל אביב', subRegion: 'שוק הפשפשים', address: 'רבי נחמן 4, יפו, תל אביב', hours: '', categories: ['restaurant', 'shabbat'], notes: 'סיור קולינרי בשוק הפשפשים • כנאפה חמה ומתוקה.', favorite: false, visited: false },
+
+      // Tel Aviv Market Culinary Tour - Shuk HaTikva (5)
+      { id: 'tlv-mkt-tikva-1', name: 'הסאלוף', region: 'תל אביב', subRegion: 'שוק התקווה', address: 'התקווה 1, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק התקווה • מרקים תימניים, סאלוף ולחוח טרי.', favorite: false, visited: false },
+      { id: 'tlv-mkt-tikva-2', name: 'פוליס', region: 'תל אביב', subRegion: 'שוק התקווה', address: 'התקווה 10, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק התקווה • תחנת אוכל אותנטית בשוק.', favorite: false, visited: false },
+      { id: 'tlv-mkt-tikva-3', name: 'קובה התרנגול', region: 'תל אביב', subRegion: 'שוק התקווה', address: 'אצ"ל 64, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק התקווה • מרקי קובה עשירים וממולאים.', favorite: false, visited: false },
+      { id: 'tlv-mkt-tikva-4', name: 'בוסי בתקווה', region: 'תל אביב', subRegion: 'שוק התקווה', address: 'אצ"ל 41, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק התקווה • שיפודים, בשרים וסלטים מיתולוגיים.', favorite: false, visited: false },
+      { id: 'tlv-mkt-tikva-5', name: 'הפלודה של אילנה', region: 'תל אביב', subRegion: 'שוק התקווה', address: 'אצ"ל 42, תל אביב', hours: '', categories: ['restaurant'], notes: 'סיור קולינרי בשוק התקווה • פלודה פרסית מרעננת לקינוח.', favorite: false, visited: false },
+
+      // ================= EXISTING TEL AVIV CAFES & BAKERIES (47) =================
+      { id: 'tlv-d298', name: 'D298', region: 'תל אביב', subRegion: 'צפון הישן / דיזנגוף', address: 'דיזנגוף 298, תל אביב-יפו', hours: "א'-ה' 07:30-20:00, ו' 07:30-17:00, שבת 08:00-20:00", categories: ['cafe', 'shabbat', 'new', 'specialty'], notes: 'בית קפה שכונתי בצפון דיזנגוף (טלפון: 073-727-2988, טווח מחירים 1–50 ₪). פתוח רצוף כל השבוע כולל שבת מ-08:00.', favorite: true, visited: false },
+      { id: 'tlv-gat-rimon', name: 'גת רימון (Gat Rimon Coffee & Wine)', region: 'תל אביב', subRegion: 'פארק המסילה / גן החשמל', address: 'גת רימון 13, פארק המסילה, תל אביב-יפו', hours: "א'-ה' 08:00-23:00, ו' 08:00-17:00, שבת 09:00-23:00", categories: ['cafe', 'shabbat', 'new', 'specialty'], notes: 'בית קפה ויין על פארק המסילה • דירוג 4.7 ⭐ (186 ביקורות).', favorite: true, visited: false },
+      { id: 'tlv-32', name: "צ'אצ'וס (Chacho's)", region: 'תל אביב', subRegion: 'תל אביב', address: 'גאולה 51, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'בית קפה מומלץ במיוחד בתל אביב, פתוח בשבת.', favorite: true, visited: false },
+      { id: 'tlv-31', name: 'נומנה (Nomena)', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'מאפייה ובית קפה ספיישלטי מומלץ במיוחד.', favorite: true, visited: false },
+      { id: 'tlv-1', name: 'P.O.C Cafe', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'כפר גלעדי 48, שוק לוינסקי, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה ספיישלטי מעולה בשוק לוינסקי, פתוח בשבת.', favorite: true, visited: false },
+      { id: 'tlv-2', name: 'קופי קלאב (Coffee Club)', region: 'תל אביב', subRegion: 'פלורנטין / לילינבלום', address: 'פלורנטין / לילינבלום, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה מוקפד ואווירה תל אביבית בשבת.', favorite: true, visited: false },
+      { id: 'tlv-3', name: 'HOC (House of Coffee)', region: 'תל אביב', subRegion: 'כרם התימנים', address: 'התבור 2, כרם התימנים, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'מקדש קפה ספיישלטי בכרם, חליטות מיוחדות וקפה קר.', favorite: true, visited: false },
+      { id: 'tlv-4', name: 'קפה 38', region: 'תל אביב', subRegion: 'לב העיר', address: 'הירקון 38 / אלנבי, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty', 'new'], notes: 'בית קפה שכונתי חדש, פתוח בשבת.', favorite: true, visited: false },
+      { id: 'tlv-5', name: 'טימוטי (Timothy)', region: 'תל אביב', subRegion: 'רוטשילד', address: 'שדרות רוטשילד, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה קלוי במקום לאורך השדרה, פתוח בשבת.', favorite: false, visited: false },
+      { id: 'tlv-6', name: '6 במאי', region: 'תל אביב', subRegion: 'כיכר מסריק', address: 'כיכר מסריק, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'בית קפה שכונתי ותיק בכיכר מסריק, פתוח בשבת.', favorite: false, visited: false },
+      { id: 'tlv-7', name: 'קפה נחת', region: 'תל אביב', subRegion: 'כיכר דיזנגוף', address: 'כיכר דיזנגוף 1, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'בית קלייה וקפה ספיישלטי מהמובילים בארץ, מול הכיכר.', favorite: true, visited: false },
+      { id: 'tlv-8', name: 'בוקה (Bocca)', region: 'תל אביב', subRegion: 'הצפון הישן / לב העיר', address: 'יהודה המכבי / אחד העם, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'בראנץ׳, מאפים וקפה מעולה בשבת.', favorite: false, visited: false },
+      { id: 'tlv-9', name: 'דה סטריטס (The Streets)', region: 'תל אביב', subRegion: 'מרכז העיר', address: "קינג ג'ורג' 70, תל אביב", hours: '', categories: ['cafe', 'shabbat'], notes: 'פתוח כל השבוע כולל שבת, אוכל וקפה.', favorite: false, visited: false },
+      { id: 'tlv-10', name: 'נורדיניו (Nordinyo)', region: 'תל אביב', subRegion: 'נחלת בנימין', address: 'נחלת בנימין 27, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'bakery'], notes: 'מאפים מופלאים מבית קפה נורדוי וקפה מעולה.', favorite: true, visited: false },
+      { id: 'tlv-11', name: 'אדא חנינא', region: 'תל אביב', subRegion: 'שוק הפשפשים', address: 'רבי חנינא 9, שוק הפשפשים, יפו', hours: '', categories: ['cafe', 'shabbat'], notes: 'פנינה יפואית בלב שוק הפשפשים, פתוח בשבת.', favorite: true, visited: false },
+      { id: 'tlv-12', name: 'התחתית', region: 'תל אביב', subRegion: 'לב העיר', address: 'לינקולן 9, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'מוסד תל אביבי קלאסי הפתוח בשבת.', favorite: true, visited: false },
+      { id: 'tlv-13', name: 'בוסר (Bosser)', region: 'תל אביב', subRegion: 'גן החשמל', address: 'החשמל 5, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'new'], notes: 'קפה, יין ואווירה מיוחדת בגן החשמל.', favorite: false, visited: false },
+      { id: 'tlv-14', name: 'קפה ברזילי', region: 'תל אביב', subRegion: 'גן החשמל', address: 'ברזילי 12, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה שכונתי וספיישלטי באזור ברזילי / החשמל.', favorite: true, visited: false },
+      { id: 'tlv-15', name: 'קפה בית', region: 'תל אביב', subRegion: 'לבונטין / גן החשמל', address: 'לבונטין / גן החשמל, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'בית קפה חמים ונעים בשבת.', favorite: false, visited: false },
+      { id: 'tlv-16', name: 'קפה עוטף', region: 'תל אביב', subRegion: 'שרונה / מתחם התחנה', address: 'שרונה / מתחם התחנה, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'new'], notes: 'בית קפה חברתי מבית עוטף עזה עם תוצרת מעולה.', favorite: false, visited: false },
+      { id: 'tlv-17', name: 'קפה Blue / בלו קפה', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'בן יהודה / הצפון הישן, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'new'], notes: 'בית קפה שכונתי פתוח בשבת.', favorite: false, visited: false },
+      { id: 'tlv-18', name: 'גרציאני', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'אבן גבירול / דיזנגוף, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'bakery'], notes: 'בית קפה ומאפייה משובחת.', favorite: false, visited: false },
+      { id: 'tlv-19', name: 'איטס בית חנה', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'שדרות בן גוריון 75, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'מאפים, עוגות וקפה משובח בבית חנה.', favorite: false, visited: false },
+      { id: 'tlv-20', name: 'הבייקרי (The Bakery)', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'אבן גבירול / יד חרוצים, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'bakery'], notes: 'המאפייה של R2M – לחמים, קרואסונים וקפה.', favorite: false, visited: false },
+      { id: 'tlv-21', name: 'עמיתה (Amita)', region: 'תל אביב', subRegion: 'פלורנטין', address: 'סלמה 10, תל אביב', hours: '', categories: ['bakery'], notes: 'מאפיית בוטיק מובילה ללחמי מחמצת ומאפי בוקר.', favorite: true, visited: false },
+      { id: 'tlv-22', name: 'חגי והלחם', region: 'תל אביב', subRegion: 'מרכז ת"א', address: 'תל אביב', hours: '', categories: ['bakery'], notes: 'מאפיית מחמצת ארטיזנלית מעולה.', favorite: true, visited: false },
+      { id: 'tlv-23', name: 'שרויטמן', region: 'תל אביב', subRegion: 'נחלת יצחק', address: 'נחלת יצחק 30, תל אביב', hours: '', categories: ['bakery'], notes: 'המאפייה של ערן שרויטמן – פרעצלים, לחמים ומאפים.', favorite: true, visited: false },
+      { id: 'tlv-24', name: 'שאור', region: 'תל אביב', subRegion: 'מרכז תל אביב', address: 'מרכז תל אביב', hours: '', categories: ['bakery'], notes: 'מאפיית לחמי מחמצת ומאפים.', favorite: false, visited: false },
+      { id: 'tlv-25', name: 'אלון שבו', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 26, תל אביב', hours: '', categories: ['bakery', 'new'], notes: 'פטיסרי מרהיב של אלון שבו בלב שינקין.', favorite: false, visited: false },
+      { id: 'tlv-26', name: "קפה אלג'יר", region: 'תל אביב', subRegion: 'מרכז ת"א', address: "אלג'יר / מרכז תל אביב", hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש ומסקרן במרכז העיר.', favorite: false, visited: false },
+      { id: 'tlv-27', name: 'קפה וילנד', region: 'תל אביב', subRegion: 'נווה צדק', address: 'וילנד / נווה צדק, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש באזור נווה צדק.', favorite: false, visited: false },
+      { id: 'tlv-28', name: 'קפה בלפור', region: 'תל אביב', subRegion: 'לב העיר', address: 'בלפור, לב העיר, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'קפה שכונתי חדש ברחוב בלפור.', favorite: false, visited: false },
+      { id: 'tlv-29', name: 'עפאים', region: 'תל אביב', subRegion: 'מרכז ת"א', address: 'תל אביב', hours: '', categories: ['cafe', 'new', 'bakery'], notes: 'תוצרת חקלאית אורגנית, לחמים, גבינות וקפה מבית משק עפאים.', favorite: false, visited: false },
+      { id: 'tlv-30', name: 'Common People', region: 'תל אביב', subRegion: 'לב העיר', address: 'אחד העם 32, תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'בית קפה חדש באחד העם 32.', favorite: false, visited: false },
+      { id: 'tlv-33', name: 'קפה ספסל', region: 'תל אביב', subRegion: 'רוטשילד / לב העיר', address: 'רוטשילד / לב העיר, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'קפה שכונתי באווירת רחוב קלילה.', favorite: false, visited: false },
+      { id: 'tlv-34', name: 'קפה נחמני', region: 'תל אביב', subRegion: 'לב העיר', address: 'נחמני, לב העיר, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה ברחוב נחמני.', favorite: false, visited: false },
+      { id: 'tlv-35', name: 'קפה דייזי', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
+      { id: 'tlv-36', name: 'עמיתא ביאליק', region: 'תל אביב', subRegion: 'לב העיר', address: 'ביאליק, לב העיר, תל אביב', hours: '', categories: ['bakery', 'new'], notes: 'הסניף של מאפיית עמיתה ברחוב ביאליק.', favorite: false, visited: false },
+      { id: 'tlv-37', name: 'אדא לוינסקי', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'לוינסקי 41, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'הסניף של אדא בשוק לוינסקי.', favorite: false, visited: false },
+      { id: 'tlv-38', name: 'עילה', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 28, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה בשינקין 28.', favorite: false, visited: false },
+      { id: 'tlv-39', name: 'Mae Coffee', region: 'תל אביב', subRegion: 'לב העיר / מרכז', address: 'מונטיפיורי / אבן גבירול, תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'בית קלייה וקפה ספיישלטי משובח.', favorite: false, visited: false },
+      { id: 'tlv-40', name: 'קפה בר', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'קפה ובר שכונתי.', favorite: false, visited: false },
+      { id: 'tlv-41', name: 'Fugazi', region: 'תל אביב', subRegion: 'פלורנטין / נווה צדק', address: 'פלורנטין / נווה צדק, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'מקום חדש בתל אביב.', favorite: false, visited: false },
+      { id: 'tlv-42', name: 'Norish', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
+      { id: 'tlv-43', name: 'Coffee Lane', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'קפה ספיישלטי חדש בתל אביב.', favorite: false, visited: false },
+      { id: 'tlv-44', name: 'Paraiso', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
+      { id: 'tlv-45', name: 'Lima', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
 
       // ================= PARDES HANNA & SURROUNDINGS (13) =================
-      { id: 'ph-1', name: 'לפה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'מאפייה ובייקרי בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-2', name: 'לה מוזה פטיסרי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'פטיסרי ומאפים צרפתיים בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-3', name: 'אלחנן תרבות לחם', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'קיבוץ משמרות (פרדס חנה)', hours: '', tags: ['מאפייה'], notes: 'מאפיית לחמי מחמצת ומאפים מהמפורסמות בארץ בקיבוץ משמרות.', fav: true, visited: false },
-      { id: 'ph-4', name: 'נוני ופורטונה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'מאפייה ובית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-5', name: 'קפה ויעל', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-6', name: 'בלומס (Blooms)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['עגלת קפה', 'מאפייה'], notes: 'עגלת קפה ובייקרי בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-7', name: 'קפה הצבי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ובית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-8', name: 'גליל 42', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'הגליל 42, פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה ברחוב הגליל 42, פרדס חנה.', fav: false, visited: false },
-      { id: 'ph-9', name: 'גבריאלה ורות', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['מאפייה'], notes: 'בייקרי ובית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-10', name: 'קפה איזבלה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-11', name: 'נוילנד', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-12', name: 'ליוון', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: [], notes: 'בית קפה בפרדס חנה-כרכור.', fav: false, visited: false },
-      { id: 'ph-13', name: 'קפה בחורשה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה באווירה ירוקה בחורשה, פרדס חנה.', fav: false, visited: false },
+      { id: 'ph-1', name: 'לפה (Laffa / Lapa)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'מאפייה ובייקרי בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-2', name: 'לה מוזה פטיסרי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'פטיסרי ומאפים צרפתיים בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-3', name: 'אלחנן תרבות לחם', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'קיבוץ משמרות (פרדס חנה)', hours: '', categories: ['bakery'], notes: 'מאפיית לחמי מחמצת ומאפים מהמפורסמות בארץ בקיבוץ משמרות.', favorite: true, visited: false },
+      { id: 'ph-4', name: 'נוני ופורטונה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'מאפייה ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-5', name: 'קפה ויעל', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-6', name: 'בלומס (Blooms)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה ובייקרי בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-7', name: 'קפה הצבי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-8', name: 'גליל 42', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'הגליל 42, פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה ברחוב הגליל 42, פרדס חנה.', favorite: false, visited: false },
+      { id: 'ph-9', name: 'גבריאלה ורות', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'בייקרי ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-10', name: 'קפה איזבלה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-11', name: 'נוילנד', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-12', name: 'ליוון (Liwan)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-13', name: 'קפה בחורשה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה באווירה ירוקה בחורשה, פרדס חנה.', favorite: false, visited: false },
+
+      // ================= HAIFA & SURROUNDINGS (10 existing + 1 new = 11) =================
+      { id: 'hfa-1', name: 'ברדא (Barda)', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'הנמל 6, העיר התחתית, חיפה', hours: '', categories: ['bakery'], notes: 'מקום 1 בדירוג חיפה – מאפייה ארטיזנלית ובית קפה בעיר התחתית.', favorite: true, visited: false },
+      { id: 'hfa-2', name: 'סאלי (Sally)', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'העיר התחתית, חיפה', hours: '', categories: ['bakery'], notes: 'מקום 2 בדירוג חיפה – מאפים מופלאים וקפה מצוין.', favorite: false, visited: false },
+      { id: 'hfa-3', name: 'קפה קוקו', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'מסדה / הדר, חיפה', hours: '', categories: ['cafe'], notes: 'מקום 3 בדירוג חיפה – קפה ספיישלטי ואווירה שכונתית.', favorite: false, visited: false },
+      { id: 'hfa-4', name: 'OOGA', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'הכרמל / העיר התחתית, חיפה', hours: '', categories: ['bakery'], notes: 'מקום 4 בדירוג חיפה – מאפים ועוגות בעבודת יד.', favorite: false, visited: false },
+      { id: 'hfa-5', name: 'סאנפלאוור בייקרי', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'חיפה', hours: '', categories: ['bakery'], notes: 'מקום 5 בדירוג חיפה – מאפייה ובית קפה.', favorite: false, visited: false },
+      { id: 'hfa-6', name: 'גל בייקרי', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'חיפה', hours: '', categories: ['bakery'], notes: 'מקום 6 בדירוג חיפה – בייקרי וקפה ותיק ואהוב.', favorite: false, visited: false },
+      { id: 'hfa-7', name: 'סארו', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'חיפה', hours: '', categories: ['cafe'], notes: 'מקום 7 בדירוג חיפה – קפה ומאפים משובחים.', favorite: false, visited: false },
+      { id: 'hfa-8', name: 'קפה טלק', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'סירקין / תלפיות, חיפה', hours: '', categories: ['cafe', 'specialty'], notes: 'מקום 8 בדירוג חיפה – קפה ספיישלטי בשוק תלפיות.', favorite: false, visited: false },
+      { id: 'hfa-9', name: 'קפה נעימה', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'חיפה', hours: '', categories: ['cafe'], notes: 'מקום 9 בדירוג חיפה – בית קפה נעים וביתי.', favorite: false, visited: false },
+      { id: 'hfa-10', name: 'יורדי', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'חיפה', hours: '', categories: ['cafe'], notes: 'מקום 10 בדירוג חיפה.', favorite: false, visited: false },
 
       // ================= NORTH: UPPER GALILEE (3) =================
-      { id: 'nr-ug-1', name: 'עגלת קפה זהבה / פארק הזהב', region: 'צפון', subRegion: 'גליל עליון', address: 'אורי אילן 6, פארק הזהב, קריית שמונה', hours: "ב'-ד' 08:00-15:00, ה' 08:00-22:00, ו' 08:00-13:00", tags: ['עגלת קפה'], notes: 'לגדות נחל עין הזהב. כשרות מהדרין, כריכים, סלטים, מאפים, פיצות ומרקים + אופציות ללא גלוטן.', fav: false, visited: false },
-      { id: 'nr-ug-2', name: 'החווה בכפר הנשיא', region: 'צפון', subRegion: 'גליל עליון', address: 'כפר הנשיא', hours: "ב'-ד' ו-ו' 08:00-14:00, ה' עד 22:00, שבת עד 16:00", tags: ['עגלת קפה', 'שבת'], notes: 'מרחב פסטורלי עם חיות משק מול נופי העמק וההרים. שפע אופציות טבעוניות (קציצות זוקיני, סלטים, גרנולה).', fav: false, visited: false },
-      { id: 'nr-ug-3', name: 'אפרתוש / אביטל', region: 'צפון', subRegion: 'גליל עליון', address: 'אביטל, הגליל העליון', hours: '', tags: ['עגלת קפה'], notes: 'במרחבים פתוחים מול נופי העמק וההרים – פינת קסם לאוכל, קפה ודרינק.', fav: false, visited: false },
+      { id: 'nr-ug-1', name: 'עגלת קפה זהבה / פארק הזהב', region: 'צפון', subRegion: 'גליל עליון', address: 'אורי אילן 6, פארק הזהב, קריית שמונה', hours: "ב'-ד' 08:00-15:00, ה' 08:00-22:00, ו' 08:00-13:00", categories: ['cart'], notes: 'לגדות נחל עין הזהב. כשרות מהדרין, כריכים, סלטים, מאפים, פיצות ומרקים + אופציות ללא גלוטן.', favorite: false, visited: false },
+      { id: 'nr-ug-2', name: 'החווה בכפר הנשיא', region: 'צפון', subRegion: 'גליל עליון', address: 'כפר הנשיא', hours: "ב'-ד' ו-ו' 08:00-14:00, ה' עד 22:00, שבת עד 16:00", categories: ['cart', 'shabbat'], notes: 'מרחב פסטורלי עם חיות משק מול נופי העמק וההרים. שפע אופציות טבעוניות (קציצות זוקיני, סלטים, גרנולה).', favorite: false, visited: false },
+      { id: 'nr-ug-3', name: 'אפרתוש / אביטל', region: 'צפון', subRegion: 'גליל עליון', address: 'אביטל, הגליל העליון', hours: '', categories: ['cart'], notes: 'במרחבים פתוחים מול נופי העמק וההרים – פינת קסם לאוכל, קפה ודרינק.', favorite: false, visited: false },
 
       // ================= NORTH: HOF HACARMEL (16) =================
-      { id: 'nr-hc-1', name: 'בתקה', region: 'צפון', subRegion: 'חוף כרמל', address: 'שדות ים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ שדות ים.', fav: false, visited: false },
-      { id: 'nr-hc-2', name: 'הסגלגלה', region: 'צפון', subRegion: 'חוף כרמל', address: 'שדה יצחק', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בשדה יצחק.', fav: false, visited: false },
-      { id: 'nr-hc-3', name: "מאנז'", region: 'צפון', subRegion: 'חוף כרמל', address: 'הבונים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב הבונים.', fav: false, visited: false },
-      { id: 'nr-hc-4', name: 'נוף הגבעה', region: 'צפון', subRegion: 'חוף כרמל', address: 'זכרון יעקב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בזכרון יעקב.', fav: false, visited: false },
-      { id: 'nr-hc-5', name: 'טראק במושבה', region: 'צפון', subRegion: 'חוף כרמל', address: 'בת שלמה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבת שלמה.', fav: false, visited: false },
-      { id: 'nr-hc-6', name: 'קפה תים', region: 'צפון', subRegion: 'חוף כרמל', address: 'ברקאי', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ ברקאי.', fav: false, visited: false },
-      { id: 'nr-hc-7', name: 'קפה דאז', region: 'צפון', subRegion: 'חוף כרמל', address: 'בנימינה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבנימינה.', fav: false, visited: false },
-      { id: 'nr-hc-8', name: 'קפה טוב', region: 'צפון', subRegion: 'חוף כרמל', address: 'עין כרמל', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ עין כרמל.', fav: false, visited: false },
-      { id: 'nr-hc-9', name: 'בבושקה', region: 'צפון', subRegion: 'חוף כרמל', address: 'פרדס חנה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בפרדס חנה.', fav: false, visited: false },
-      { id: 'nr-hc-10', name: 'גרין קפה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מגדים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב מגדים.', fav: false, visited: false },
-      { id: 'nr-hc-11', name: 'ברטה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מגדים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב מגדים.', fav: false, visited: false },
-      { id: 'nr-hc-12', name: 'קרטא', region: 'צפון', subRegion: 'חוף כרמל', address: 'עתלית', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בעתלית.', fav: false, visited: false },
-      { id: 'nr-hc-13', name: 'שרקפה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מאור', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב מאור.', fav: false, visited: false },
-      { id: 'nr-hc-14', name: 'בבונס', region: 'צפון', subRegion: 'חוף כרמל', address: 'החותרים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ החותרים.', fav: false, visited: false },
-      { id: 'nr-hc-15', name: 'אתאטורק', region: 'צפון', subRegion: 'חוף כרמל', address: 'יער עופר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ביער עופר.', fav: false, visited: false },
-      { id: 'nr-hc-16', name: 'הברוש', region: 'צפון', subRegion: 'חוף כרמל', address: 'צומת עופר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בצומת עופר.', fav: false, visited: false },
+      { id: 'nr-hc-1', name: 'בתקה', region: 'צפון', subRegion: 'חוף כרמל', address: 'שדות ים', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ שדות ים.', favorite: false, visited: false },
+      { id: 'nr-hc-2', name: 'הסגלגלה', region: 'צפון', subRegion: 'חוף כרמל', address: 'שדה יצחק', hours: '', categories: ['cart'], notes: 'עגלת קפה בשדה יצחק.', favorite: false, visited: false },
+      { id: 'nr-hc-3', name: "מאנז'", region: 'צפון', subRegion: 'חוף כרמל', address: 'הבונים', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב הבונים.', favorite: false, visited: false },
+      { id: 'nr-hc-4', name: 'נוף הגבעה', region: 'צפון', subRegion: 'חוף כרמל', address: 'זכרון יעקב', hours: '', categories: ['cart'], notes: 'עגלת קפה בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'nr-hc-5', name: 'טראק במושבה', region: 'צפון', subRegion: 'חוף כרמל', address: 'בת שלמה', hours: '', categories: ['cart'], notes: 'עגלת קפה בבת שלמה.', favorite: false, visited: false },
+      { id: 'nr-hc-6', name: 'קפה תים', region: 'צפון', subRegion: 'חוף כרמל', address: 'ברקאי', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ ברקאי.', favorite: false, visited: false },
+      { id: 'nr-hc-7', name: 'קפה דאז', region: 'צפון', subRegion: 'חוף כרמל', address: 'בנימינה', hours: '', categories: ['cart'], notes: 'עגלת קפה בבנימינה.', favorite: false, visited: false },
+      { id: 'nr-hc-8', name: 'קפה טוב', region: 'צפון', subRegion: 'חוף כרמל', address: 'עין כרמל', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ עין כרמל.', favorite: false, visited: false },
+      { id: 'nr-hc-9', name: 'בבושקה', region: 'צפון', subRegion: 'חוף כרמל', address: 'פרדס חנה', hours: '', categories: ['cart'], notes: 'עגלת קפה בפרדס חנה.', favorite: false, visited: false },
+      { id: 'nr-hc-10', name: 'גרין קפה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מגדים', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב מגדים.', favorite: false, visited: false },
+      { id: 'nr-hc-11', name: 'ברטה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מגדים', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב מגדים.', favorite: false, visited: false },
+      { id: 'nr-hc-12', name: 'קרטא', region: 'צפון', subRegion: 'חוף כרמל', address: 'עתלית', hours: '', categories: ['cart'], notes: 'עגלת קפה בעתלית.', favorite: false, visited: false },
+      { id: 'nr-hc-13', name: 'שרקפה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מאור', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב מאור.', favorite: false, visited: false },
+      { id: 'nr-hc-14', name: 'בבונס', region: 'צפון', subRegion: 'חוף כרמל', address: 'החותרים', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ החותרים.', favorite: false, visited: false },
+      { id: 'nr-hc-15', name: 'אתאטורק', region: 'צפון', subRegion: 'חוף כרמל', address: 'יער עופר', hours: '', categories: ['cart'], notes: 'עגלת קפה ביער עופר.', favorite: false, visited: false },
+      { id: 'nr-hc-16', name: 'הברוש', region: 'צפון', subRegion: 'חוף כרמל', address: 'צומת עופר', hours: '', categories: ['cart'], notes: 'עגלת קפה בצומת עופר.', favorite: false, visited: false },
 
       // ================= NORTH: JEZREEL VALLEY (18) =================
-      { id: 'nr-jv-1', name: 'הנודדת', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית אלפא', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ בית אלפא.', fav: false, visited: false },
-      { id: 'nr-jv-2', name: 'קפה קירשנר', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית לחם הגלילית', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבית לחם הגלילית.', fav: false, visited: false },
-      { id: 'nr-jv-3', name: 'קפה על הקצה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'קרית טבעון', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקרית טבעון.', fav: false, visited: false },
-      { id: 'nr-jv-4', name: 'קפה 79', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הסוללים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ הסוללים.', fav: false, visited: false },
-      { id: 'nr-jv-5', name: 'עגלושקי', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בת הגלבוע', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבת הגלבוע.', fav: false, visited: false },
-      { id: 'nr-jv-6', name: 'קפה יער', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית לחם הגלילית', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבית לחם הגלילית.', fav: false, visited: false },
-      { id: 'nr-jv-7', name: 'אתנחתא', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'קרית טבעון', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקרית טבעון.', fav: false, visited: false },
-      { id: 'nr-jv-8', name: 'הקרון בעמק', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'גבת', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ גבת.', fav: false, visited: false },
-      { id: 'nr-jv-9', name: 'הצריף', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'היוגב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב היוגב.', fav: false, visited: false },
-      { id: 'nr-jv-10', name: 'איריסקו', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'תל עדשים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב תל עדשים.', fav: false, visited: false },
-      { id: 'nr-jv-11', name: 'רוזמרי', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'עדי', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ביישוב עדי.', fav: false, visited: false },
-      { id: 'nr-jv-12', name: "יענקל'ה", region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הזורע', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ הזורע.', fav: false, visited: false },
-      { id: 'nr-jv-13', name: 'עספורה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הרדוף', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ הרדוף.', fav: false, visited: false },
-      { id: 'nr-jv-14', name: 'קפה הבית', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'יפעת', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ יפעת.', fav: false, visited: false },
-      { id: 'nr-jv-15', name: 'קפה דורה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'מזרע', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ מזרע.', fav: false, visited: false },
-      { id: 'nr-jv-16', name: "ברנצ'ו", region: 'צפון', subRegion: 'עמק יזרעאל', address: 'ציפורי', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב ציפורי.', fav: false, visited: false },
-      { id: 'nr-jv-17', name: 'משק אופיר', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'אלון הגליל', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במשק אופיר, אלון הגליל.', fav: false, visited: false },
-      { id: 'nr-jv-18', name: 'הקטפת', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית שערים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בבית שערים.', fav: false, visited: false },
+      { id: 'nr-jv-1', name: 'הנודדת', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית אלפא', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ בית אלפא.', favorite: false, visited: false },
+      { id: 'nr-jv-2', name: 'קפה קירשנר', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית לחם הגלילית', hours: '', categories: ['cart'], notes: 'עגלת קפה בבית לחם הגלילית.', favorite: false, visited: false },
+      { id: 'nr-jv-3', name: 'קפה על הקצה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'קרית טבעון', hours: '', categories: ['cart'], notes: 'עגלת קפה בקרית טבעון.', favorite: false, visited: false },
+      { id: 'nr-jv-4', name: 'קפה 79', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הסוללים', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ הסוללים.', favorite: false, visited: false },
+      { id: 'nr-jv-5', name: 'עגלושקי', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בת הגלבוע', hours: '', categories: ['cart'], notes: 'עגלת קפה בבת הגלבוע.', favorite: false, visited: false },
+      { id: 'nr-jv-6', name: 'קפה יער', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית לחם הגלילית', hours: '', categories: ['cart'], notes: 'עגלת קפה בבית לחם הגלילית.', favorite: false, visited: false },
+      { id: 'nr-jv-7', name: 'אתנחתא', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'קרית טבעון', hours: '', categories: ['cart'], notes: 'עגלת קפה בקרית טבעון.', favorite: false, visited: false },
+      { id: 'nr-jv-8', name: 'הקרון בעמק', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'גבת', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ גבת.', favorite: false, visited: false },
+      { id: 'nr-jv-9', name: 'הצריף', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'היוגב', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב היוגב.', favorite: false, visited: false },
+      { id: 'nr-jv-10', name: 'איריסקו', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'תל עדשים', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב תל עדשים.', favorite: false, visited: false },
+      { id: 'nr-jv-11', name: 'רוזמרי', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'עדי', hours: '', categories: ['cart'], notes: 'עגלת קפה ביישוב עדי.', favorite: false, visited: false },
+      { id: 'nr-jv-12', name: "יענקל'ה", region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הזורע', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ הזורע.', favorite: false, visited: false },
+      { id: 'nr-jv-13', name: 'עספורה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'הרדוף', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ הרדוף.', favorite: false, visited: false },
+      { id: 'nr-jv-14', name: 'קפה הבית', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'יפעת', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ יפעת.', favorite: false, visited: false },
+      { id: 'nr-jv-15', name: 'קפה דורה', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'מזרע', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ מזרע.', favorite: false, visited: false },
+      { id: 'nr-jv-16', name: "ברנצ'ו", region: 'צפון', subRegion: 'עמק יזרעאל', address: 'ציפורי', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב ציפורי.', favorite: false, visited: false },
+      { id: 'nr-jv-17', name: 'משק אופיר', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'אלון הגליל', hours: '', categories: ['cart'], notes: 'עגלת קפה במשק אופיר, אלון הגליל.', favorite: false, visited: false },
+      { id: 'nr-jv-18', name: 'הקטפת', region: 'צפון', subRegion: 'עמק יזרעאל', address: 'בית שערים', hours: '', categories: ['cart'], notes: 'עגלת קפה בבית שערים.', favorite: false, visited: false },
 
       // ================= NORTH: KINNERET & LOWER GALILEE (11) =================
-      { id: 'nr-kl-1', name: 'מולה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'תל קציר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ תל קציר מול הכנרת.', fav: false, visited: false },
-      { id: 'nr-kl-2', name: 'ארתור קפה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'חצר כנרת', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בחצר כנרת.', fav: false, visited: false },
-      { id: 'nr-kl-3', name: 'שישו קפה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'הזורעים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב הזורעים.', fav: false, visited: false },
-      { id: 'nr-kl-4', name: 'מוישה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'לביא', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ לביא.', fav: false, visited: false },
-      { id: 'nr-kl-5', name: 'עיישה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'גבעת אבני', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בגבעת אבני.', fav: false, visited: false },
-      { id: 'nr-kl-6', name: 'פיק אנד גו', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'שרונה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב שרונה.', fav: false, visited: false },
-      { id: 'nr-kl-7', name: "אמיצ'י", region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'כרכום', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במושב כרכום.', fav: false, visited: false },
-      { id: 'nr-kl-8', name: 'קפה דידי', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'אילניה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה באילניה.', fav: false, visited: false },
-      { id: 'nr-kl-9', name: 'מי עלמה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'יובלים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה ביישוב יובלים.', fav: false, visited: false },
-      { id: 'nr-kl-10', name: 'העגלה בלוטם', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'לוטם', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ לוטם.', fav: false, visited: false },
-      { id: 'nr-kl-11', name: 'קפה חמה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'מבוא חמה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה במבוא חמה.', fav: false, visited: false },
+      { id: 'nr-kl-1', name: 'מולה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'תל קציר', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ תל קציר מול הכנרת.', favorite: false, visited: false },
+      { id: 'nr-kl-2', name: 'ארתור קפה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'חצר כנרת', hours: '', categories: ['cart'], notes: 'עגלת קפה בחצר כנרת.', favorite: false, visited: false },
+      { id: 'nr-kl-3', name: 'שישו קפה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'הזורעים', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב הזורעים.', favorite: false, visited: false },
+      { id: 'nr-kl-4', name: 'מוישה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'לביא', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ לביא.', favorite: false, visited: false },
+      { id: 'nr-kl-5', name: 'עיישה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'גבעת אבני', hours: '', categories: ['cart'], notes: 'עגלת קפה בגבעת אבני.', favorite: false, visited: false },
+      { id: 'nr-kl-6', name: 'פיק אנד גו', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'שרונה', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב שרונה.', favorite: false, visited: false },
+      { id: 'nr-kl-7', name: "אמיצ'י", region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'כרכום', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב כרכום.', favorite: false, visited: false },
+      { id: 'nr-kl-8', name: 'קפה דידי', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'אילניה', hours: '', categories: ['cart'], notes: 'עגלת קפה באילניה.', favorite: false, visited: false },
+      { id: 'nr-kl-9', name: 'מי עלמה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'יובלים', hours: '', categories: ['cart'], notes: 'עגלת קפה ביישוב יובלים.', favorite: false, visited: false },
+      { id: 'nr-kl-10', name: 'העגלה בלוטם', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'לוטם', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ לוטם.', favorite: false, visited: false },
+      { id: 'nr-kl-11', name: 'קפה חמה', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'מבוא חמה', hours: '', categories: ['cart'], notes: 'עגלת קפה במבוא חמה.', favorite: false, visited: false },
 
       // ================= JERUSALEM & JUDEAN HILLS (6) =================
-      { id: 'jlm-1', name: 'Agalala (עגללה)', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'רחוב יפו 97, ירושלים', hours: "א'-ה' 09:00-18:00", tags: ['עגלת קפה'], notes: 'עגלת קפה במרכז ירושלים, רחוב יפו 97.', fav: false, visited: false },
-      { id: 'jlm-2', name: 'קפה רבידה', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'דרך יוסף וייץ (סמוך לכביש 16), ירושלים', hours: "א'-ה' 08:30-15:00, ו' עד 13:00", tags: ['עגלת קפה'], notes: 'עגלת קפה בירושלים סמוך לכביש 16.', fav: false, visited: false },
-      { id: 'jlm-3', name: 'מחתיפתלי', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: "רחוב המלאכה ב', מושב אורה", hours: "א'-ה' 08:00-18:00, ו' עד 14:00", tags: [], notes: 'בית קפה ומאפים במושב אורה.', fav: false, visited: false },
-      { id: 'jlm-4', name: 'קפה בארזה', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'רחוב לודוויג בלום, מוצא עילית', hours: "א' 08:00-16:00, ב'-ד' עד 17:00/18:00, ה' עד 18:30, ו' עד 16:30", tags: [], notes: 'בית קפה במוצא עילית.', fav: false, visited: false },
-      { id: 'jlm-5', name: 'קפה עמית - עגלת קפה חברתית', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'מושב מסילת ציון', hours: "ה' ושבת 09:00-18:00, ו' 09:00-15:00", tags: ['עגלת קפה', 'שבת'], notes: 'עגלת קפה חברתית במושב מסילת ציון, פתוחה בשבת.', fav: false, visited: false },
-      { id: 'jlm-6', name: 'אלה קפה בעמק', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'משק 83, גבעת ישעיהו', hours: "א'-ה' 08:00-16:00, ו' עד 14:00", tags: ['עגלת קפה'], notes: 'עגלת קפה במשק 83, גבעת ישעיהו.', fav: false, visited: false },
+      { id: 'jlm-1', name: 'Agalala (עגללה)', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'רחוב יפו 97, ירושלים', hours: "א'-ה' 09:00-18:00", categories: ['cart'], notes: 'עגלת קפה במרכז ירושלים, רחוב יפו 97.', favorite: false, visited: false },
+      { id: 'jlm-2', name: 'קפה רבידה', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'דרך יוסף וייץ (סמוך לכביש 16), ירושלים', hours: "א'-ה' 08:30-15:00, ו' עד 13:00", categories: ['cart'], notes: 'עגלת קפה בירושלים סמוך לכביש 16.', favorite: false, visited: false },
+      { id: 'jlm-3', name: 'מחתיפתלי', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: "רחוב המלאכה ב', מושב אורה", hours: "א'-ה' 08:00-18:00, ו' עד 14:00", categories: ['cafe'], notes: 'בית קפה ומאפים במושב אורה.', favorite: false, visited: false },
+      { id: 'jlm-4', name: 'קפה בארזה', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'רחוב לודוויג בלום, מוצא עילית', hours: "א' 08:00-16:00, ב'-ד' עד 17:00/18:00, ה' עד 18:30, ו' עד 16:30", categories: ['cafe'], notes: 'בית קפה במוצא עילית.', favorite: false, visited: false },
+      { id: 'jlm-5', name: 'קפה עמית - עגלת קפה חברתית', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'מושב מסילת ציון', hours: "ה' ושבת 09:00-18:00, ו' 09:00-15:00", categories: ['cart', 'shabbat'], notes: 'עגלת קפה חברתית במושב מסילת ציון, פתוחה בשבת.', favorite: false, visited: false },
+      { id: 'jlm-6', name: 'אלה קפה בעמק', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'משק 83, גבעת ישעיהו', hours: "א'-ה' 08:00-16:00, ו' עד 14:00", categories: ['cart'], notes: 'עגלת קפה במשק 83, גבעת ישעיהו.', favorite: false, visited: false },
 
       // ================= SOUTH & DEAD SEA (11) =================
-      { id: 'sth-1', name: 'קפאלה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'כרמים', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ כרמים ליד באר שבע.', fav: false, visited: false },
-      { id: 'sth-2', name: 'פלחה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'להב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ להב ליד באר שבע.', fav: false, visited: false },
-      { id: 'sth-3', name: 'קדמא', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'סוסיא', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בסוסיא.', fav: false, visited: false },
-      { id: 'sth-4', name: 'סיפור אחר', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'גבעת בר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בגבעת בר ליד באר שבע.', fav: false, visited: false },
-      { id: 'sth-5', name: 'קפה תמר', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'משמר הנגב', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ משמר הנגב.', fav: false, visited: false },
-      { id: 'sth-6', name: 'קפסולה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'בית קמה', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ בית קמה.', fav: false, visited: false },
-      { id: 'sth-7', name: 'אינתה קפה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'קיבוץ משאבי שדה', hours: "א'-ה' 08:00-13:00", tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ משאבי שדה.', fav: false, visited: false },
-      { id: 'sth-8', name: 'גלנדריה', region: 'דרום וים המלח', subRegion: 'ליד באר שבע', address: 'שדה בוקר', hours: '', tags: ['עגלת קפה'], notes: 'עגלת קפה בקיבוץ שדה בוקר.', fav: false, visited: false },
-      { id: 'sth-9', name: 'קפה ברקאי', region: 'דרום וים המלח', subRegion: 'ים המלח', address: 'מתחם תיירות ים המלח, אבנת', hours: "א'-ה' 09:00-16:30, ו' עד 16:00", tags: [], notes: 'בית קפה במתחם תיירות ים המלח באבנת.', fav: false, visited: false },
-      { id: 'sth-10', name: 'עגלת קפה לכישה', region: 'דרום וים המלח', subRegion: 'לכיש והנגב', address: 'רחוב השריג, כרמי קטיף', hours: "א'-ג', ה' 09:00-14:00, ו' 08:30-13:00, מוצ\"ש 19:00-23:00", tags: ['עגלת קפה'], notes: 'עגלת קפה בכרמי קטיף.', fav: false, visited: false },
-      { id: 'sth-11', name: 'הדבשת - עגלת קפה במדבר', region: 'דרום וים המלח', subRegion: 'באר שבע', address: 'מעלה החטיבה 1, באר שבע', hours: "א'-ב' 08:00-16:00, ג'-ה' 08:00-22:00, ו' עד 14:30", tags: ['עגלת קפה'], notes: 'עגלת קפה במדבר במעלה החטיבה 1, באר שבע.', fav: false, visited: false }
+      { id: 'sth-9', name: 'קפה ברקאי', region: 'דרום וים המלח', subRegion: 'ים המלח', address: 'מתחם תיירות ים המלח, אבנת', hours: "א'-ה' 09:00-16:30, ו' עד 16:00", categories: ['cafe'], notes: 'בית קפה במתחם תיירות ים המלח באבנת.', favorite: false, visited: false },
+      { id: 'sth-10', name: 'עגלת קפה לכישה', region: 'דרום וים המלח', subRegion: 'לכיש והנגב', address: 'רחוב השריג, כרמי קטיף', hours: "א'-ג', ה' 09:00-14:00, ו' 08:30-13:00, מוצ\"ש 19:00-23:00", categories: ['cart'], notes: 'עגלת קפה בכרמי קטיף.', favorite: false, visited: false },
+      { id: 'sth-11', name: 'הדבשת - עגלת קפה במדבר', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'מעלה החטיבה 1, באר שבע', hours: "א'-ב' 08:00-16:00, ג'-ה' 08:00-22:00, ו' עד 14:30", categories: ['cart'], notes: 'עגלת קפה במדבר במעלה החטיבה 1, באר שבע.', favorite: false, visited: false },
+      { id: 'sth-7', name: 'אינתה קפה', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'קיבוץ משאבי שדה', hours: "א'-ה' 08:00-13:00", categories: ['cart'], notes: 'עגלת קפה בקיבוץ משאבי שדה.', favorite: false, visited: false },
+      { id: 'sth-1', name: 'קפאלה', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'כרמים', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ כרמים ליד באר שבע.', favorite: false, visited: false },
+      { id: 'sth-2', name: 'פלחה', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'להב', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ להב ליד באר שבע.', favorite: false, visited: false },
+      { id: 'sth-3', name: 'קדמא', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'סוסיא', hours: '', categories: ['cart'], notes: 'עגלת קפה בסוסיא.', favorite: false, visited: false },
+      { id: 'sth-4', name: 'סיפור אחר', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'גבעת בר', hours: '', categories: ['cart'], notes: 'עגלת קפה בגבעת בר ליד באר שבע.', favorite: false, visited: false },
+      { id: 'sth-5', name: 'קפה תמר', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'משמר הנגב', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ משמר הנגב.', favorite: false, visited: false },
+      { id: 'sth-6', name: 'קפסולה', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'בית קמה', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ בית קמה.', favorite: false, visited: false },
+      { id: 'sth-8', name: 'גלנדריה', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'שדה בוקר', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ שדה בוקר.', favorite: false, visited: false }
     ];
 
     const REGIONS = [
       { id: 'all', label: 'הכל' },
       { id: 'תל אביב', label: '🏙️ תל אביב' },
       { id: 'פרדס חנה והסביבה', label: '🍊 פרדס חנה והסביבה' },
-      { id: 'חיפה', label: '🌊 חיפה' },
+      { id: 'חיפה והסביבה', label: '🌊 חיפה והסביבה' },
       { id: 'צפון', label: '🌲 צפון' },
       { id: 'ירושלים והרי יהודה', label: '🕌 ירושלים והרי יהודה' },
       { id: 'דרום וים המלח', label: '🏜️ דרום וים המלח' }
     ];
 
     const SUB_REGIONS_MAP = {
-      'צפון': ['גליל עליון', 'חוף כרמל', 'עמק יזרעאל', 'כנרת וגליל תחתון'],
-      'ירושלים והרי יהודה': ['ירושלים', 'הרי יהודה'],
-      'דרום וים המלח': ['ליד באר שבע', 'באר שבע', 'ים המלח', 'לכיש והנגב']
+      'תל אביב': [
+        { id: 'all', label: 'הכל בתל אביב' },
+        { id: 'שוק הכרמל', label: '🛒 שוק הכרמל' },
+        { id: 'שוק לוינסקי', label: '🌶️ שוק לוינסקי' },
+        { id: 'שוק הפשפשים', label: '🏺 שוק הפשפשים' },
+        { id: 'שוק התקווה', label: '🍢 שוק התקווה' }
+      ],
+      'צפון': [
+        { id: 'all', label: 'הכל בצפון' },
+        { id: 'חוף כרמל', label: '🏖️ חוף כרמל' },
+        { id: 'עמק יזרעאל', label: '🌾 עמק יזרעאל' },
+        { id: 'כנרת וגליל תחתון', label: '🌊 כנרת וגליל תחתון' },
+        { id: 'גליל עליון', label: '⛰️ גליל עליון' }
+      ],
+      'ירושלים והרי יהודה': [
+        { id: 'all', label: 'הכל' },
+        { id: 'ירושלים', label: 'ירושלים' },
+        { id: 'הרי יהודה', label: 'הרי יהודה' }
+      ],
+      'דרום וים המלח': [
+        { id: 'all', label: 'הכל' },
+        { id: 'באר שבע והסביבה', label: 'באר שבע והסביבה' },
+        { id: 'ים המלח', label: 'ים המלח' },
+        { id: 'לכיש והנגב', label: 'לכיש והנגב' }
+      ]
     };
 
     const CATEGORIES = [
+      { id: 'all', label: 'הכל' },
       { id: 'fav', label: '⭐ מועדפים' },
-      { id: 'שבת', label: '☀️ פתוח בשבת' },
-      { id: 'מאפייה', label: '🥐 מאפיות' },
-      { id: 'חדש', label: '✨ חדש' },
-      { id: 'ספיישלטי', label: '☕ ספיישלטי' },
-      { id: 'עגלת קפה', label: '🚐 עגלות קפה' },
-      { id: 'visited', label: '✓ ביקרתי' }
+      { id: 'restaurant', label: '🍽️ מסעדות ואוכל' },
+      { id: 'shabbat', label: '☀️ פתוח בשבת' },
+      { id: 'bakery', label: '🥐 מאפיות' },
+      { id: 'cart', label: '🚐 עגלות קפה' },
+      { id: 'new', label: '✨ חדש' },
+      { id: 'specialty', label: '☕ ספיישלטי' },
+      { id: 'visited', label: '✅ ביקרתי' }
     ];
 
     let places = [];
@@ -595,27 +689,65 @@
     let searchQuery = '';
     let lastRandomPlace = null;
 
-    // Load or initialize places in localStorage with automatic migration from v11/v10
+    // Normalize a saved record from v13/v12/v11/v10 so favorite, visited, notes, and categories merge cleanly
+    function mergeRecord(baseItem, savedItem) {
+      if (!savedItem) return { ...baseItem };
+      const savedFav = savedItem.favorite !== undefined ? savedItem.favorite : savedItem.fav;
+      const savedCats = savedItem.categories || savedItem.tags;
+      const mergedCategories = Array.isArray(savedCats) && savedCats.length > 0
+        ? Array.from(new Set([...(baseItem.categories || []), ...normalizeTags(savedCats)]))
+        : [...(baseItem.categories || [])];
+
+      return {
+        ...baseItem,
+        favorite: savedFav !== undefined ? Boolean(savedFav) : Boolean(baseItem.favorite),
+        visited: savedItem.visited !== undefined ? Boolean(savedItem.visited) : Boolean(baseItem.visited),
+        notes: savedItem.notes && savedItem.notes.trim() !== '' ? savedItem.notes : baseItem.notes,
+        hours: savedItem.hours && savedItem.hours.trim() !== '' ? savedItem.hours : baseItem.hours,
+        address: savedItem.address && savedItem.address.trim() !== '' ? savedItem.address : baseItem.address,
+        categories: mergedCategories
+      };
+    }
+
+    function normalizeCustomRecord(item) {
+      let region = item.region || 'תל אביב';
+      if (region === 'חיפה') region = 'חיפה והסביבה';
+      let subRegion = item.subRegion || region;
+      if (subRegion === 'ליד באר שבע' || subRegion === 'באר שבע') subRegion = 'באר שבע והסביבה';
+
+      const cats = normalizeTags(item.categories || item.tags || ['cafe']);
+      return {
+        id: item.id || ('custom-' + Date.now() + Math.random().toString(36).slice(2, 6)),
+        name: item.name || 'מקום ללא שם',
+        region,
+        subRegion,
+        address: item.address || '',
+        hours: item.hours || '',
+        categories: cats.length > 0 ? cats : ['cafe'],
+        notes: item.notes || '',
+        favorite: Boolean(item.favorite !== undefined ? item.favorite : item.fav),
+        visited: Boolean(item.visited)
+      };
+    }
+
+    // Load or initialize places in localStorage with automatic migration from v12/v11/v10
     function loadPlaces() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
+        const currentRaw = localStorage.getItem(STORAGE_KEY);
+        if (currentRaw) {
+          const parsed = JSON.parse(currentRaw);
           if (Array.isArray(parsed) && parsed.length > 0) {
             const savedById = new Map(parsed.map((item) => [item.id, item]));
             const baseIds = new Set(INITIAL_PLACES.map((item) => item.id));
-            const merged = INITIAL_PLACES.map((baseItem) => {
-              const prev = savedById.get(baseItem.id);
-              return prev ? { ...baseItem, ...prev } : baseItem;
-            });
-            const customItems = parsed.filter((item) => !baseIds.has(item.id));
+            const merged = INITIAL_PLACES.map((baseItem) => mergeRecord(baseItem, savedById.get(baseItem.id)));
+            const customItems = parsed.filter((item) => !baseIds.has(item.id)).map(normalizeCustomRecord);
             places = [...customItems, ...merged];
             savePlaces();
             return;
           }
         }
 
-        // Migrate any prior edits, favorites, or visits from v11 or v10
+        // Migrate any prior edits, favorites, visited flags, notes, or custom places from v12/v11/v10
         for (const legacyKey of LEGACY_STORAGE_KEYS) {
           const legacyRaw = localStorage.getItem(legacyKey);
           if (legacyRaw) {
@@ -623,13 +755,8 @@
             if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
               const legacyById = new Map(legacyParsed.map((item) => [item.id, item]));
               const baseIds = new Set(INITIAL_PLACES.map((item) => item.id));
-
-              const merged = INITIAL_PLACES.map((baseItem) => {
-                const prev = legacyById.get(baseItem.id);
-                return prev ? { ...baseItem, ...prev } : baseItem;
-              });
-
-              const customItems = legacyParsed.filter((item) => !baseIds.has(item.id));
+              const merged = INITIAL_PLACES.map((baseItem) => mergeRecord(baseItem, legacyById.get(baseItem.id)));
+              const customItems = legacyParsed.filter((item) => !baseIds.has(item.id)).map(normalizeCustomRecord);
               places = [...customItems, ...merged];
               savePlaces();
               return;
@@ -639,6 +766,7 @@
       } catch (e) {
         console.warn('Could not read localStorage, falling back to default dataset.', e);
       }
+
       places = JSON.parse(JSON.stringify(INITIAL_PLACES));
       savePlaces();
     }
@@ -665,7 +793,6 @@
       }, 2200);
     }
 
-    // Escape HTML to prevent XSS on user input
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
@@ -680,25 +807,21 @@
     function getFilteredPlaces() {
       const q = searchQuery.trim().toLowerCase();
       return places.filter((p) => {
-        // Region filter
         if (selectedRegion !== 'all' && p.region !== selectedRegion) {
           return false;
         }
-        // Sub-region filter
         if (selectedSubRegion !== 'all' && p.subRegion !== selectedSubRegion) {
           return false;
         }
-        // Category filter
         if (selectedCategory !== 'all') {
-          if (selectedCategory === 'fav' && !p.fav) return false;
+          if (selectedCategory === 'fav' && !p.favorite) return false;
           if (selectedCategory === 'visited' && !p.visited) return false;
           if (selectedCategory !== 'fav' && selectedCategory !== 'visited') {
-            if (!Array.isArray(p.tags) || !p.tags.includes(selectedCategory)) {
+            if (!Array.isArray(p.categories) || !p.categories.includes(selectedCategory)) {
               return false;
             }
           }
         }
-        // Search filter
         if (q) {
           const haystack = [
             p.name,
@@ -707,7 +830,7 @@
             p.address,
             p.hours,
             p.notes,
-            ...(p.tags || [])
+            ...(p.categories || [])
           ]
             .filter(Boolean)
             .join(' ')
@@ -728,7 +851,7 @@
           <button
             type="button"
             data-region="${escapeHtml(r.id)}"
-            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold transition ${
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${
               active
                 ? 'bg-espresso text-white shadow-xs'
                 : 'bg-surface border border-sand text-espresso hover:bg-sand/50'
@@ -744,38 +867,25 @@
       const subs = SUB_REGIONS_MAP[selectedRegion];
       if (subs && subs.length > 0) {
         subContainer.classList.remove('hidden');
-        const allSubCount = places.filter((p) => p.region === selectedRegion).length;
-        const allChip = `
-          <button
-            type="button"
-            data-subregion="all"
-            class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition ${
-              selectedSubRegion === 'all'
-                ? 'bg-roast text-white'
-                : 'bg-roastLight text-roast hover:bg-roast/20'
-            }"
-          >
-            כל האזור (${allSubCount})
-          </button>
-        `;
-        const subChips = subs.map((sr) => {
-          const cnt = places.filter((p) => p.region === selectedRegion && p.subRegion === sr).length;
-          const isAct = selectedSubRegion === sr;
+        subContainer.innerHTML = subs.map((sr) => {
+          const cnt = sr.id === 'all'
+            ? places.filter((p) => p.region === selectedRegion).length
+            : places.filter((p) => p.region === selectedRegion && p.subRegion === sr.id).length;
+          const isAct = selectedSubRegion === sr.id;
           return `
             <button
               type="button"
-              data-subregion="${escapeHtml(sr)}"
+              data-subregion="${escapeHtml(sr.id)}"
               class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition ${
                 isAct
                   ? 'bg-roast text-white'
                   : 'bg-roastLight text-roast hover:bg-roast/20'
               }"
             >
-              ${escapeHtml(sr)} (${cnt})
+              ${escapeHtml(sr.label)} (${cnt})
             </button>
           `;
         }).join('');
-        subContainer.innerHTML = allChip + subChips;
       } else {
         subContainer.classList.add('hidden');
         subContainer.innerHTML = '';
@@ -801,35 +911,30 @@
       }).join('');
     }
 
-    // Render Tag Badge
-    function renderTagBadge(tag) {
-      const styles = {
-        'שבת': 'bg-goldLight text-amber-900 border-amber-200',
-        'מאפייה': 'bg-roastLight text-roast border-roast/20',
-        'עגלת קפה': 'bg-sageLight text-sage border-sage/20',
-        'ספיישלטי': 'bg-stone-100 text-espresso border-stone-300',
-        'חדש': 'bg-purple-50 text-purple-800 border-purple-200'
+    // Render Category Badge
+    function renderCategoryBadge(cat) {
+      const meta = {
+        restaurant: { label: 'מסעדות ואוכל', icon: '🍽️', cls: 'bg-terracottaLight text-terracotta border-terracotta/25' },
+        shabbat: { label: 'פתוח בשבת', icon: '☀️', cls: 'bg-goldLight text-amber-900 border-amber-200' },
+        bakery: { label: 'מאפייה', icon: '🥐', cls: 'bg-roastLight text-roast border-roast/20' },
+        cart: { label: 'עגלת קפה', icon: '🚐', cls: 'bg-sageLight text-sage border-sage/20' },
+        specialty: { label: 'ספיישלטי', icon: '☕', cls: 'bg-stone-100 text-espresso border-stone-300' },
+        new: { label: 'חדש', icon: '✨', cls: 'bg-purple-50 text-purple-800 border-purple-200' },
+        cafe: { label: 'בית קפה', icon: '☕', cls: 'bg-cream text-espresso/80 border-sand' }
       };
-      const icons = {
-        'שבת': '☀️',
-        'מאפייה': '🥐',
-        'עגלת קפה': '🚐',
-        'ספיישלטי': '☕',
-        'חדש': '✨'
-      };
-      const cls = styles[tag] || 'bg-cream text-espresso border-sand';
-      const icon = icons[tag] || '🏷️';
-      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cls}">${icon} ${escapeHtml(tag)}</span>`;
+      const item = meta[cat];
+      if (!item) return '';
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${item.cls}">${item.icon} ${escapeHtml(item.label)}</span>`;
     }
 
     // Render Header Stats & Filtered Place Cards
     function renderApp() {
       const total = places.length;
       const visitedCount = places.filter((p) => p.visited).length;
-      const favCount = places.filter((p) => p.fav).length;
+      const favCount = places.filter((p) => p.favorite).length;
 
       document.getElementById('totalBadge').textContent = `${total} מקומות במאגר`;
-      document.getElementById('visitedBadge').textContent = `✓ ${visitedCount} ביקרתי`;
+      document.getElementById('visitedBadge').textContent = `✅ ${visitedCount} ביקרתי`;
       document.getElementById('favBadge').textContent = `⭐ ${favCount} מועדפים`;
 
       renderFilters();
@@ -866,6 +971,11 @@
           ? `${place.region} • ${place.subRegion}`
           : place.region;
 
+        // Avoid redundant 'cafe' pill if richer tags exist, unless it's the only category
+        const displayCats = Array.isArray(place.categories)
+          ? (place.categories.length > 1 ? place.categories.filter((c) => c !== 'cafe') : place.categories)
+          : [];
+
         return `
           <article class="bg-surface border ${place.visited ? 'border-sage/50 bg-sageLight/10' : 'border-sand'} rounded-2xl p-4 shadow-xs transition">
             <!-- Top Row: Title & Favorite Star -->
@@ -875,9 +985,9 @@
                   <span class="text-[11px] font-bold text-roast bg-roastLight/80 px-2 py-0.5 rounded-md">
                     ${escapeHtml(locationLabel)}
                   </span>
-                  ${place.visited ? '<span class="text-[11px] font-bold text-sage bg-sageLight px-2 py-0.5 rounded-md">✓ ביקרתי</span>' : ''}
+                  ${place.visited ? '<span class="text-[11px] font-bold text-sage bg-sageLight px-2 py-0.5 rounded-md">✅ ביקרתי</span>' : ''}
                 </div>
-                <h2 class="font-heading font-bold text-base sm:text-lg text-espresso leading-snug">
+                <h2 class="font-extrabold text-base sm:text-lg text-espresso leading-snug">
                   ${escapeHtml(place.name)}
                 </h2>
               </div>
@@ -888,24 +998,24 @@
                 data-id="${escapeHtml(place.id)}"
                 aria-label="סמן כמועדף"
                 class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 transition active:scale-90 ${
-                  place.fav ? 'bg-goldLight text-amber-500' : 'bg-cream text-espresso/30 hover:text-amber-500'
+                  place.favorite ? 'bg-goldLight text-amber-500' : 'bg-cream text-espresso/30 hover:text-amber-500'
                 }"
               >
-                ${place.fav ? '⭐' : '☆'}
+                ${place.favorite ? '⭐' : '☆'}
               </button>
             </div>
 
             <!-- Address & Opening Hours -->
             <div class="mt-2 space-y-1 text-xs sm:text-sm text-espresso/80">
               ${place.address ? `<div class="flex items-start gap-1.5"><span>📍</span><span>${escapeHtml(place.address)}</span></div>` : ''}
-              ${place.hours ? `<div class="flex items-start gap-1.5 text-sage font-semibold"><span>🕒</span><span>${escapeHtml(place.hours)}</span></div>` : ''}
+              ${place.hours ? `<div class="flex items-start gap-1.5 text-sage font-bold"><span>🕒</span><span>${escapeHtml(place.hours)}</span></div>` : ''}
               ${place.notes ? `<p class="text-xs sm:text-sm text-espresso/75 pt-0.5 leading-relaxed">${escapeHtml(place.notes)}</p>` : ''}
             </div>
 
-            <!-- Tags -->
-            ${Array.isArray(place.tags) && place.tags.length > 0 ? `
+            <!-- Category Badges -->
+            ${displayCats.length > 0 ? `
               <div class="flex flex-wrap gap-1.5 mt-3">
-                ${place.tags.map(renderTagBadge).join('')}
+                ${displayCats.map(renderCategoryBadge).join('')}
               </div>
             ` : ''}
 
@@ -916,7 +1026,7 @@
                   href="${wazeUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-heading font-semibold text-xs px-3 py-2 rounded-xl transition active:scale-95"
+                  class="inline-flex items-center gap-1 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-xs px-3 py-2 rounded-xl transition active:scale-95"
                 >
                   <span>🚗</span>
                   <span>Waze</span>
@@ -926,13 +1036,13 @@
                   type="button"
                   data-action="toggle-visited"
                   data-id="${escapeHtml(place.id)}"
-                  class="inline-flex items-center gap-1 font-heading font-semibold text-xs px-3 py-2 rounded-xl border transition active:scale-95 ${
+                  class="inline-flex items-center gap-1 font-bold text-xs px-3 py-2 rounded-xl border transition active:scale-95 ${
                     place.visited
                       ? 'bg-sage text-white border-sage'
                       : 'bg-cream hover:bg-sageLight/60 text-espresso border-sand'
                   }"
                 >
-                  <span>✓</span>
+                  <span>✅</span>
                   <span>${place.visited ? 'ביקרתי!' : 'סמן ביקור'}</span>
                 </button>
               </div>
@@ -943,7 +1053,7 @@
                   data-action="edit"
                   data-id="${escapeHtml(place.id)}"
                   title="ערוך"
-                  class="p-2 rounded-xl text-espresso/60 hover:text-espresso hover:bg-cream text-xs font-semibold transition"
+                  class="p-2 rounded-xl text-espresso/60 hover:text-espresso hover:bg-cream text-xs font-bold transition"
                 >
                   ✏️ עריכה
                 </button>
@@ -952,7 +1062,7 @@
                   data-action="delete"
                   data-id="${escapeHtml(place.id)}"
                   title="מחק"
-                  class="p-2 rounded-xl text-red-500/75 hover:text-red-600 hover:bg-red-50 text-xs font-semibold transition"
+                  class="p-2 rounded-xl text-red-500/75 hover:text-red-600 hover:bg-red-50 text-xs font-bold transition"
                 >
                   🗑️
                 </button>
@@ -983,7 +1093,11 @@
       const btn = e.target.closest('button[data-category]');
       if (!btn) return;
       const cat = btn.getAttribute('data-category');
-      selectedCategory = selectedCategory === cat ? 'all' : cat;
+      if (cat === 'all') {
+        selectedCategory = 'all';
+      } else {
+        selectedCategory = selectedCategory === cat ? 'all' : cat;
+      }
       renderApp();
     });
 
@@ -1026,15 +1140,15 @@
       if (idx === -1) return;
 
       if (action === 'toggle-fav') {
-        places[idx].fav = !places[idx].fav;
+        places[idx].favorite = !places[idx].favorite;
         savePlaces();
         renderApp();
-        showToast(places[idx].fav ? '⭐ נוסף למועדפים' : 'הוסר מהמועדפים');
+        showToast(places[idx].favorite ? '⭐ נוסף למועדפים' : 'הוסר מהמועדפים');
       } else if (action === 'toggle-visited') {
         places[idx].visited = !places[idx].visited;
         savePlaces();
         renderApp();
-        showToast(places[idx].visited ? '✓ סומן שביקרת במקום!' : 'הוסר סימון ביקור');
+        showToast(places[idx].visited ? '✅ סומן שביקרת במקום!' : 'הוסר סימון ביקור');
       } else if (action === 'edit') {
         openPlaceModal(places[idx]);
       } else if (action === 'delete') {
@@ -1058,12 +1172,16 @@
       document.getElementById('fieldAddress').value = place ? (place.address || '') : '';
       document.getElementById('fieldHours').value = place ? (place.hours || '') : '';
       document.getElementById('fieldNotes').value = place ? (place.notes || '') : '';
-      document.getElementById('fieldFav').checked = place ? Boolean(place.fav) : false;
+      document.getElementById('fieldFav').checked = place ? Boolean(place.favorite) : false;
       document.getElementById('fieldVisited').checked = place ? Boolean(place.visited) : false;
 
       const checkboxes = document.querySelectorAll('#modalTagsContainer input[type="checkbox"]');
       checkboxes.forEach((cb) => {
-        cb.checked = place && Array.isArray(place.tags) ? place.tags.includes(cb.value) : false;
+        if (place && Array.isArray(place.categories)) {
+          cb.checked = place.categories.includes(cb.value);
+        } else {
+          cb.checked = cb.value === 'cafe';
+        }
       });
 
       placeModal.classList.remove('hidden');
@@ -1088,15 +1206,16 @@
       const address = document.getElementById('fieldAddress').value.trim();
       const hours = document.getElementById('fieldHours').value.trim();
       const notes = document.getElementById('fieldNotes').value.trim();
-      const fav = document.getElementById('fieldFav').checked;
+      const favorite = document.getElementById('fieldFav').checked;
       const visited = document.getElementById('fieldVisited').checked;
-      const tags = Array.from(document.querySelectorAll('#modalTagsContainer input[type="checkbox"]:checked')).map((cb) => cb.value);
+      const selectedCats = Array.from(document.querySelectorAll('#modalTagsContainer input[type="checkbox"]:checked')).map((cb) => cb.value);
+      const categories = selectedCats.length > 0 ? selectedCats : ['cafe'];
 
       if (id) {
         const idx = places.findIndex((p) => p.id === id);
         if (idx !== -1) {
-          places[idx] = { ...places[idx], name, region, subRegion, address, hours, notes, fav, visited, tags };
-          showToast('✓ השינויים נשמרו');
+          places[idx] = { ...places[idx], name, region, subRegion, address, hours, notes, favorite, visited, categories };
+          showToast('✅ השינויים נשמרו');
         }
       } else {
         const newPlace = {
@@ -1106,13 +1225,13 @@
           subRegion,
           address,
           hours,
-          tags,
+          categories,
           notes,
-          fav,
+          favorite,
           visited
         };
         places.unshift(newPlace);
-        showToast(`☕ "${name}" נוסף לרשימה!`);
+        showToast(`🍽️ "${name}" נוסף לרשימה!`);
       }
 
       savePlaces();
@@ -1135,7 +1254,8 @@
       lastRandomPlace = chosen;
 
       document.getElementById('randomName').textContent = chosen.name;
-      document.getElementById('randomLocation').textContent = `${chosen.region}${chosen.address ? ' • ' + chosen.address : ''}`;
+      const subLabel = chosen.subRegion && chosen.subRegion !== chosen.region ? ` (${chosen.subRegion})` : '';
+      document.getElementById('randomLocation').textContent = `${chosen.region}${subLabel}${chosen.address ? ' • ' + chosen.address : ''}`;
       document.getElementById('randomNotes').textContent = chosen.notes || 'הגיע הזמן לבדוק את המקום הזה!';
       const wazeQ = encodeURIComponent(`${chosen.name} ${chosen.address || chosen.region}`);
       document.getElementById('randomWazeLink').href = `https://waze.com/ul?q=${wazeQ}&navigate=yes`;
@@ -1164,7 +1284,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `coffee-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `gadi-culinary-guide-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1184,11 +1304,11 @@
         if (!Array.isArray(parsed) || parsed.length === 0) {
           throw new Error('Invalid format');
         }
-        places = parsed;
+        places = parsed.map(normalizeCustomRecord);
         savePlaces();
         resetAllFilters();
         backupModal.classList.add('hidden');
-        showToast(`✓ שוחזרו ${places.length} מקומות בהצלחה`);
+        showToast(`✅ שוחזרו ${places.length} מקומות בהצלחה`);
       } catch (err) {
         showToast('⚠️ שגיאה: פורמט JSON לא תקין');
       }
@@ -1199,7 +1319,7 @@
       savePlaces();
       resetAllFilters();
       backupModal.classList.add('hidden');
-      showToast('✓ המאגר אופס לכל 135 המקומות');
+      showToast('✅ המאגר אופס לכל 157 המקומות');
     });
 
     // Initialize App
