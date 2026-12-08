@@ -412,8 +412,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'gadi_coffee_guide_v14';
-    const LEGACY_STORAGE_KEYS = ['gadi_coffee_guide_v13', 'gadi_coffee_guide_v12', 'gadi_coffee_guide_v11', 'gadi_coffee_guide_v10_clean'];
+    const STORAGE_KEY = 'gadi_coffee_guide_v15';
+    const LEGACY_STORAGE_KEYS = ['gadi_coffee_guide_v14', 'gadi_coffee_guide_v13', 'gadi_coffee_guide_v12', 'gadi_coffee_guide_v11', 'gadi_coffee_guide_v10_clean'];
 
     // Normalize legacy Hebrew tags into canonical keys so filters & badges stay consistent
     const TAG_NORMALIZATION_MAP = {
@@ -480,67 +480,67 @@
 
       // ================= EXISTING TEL AVIV CAFES & BAKERIES (47) =================
       { id: 'tlv-d298', name: 'D298', region: 'תל אביב', subRegion: 'צפון הישן / דיזנגוף', address: 'דיזנגוף 298, תל אביב-יפו', hours: "א'-ה' 07:30-20:00, ו' 07:30-17:00, שבת 08:00-20:00", categories: ['cafe', 'shabbat', 'new', 'specialty'], notes: 'בית קפה שכונתי בצפון דיזנגוף (טלפון: 073-727-2988, טווח מחירים 1–50 ₪). פתוח רצוף כל השבוע כולל שבת מ-08:00.', favorite: true, visited: false },
-      { id: 'tlv-gat-rimon', name: 'גת רימון (Gat Rimon Coffee & Wine)', region: 'תל אביב', subRegion: 'פארק המסילה / גן החשמל', address: 'גת רימון 13, פארק המסילה, תל אביב-יפו', hours: "א'-ה' 08:00-23:00, ו' 08:00-17:00, שבת 09:00-23:00", categories: ['cafe', 'shabbat', 'new', 'specialty'], notes: 'בית קפה ויין על פארק המסילה • דירוג 4.7 ⭐ (186 ביקורות).', favorite: true, visited: false },
-      { id: 'tlv-32', name: "צ'אצ'וס (Chacho's)", region: 'תל אביב', subRegion: 'תל אביב', address: 'גאולה 51, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'בית קפה מומלץ במיוחד בתל אביב, פתוח בשבת.', favorite: true, visited: false },
-      { id: 'tlv-31', name: 'נומנה (Nomena)', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'מאפייה ובית קפה ספיישלטי מומלץ במיוחד.', favorite: true, visited: false },
-      { id: 'tlv-1', name: 'P.O.C Cafe', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'כפר גלעדי 48, שוק לוינסקי, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה ספיישלטי מעולה בשוק לוינסקי, פתוח בשבת.', favorite: true, visited: false },
-      { id: 'tlv-2', name: 'קופי קלאב (Coffee Club)', region: 'תל אביב', subRegion: 'פלורנטין / לילינבלום', address: 'פלורנטין / לילינבלום, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה מוקפד ואווירה תל אביבית בשבת.', favorite: true, visited: false },
-      { id: 'tlv-3', name: 'HOC (House of Coffee)', region: 'תל אביב', subRegion: 'כרם התימנים', address: 'התבור 2, כרם התימנים, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'מקדש קפה ספיישלטי בכרם, חליטות מיוחדות וקפה קר.', favorite: true, visited: false },
-      { id: 'tlv-4', name: 'קפה 38', region: 'תל אביב', subRegion: 'לב העיר', address: 'הירקון 38 / אלנבי, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty', 'new'], notes: 'בית קפה שכונתי חדש, פתוח בשבת.', favorite: true, visited: false },
-      { id: 'tlv-5', name: 'טימוטי (Timothy)', region: 'תל אביב', subRegion: 'רוטשילד', address: 'שדרות רוטשילד, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה קלוי במקום לאורך השדרה, פתוח בשבת.', favorite: false, visited: false },
-      { id: 'tlv-6', name: '6 במאי', region: 'תל אביב', subRegion: 'כיכר מסריק', address: 'כיכר מסריק, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'בית קפה שכונתי ותיק בכיכר מסריק, פתוח בשבת.', favorite: false, visited: false },
-      { id: 'tlv-7', name: 'קפה נחת', region: 'תל אביב', subRegion: 'כיכר דיזנגוף', address: 'כיכר דיזנגוף 1, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'בית קלייה וקפה ספיישלטי מהמובילים בארץ, מול הכיכר.', favorite: true, visited: false },
-      { id: 'tlv-8', name: 'בוקה (Bocca)', region: 'תל אביב', subRegion: 'הצפון הישן / לב העיר', address: 'יהודה המכבי / אחד העם, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'בראנץ׳, מאפים וקפה מעולה בשבת.', favorite: false, visited: false },
-      { id: 'tlv-9', name: 'דה סטריטס (The Streets)', region: 'תל אביב', subRegion: 'מרכז העיר', address: "קינג ג'ורג' 70, תל אביב", hours: '', categories: ['cafe', 'shabbat'], notes: 'פתוח כל השבוע כולל שבת, אוכל וקפה.', favorite: false, visited: false },
-      { id: 'tlv-10', name: 'נורדיניו (Nordinyo)', region: 'תל אביב', subRegion: 'נחלת בנימין', address: 'נחלת בנימין 27, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'bakery'], notes: 'מאפים מופלאים מבית קפה נורדוי וקפה מעולה.', favorite: true, visited: false },
-      { id: 'tlv-11', name: 'אדא חנינא', region: 'תל אביב', subRegion: 'שוק הפשפשים', address: 'רבי חנינא 9, שוק הפשפשים, יפו', hours: '', categories: ['cafe', 'shabbat'], notes: 'פנינה יפואית בלב שוק הפשפשים, פתוח בשבת.', favorite: true, visited: false },
-      { id: 'tlv-12', name: 'התחתית', region: 'תל אביב', subRegion: 'לב העיר', address: 'לינקולן 9, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'מוסד תל אביבי קלאסי הפתוח בשבת.', favorite: true, visited: false },
-      { id: 'tlv-13', name: 'בוסר (Bosser)', region: 'תל אביב', subRegion: 'גן החשמל', address: 'החשמל 5, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'new'], notes: 'קפה, יין ואווירה מיוחדת בגן החשמל.', favorite: false, visited: false },
-      { id: 'tlv-14', name: 'קפה ברזילי', region: 'תל אביב', subRegion: 'גן החשמל', address: 'ברזילי 12, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'specialty'], notes: 'קפה שכונתי וספיישלטי באזור ברזילי / החשמל.', favorite: true, visited: false },
-      { id: 'tlv-15', name: 'קפה בית', region: 'תל אביב', subRegion: 'לבונטין / גן החשמל', address: 'לבונטין / גן החשמל, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'בית קפה חמים ונעים בשבת.', favorite: false, visited: false },
-      { id: 'tlv-16', name: 'קפה עוטף', region: 'תל אביב', subRegion: 'שרונה / מתחם התחנה', address: 'שרונה / מתחם התחנה, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'new'], notes: 'בית קפה חברתי מבית עוטף עזה עם תוצרת מעולה.', favorite: false, visited: false },
-      { id: 'tlv-17', name: 'קפה Blue / בלו קפה', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'בן יהודה / הצפון הישן, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'new'], notes: 'בית קפה שכונתי פתוח בשבת.', favorite: false, visited: false },
-      { id: 'tlv-18', name: 'גרציאני', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'אבן גבירול / דיזנגוף, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'bakery'], notes: 'בית קפה ומאפייה משובחת.', favorite: false, visited: false },
-      { id: 'tlv-19', name: 'איטס בית חנה', region: 'תל אביב', subRegion: 'הצפון הישן', address: 'שדרות בן גוריון 75, תל אביב', hours: '', categories: ['cafe', 'shabbat'], notes: 'מאפים, עוגות וקפה משובח בבית חנה.', favorite: false, visited: false },
-      { id: 'tlv-20', name: 'הבייקרי (The Bakery)', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'אבן גבירול / יד חרוצים, תל אביב', hours: '', categories: ['cafe', 'shabbat', 'bakery'], notes: 'המאפייה של R2M – לחמים, קרואסונים וקפה.', favorite: false, visited: false },
-      { id: 'tlv-21', name: 'עמיתה (Amita)', region: 'תל אביב', subRegion: 'פלורנטין', address: 'סלמה 10, תל אביב', hours: '', categories: ['bakery'], notes: 'מאפיית בוטיק מובילה ללחמי מחמצת ומאפי בוקר.', favorite: true, visited: false },
-      { id: 'tlv-22', name: 'חגי והלחם', region: 'תל אביב', subRegion: 'מרכז ת"א', address: 'תל אביב', hours: '', categories: ['bakery'], notes: 'מאפיית מחמצת ארטיזנלית מעולה.', favorite: true, visited: false },
-      { id: 'tlv-23', name: 'שרויטמן', region: 'תל אביב', subRegion: 'נחלת יצחק', address: 'נחלת יצחק 30, תל אביב', hours: '', categories: ['bakery'], notes: 'המאפייה של ערן שרויטמן – פרעצלים, לחמים ומאפים.', favorite: true, visited: false },
-      { id: 'tlv-24', name: 'שאור', region: 'תל אביב', subRegion: 'מרכז תל אביב', address: 'מרכז תל אביב', hours: '', categories: ['bakery'], notes: 'מאפיית לחמי מחמצת ומאפים.', favorite: false, visited: false },
-      { id: 'tlv-25', name: 'אלון שבו', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 26, תל אביב', hours: '', categories: ['bakery', 'new'], notes: 'פטיסרי מרהיב של אלון שבו בלב שינקין.', favorite: false, visited: false },
-      { id: 'tlv-26', name: "קפה אלג'יר", region: 'תל אביב', subRegion: 'מרכז ת"א', address: "אלג'יר / מרכז תל אביב", hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש ומסקרן במרכז העיר.', favorite: false, visited: false },
-      { id: 'tlv-27', name: 'קפה וילנד', region: 'תל אביב', subRegion: 'נווה צדק', address: 'וילנד / נווה צדק, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש באזור נווה צדק.', favorite: false, visited: false },
-      { id: 'tlv-28', name: 'קפה בלפור', region: 'תל אביב', subRegion: 'לב העיר', address: 'בלפור, לב העיר, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'קפה שכונתי חדש ברחוב בלפור.', favorite: false, visited: false },
-      { id: 'tlv-29', name: 'עפאים', region: 'תל אביב', subRegion: 'מרכז ת"א', address: 'תל אביב', hours: '', categories: ['cafe', 'new', 'bakery'], notes: 'תוצרת חקלאית אורגנית, לחמים, גבינות וקפה מבית משק עפאים.', favorite: false, visited: false },
-      { id: 'tlv-30', name: 'Common People', region: 'תל אביב', subRegion: 'לב העיר', address: 'אחד העם 32, תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'בית קפה חדש באחד העם 32.', favorite: false, visited: false },
-      { id: 'tlv-33', name: 'קפה ספסל', region: 'תל אביב', subRegion: 'רוטשילד / לב העיר', address: 'רוטשילד / לב העיר, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'קפה שכונתי באווירת רחוב קלילה.', favorite: false, visited: false },
-      { id: 'tlv-34', name: 'קפה נחמני', region: 'תל אביב', subRegion: 'לב העיר', address: 'נחמני, לב העיר, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה ברחוב נחמני.', favorite: false, visited: false },
-      { id: 'tlv-35', name: 'קפה דייזי', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
-      { id: 'tlv-36', name: 'עמיתא ביאליק', region: 'תל אביב', subRegion: 'לב העיר', address: 'ביאליק, לב העיר, תל אביב', hours: '', categories: ['bakery', 'new'], notes: 'הסניף של מאפיית עמיתה ברחוב ביאליק.', favorite: false, visited: false },
-      { id: 'tlv-37', name: 'אדא לוינסקי', region: 'תל אביב', subRegion: 'שוק לוינסקי', address: 'לוינסקי 41, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'הסניף של אדא בשוק לוינסקי.', favorite: false, visited: false },
-      { id: 'tlv-38', name: 'עילה', region: 'תל אביב', subRegion: 'שינקין', address: 'שינקין 28, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה בשינקין 28.', favorite: false, visited: false },
-      { id: 'tlv-39', name: 'Mae Coffee', region: 'תל אביב', subRegion: 'לב העיר / מרכז', address: 'מונטיפיורי / אבן גבירול, תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'בית קלייה וקפה ספיישלטי משובח.', favorite: false, visited: false },
-      { id: 'tlv-40', name: 'קפה בר', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'קפה ובר שכונתי.', favorite: false, visited: false },
-      { id: 'tlv-41', name: 'Fugazi', region: 'תל אביב', subRegion: 'פלורנטין / נווה צדק', address: 'פלורנטין / נווה צדק, תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'מקום חדש בתל אביב.', favorite: false, visited: false },
-      { id: 'tlv-42', name: 'Norish', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
-      { id: 'tlv-43', name: 'Coffee Lane', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new', 'specialty'], notes: 'קפה ספיישלטי חדש בתל אביב.', favorite: false, visited: false },
-      { id: 'tlv-44', name: 'Paraiso', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
-      { id: 'tlv-45', name: 'Lima', region: 'תל אביב', subRegion: 'תל אביב', address: 'תל אביב', hours: '', categories: ['cafe', 'new'], notes: 'בית קפה חדש בתל אביב.', favorite: false, visited: false },
+      // ================= PARDES HANNA & SURROUNDINGS (13 existing + 37 new from Top 10 x4) =================
+      // --- Pardes Hanna Top 10 ---
+      { id: 'ph-top-1', name: 'דיוואן (Diwan)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant'], notes: 'מקום 1 בדירוג פרדס חנה • מסעדה מומלצת לאכול בפרדס חנה.', favorite: true, visited: false },
+      { id: 'ph-top-2', name: 'בית תבורי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant', 'cafe'], notes: 'מקום 2 בדירוג פרדס חנה • אוכל וקפה באווירה מיוחדת.', favorite: false, visited: false },
+      { id: 'ph-1', name: 'לפה (Laffa / Lapa)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery', 'restaurant'], notes: 'מקום 3 בדירוג פרדס חנה • מאפייה ובייקרי בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-top-4', name: 'קבב ואחיו', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant'], notes: 'מקום 4 בדירוג פרדס חנה • אוכל רחוב ובשרים על האש.', favorite: false, visited: false },
+      { id: 'ph-top-5', name: 'גיא בורגר', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant'], notes: 'מקום 5 בדירוג פרדס חנה • המבורגרים מומלצים.', favorite: false, visited: false },
+      { id: 'ph-top-6', name: 'המחתרת התאילנדית', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant'], notes: 'מקום 6 בדירוג פרדס חנה • אוכל תאילנדי אותנטי.', favorite: false, visited: false },
+      { id: 'ph-top-7', name: 'שמנא גלידה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant'], notes: 'מקום 7 בדירוג פרדס חנה • גלידרייה מומלצת.', favorite: false, visited: false },
+      { id: 'ph-top-8', name: "הרשל'ה", region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant'], notes: 'מקום 8 בדירוג פרדס חנה • מקום מומלץ לאכול בפרדס חנה.', favorite: false, visited: false },
+      { id: 'ph-top-9', name: "רוברטה וינצ'י", region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'אחוזה 43, כרכור (פרדס חנה)', hours: '', categories: ['restaurant', 'shabbat'], notes: 'מקום 9 בדירוג פרדס חנה • מסעדה איטלקית ופיצות מעולות בכרכור.', favorite: true, visited: false },
+      { id: 'ph-3', name: 'אלחנן תרבות לחם', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'קיבוץ משמרות (פרדס חנה)', hours: '', categories: ['bakery', 'restaurant'], notes: 'מקום 10 בדירוג פרדס חנה • מאפיית לחמי מחמצת ומאפים מהמפורסמות בארץ בקיבוץ משמרות.', favorite: true, visited: false },
 
-      // ================= PARDES HANNA & SURROUNDINGS (13) =================
-      { id: 'ph-1', name: 'לפה (Laffa / Lapa)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'מאפייה ובייקרי בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-2', name: 'לה מוזה פטיסרי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'פטיסרי ומאפים צרפתיים בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-3', name: 'אלחנן תרבות לחם', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'קיבוץ משמרות (פרדס חנה)', hours: '', categories: ['bakery'], notes: 'מאפיית לחמי מחמצת ומאפים מהמפורסמות בארץ בקיבוץ משמרות.', favorite: true, visited: false },
-      { id: 'ph-4', name: 'נוני ופורטונה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'מאפייה ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-5', name: 'קפה ויעל', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-6', name: 'בלומס (Blooms)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה ובייקרי בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-7', name: 'קפה הצבי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-8', name: 'גליל 42', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'הגליל 42, פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה ברחוב הגליל 42, פרדס חנה.', favorite: false, visited: false },
-      { id: 'ph-9', name: 'גבריאלה ורות', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'בייקרי ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-10', name: 'קפה איזבלה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-11', name: 'נוילנד', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-12', name: 'ליוון (Liwan)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
-      { id: 'ph-13', name: 'קפה בחורשה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה והסביבה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה באווירה ירוקה בחורשה, פרדס חנה.', favorite: false, visited: false },
+      // --- Caesarea Top 10 ---
+      { id: 'cs-top-1', name: 'קולינה (Colina)', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['restaurant'], notes: 'מקום 1 בדירוג קיסריה • מסעדה מומלצת בקיסריה.', favorite: true, visited: false },
+      { id: 'cs-top-2', name: "צ'יקי קרלו", region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['restaurant'], notes: 'מקום 2 בדירוג קיסריה • מסעדה מומלצת בקיסריה.', favorite: false, visited: false },
+      { id: 'cs-top-3', name: 'פיצה רוטשי', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['restaurant'], notes: 'מקום 3 בדירוג קיסריה • פיצרייה מעולה בקיסריה.', favorite: false, visited: false },
+      { id: 'cs-top-4', name: 'הלנה בנמל', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'נמל קיסריה', hours: '', categories: ['restaurant', 'shabbat'], notes: 'מקום 4 בדירוג קיסריה • מסעדת שף על המים בנמל קיסריה.', favorite: true, visited: false },
+      { id: 'cs-top-5', name: 'מריאנה קייק בוטיק', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['bakery', 'cafe'], notes: 'מקום 5 בדירוג קיסריה • קונדיטוריית בוטיק ועוגות.', favorite: false, visited: false },
+      { id: 'cs-top-6', name: 'מיני מארט בייקרי', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['bakery', 'cafe'], notes: 'מקום 6 בדירוג קיסריה • בייקרי ומאפים.', favorite: false, visited: false },
+      { id: 'cs-top-7', name: 'מריפוסה (Mariposa)', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'מועדון הגולף קיסריה', hours: '', categories: ['restaurant', 'shabbat'], notes: 'מקום 7 בדירוג קיסריה • מסעדת שף מול מדשאות הגולף בקיסריה.', favorite: true, visited: false },
+      { id: 'cs-top-8', name: 'לימאני ביסטרו', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'נמל קיסריה', hours: '', categories: ['restaurant', 'shabbat'], notes: 'מקום 8 בדירוג קיסריה • ביסטרו מול הים בנמל קיסריה.', favorite: false, visited: false },
+      { id: 'cs-top-9', name: 'מוד טראק (Mood Truck)', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['cart', 'restaurant'], notes: 'מקום 9 בדירוג קיסריה • פוד טראק ועגלת קפה/אוכל בקיסריה.', favorite: false, visited: false },
+      { id: 'cs-top-10', name: 'קפה בגולף', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'מועדון הגולף קיסריה', hours: '', categories: ['cafe', 'restaurant'], notes: 'מקום 10 בדירוג קיסריה • בית קפה במועדון הגולף קיסריה.', favorite: false, visited: false },
+
+      // --- Zichron Yaakov Top 10 ---
+      { id: 'zy-top-1', name: 'ארז וליאת', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 1 בדירוג זכרון יעקב • מקום מומלץ לאכול בזכרון יעקב.', favorite: true, visited: false },
+      { id: 'zy-top-2', name: 'קאי (Kai)', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 2 בדירוג זכרון יעקב • מסעדה מומלצת בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-3', name: 'לומא (Luma)', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 3 בדירוג זכרון יעקב • מסעדה מומלצת בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-4', name: 'זיגו (Zigo)', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 4 בדירוג זכרון יעקב • מקום מומלץ בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-5', name: 'אומה (Uma)', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 5 בדירוג זכרון יעקב • מסעדה אסיאתית מומלצת בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-6', name: 'משיגנע', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 6 בדירוג זכרון יעקב • מקום מומלץ לאכול בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-7', name: "צ'אנג מאי", region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 7 בדירוג זכרון יעקב • אוכל תאילנדי בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-8', name: 'המייסדים 16', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'המייסדים 16, זכרון יעקב', hours: '', categories: ['restaurant', 'cafe'], notes: 'מקום 8 בדירוג זכרון יעקב • במדרחוב המייסדים בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-9', name: 'קוועטש בורגר', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant'], notes: 'מקום 9 בדירוג זכרון יעקב • סמאש בורגר מומלץ בזכרון יעקב.', favorite: false, visited: false },
+      { id: 'zy-top-10', name: 'דוריס קצבים', region: 'פרדס חנה והסביבה', subRegion: 'זכרון יעקב', address: 'זכרון יעקב', hours: '', categories: ['restaurant', 'shabbat'], notes: 'מקום 10 בדירוג זכרון יעקב • מסעדת בשרים וקצבייה מיתולוגית.', favorite: false, visited: false },
+
+      // --- Binyamina Top 10 ---
+      { id: 'bn-top-1', name: 'לחם בורקין', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['bakery', 'cafe', 'restaurant'], notes: 'מקום 1 בדירוג בנימינה • מאפיית בוטיק ובית קפה מוביל בבנימינה.', favorite: true, visited: false },
+      { id: 'bn-top-2', name: 'פיצי ביגי', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant'], notes: 'מקום 2 בדירוג בנימינה • פיצרייה מומלצת בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-3', name: 'וולף (Wolf)', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant'], notes: 'מקום 3 בדירוג בנימינה • מקום מומלץ לאכול בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-4', name: 'רון פטיסרי', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['bakery', 'cafe'], notes: 'מקום 4 בדירוג בנימינה • פטיסרי וקונדיטוריה מעולה בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-5', name: 'יומה (Yuma)', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant', 'cafe'], notes: 'מקום 5 בדירוג בנימינה • מסעדה ובית קפה בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-6', name: 'מזליקה', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant'], notes: 'מקום 6 בדירוג בנימינה • מקום מומלץ לאכול בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-7', name: 'קפה נונו', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['cafe', 'restaurant'], notes: 'מקום 7 בדירוג בנימינה • בית קפה ואוכל בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-8', name: 'קפה דאז', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['cart', 'cafe', 'restaurant'], notes: 'מקום 8 בדירוג בנימינה • עגלת קפה ובית קפה בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-9', name: 'פומו (Pomo)', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant'], notes: 'מקום 9 בדירוג בנימינה • מסעדה מומלצת בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-10', name: 'קפה דונה', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['cafe', 'restaurant'], notes: 'מקום 10 בדירוג בנימינה • בית קפה בבנימינה.', favorite: false, visited: false },
+
+      // --- Existing Pardes Hanna cafes & bakeries ---
+      { id: 'ph-2', name: 'לה מוזה פטיסרי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'פטיסרי ומאפים צרפתיים בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-4', name: 'נוני ופורטונה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'מאפייה ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-5', name: 'קפה ויעל', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-6', name: 'בלומס (Blooms)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה ובייקרי בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-7', name: 'קפה הצבי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-8', name: 'גליל 42', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'הגליל 42, פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה ברחוב הגליל 42, פרדס חנה.', favorite: false, visited: false },
+      { id: 'ph-9', name: 'גבריאלה ורות', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['bakery'], notes: 'בייקרי ובית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-10', name: 'קפה איזבלה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-11', name: 'נוילנד', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-12', name: 'ליוון (Liwan)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe'], notes: 'בית קפה בפרדס חנה-כרכור.', favorite: false, visited: false },
+      { id: 'ph-13', name: 'קפה בחורשה', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cart'], notes: 'עגלת קפה באווירה ירוקה בחורשה, פרדס חנה.', favorite: false, visited: false },
 
       // ================= HAIFA & SURROUNDINGS (10 existing + 1 new = 11) =================
       { id: 'hfa-1', name: 'ברדא (Barda)', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'הנמל 6, העיר התחתית, חיפה', hours: '', categories: ['bakery'], notes: 'מקום 1 בדירוג חיפה – מאפייה ארטיזנלית ובית קפה בעיר התחתית.', favorite: true, visited: false },
@@ -566,7 +566,6 @@
       { id: 'nr-hc-4', name: 'נוף הגבעה', region: 'צפון', subRegion: 'חוף כרמל', address: 'זכרון יעקב', hours: '', categories: ['cart'], notes: 'עגלת קפה בזכרון יעקב.', favorite: false, visited: false },
       { id: 'nr-hc-5', name: 'טראק במושבה', region: 'צפון', subRegion: 'חוף כרמל', address: 'בת שלמה', hours: '', categories: ['cart'], notes: 'עגלת קפה בבת שלמה.', favorite: false, visited: false },
       { id: 'nr-hc-6', name: 'קפה תים', region: 'צפון', subRegion: 'חוף כרמל', address: 'ברקאי', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ ברקאי.', favorite: false, visited: false },
-      { id: 'nr-hc-7', name: 'קפה דאז', region: 'צפון', subRegion: 'חוף כרמל', address: 'בנימינה', hours: '', categories: ['cart'], notes: 'עגלת קפה בבנימינה.', favorite: false, visited: false },
       { id: 'nr-hc-8', name: 'קפה טוב', region: 'צפון', subRegion: 'חוף כרמל', address: 'עין כרמל', hours: '', categories: ['cart'], notes: 'עגלת קפה בקיבוץ עין כרמל.', favorite: false, visited: false },
       { id: 'nr-hc-9', name: 'בבושקה', region: 'צפון', subRegion: 'חוף כרמל', address: 'פרדס חנה', hours: '', categories: ['cart'], notes: 'עגלת קפה בפרדס חנה.', favorite: false, visited: false },
       { id: 'nr-hc-10', name: 'גרין קפה', region: 'צפון', subRegion: 'חוף כרמל', address: 'מגדים', hours: '', categories: ['cart'], notes: 'עגלת קפה במושב מגדים.', favorite: false, visited: false },
@@ -649,6 +648,13 @@
         { id: 'שוק לוינסקי', label: '🌶️ שוק לוינסקי' },
         { id: 'שוק הפשפשים', label: '🏺 שוק הפשפשים' },
         { id: 'שוק התקווה', label: '🍢 שוק התקווה' }
+      ],
+      'פרדס חנה והסביבה': [
+        { id: 'all', label: 'הכל באזור' },
+        { id: 'פרדס חנה', label: '🍊 פרדס חנה' },
+        { id: 'קיסריה', label: '🏛️ קיסריה' },
+        { id: 'זכרון יעקב', label: '🍷 זכרון יעקב' },
+        { id: 'בנימינה', label: '🥖 בנימינה' }
       ],
       'צפון': [
         { id: 'all', label: 'הכל בצפון' },
