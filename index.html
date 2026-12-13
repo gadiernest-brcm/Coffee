@@ -699,13 +699,14 @@
     const CATEGORIES = [
       { id: 'all', label: 'הכל' },
       { id: 'fav', label: '⭐ מועדפים' },
+      { id: 'cafe', label: '☕ בתי קפה' },
       { id: 'pizza', label: '🍕 פיצריות' },
       { id: 'restaurant', label: '🍽️ מסעדות ואוכל' },
       { id: 'shabbat', label: '☀️ פתוח בשבת' },
       { id: 'bakery', label: '🥐 מאפיות' },
       { id: 'cart', label: '🚐 עגלות קפה' },
       { id: 'new', label: '✨ חדש' },
-      { id: 'specialty', label: '☕ ספיישלטי' },
+      { id: 'specialty', label: '✨ ספיישלטי' },
       { id: 'visited', label: '✅ ביקרתי' }
     ];
 
@@ -843,7 +844,15 @@
         if (selectedCategory !== 'all') {
           if (selectedCategory === 'fav' && !p.favorite) return false;
           if (selectedCategory === 'visited' && !p.visited) return false;
-          if (selectedCategory !== 'fav' && selectedCategory !== 'visited') {
+          if (selectedCategory === 'cafe') {
+            const cats = Array.isArray(p.categories) ? p.categories : [];
+            const isCafeSpot =
+              cats.includes('cafe') ||
+              cats.includes('specialty') ||
+              cats.includes('cart') ||
+              (cats.includes('bakery') && !cats.includes('restaurant') && !cats.includes('pizza'));
+            if (!isCafeSpot) return false;
+          } else if (selectedCategory !== 'fav' && selectedCategory !== 'visited') {
             if (!Array.isArray(p.categories) || !p.categories.includes(selectedCategory)) {
               return false;
             }
