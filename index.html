@@ -208,6 +208,7 @@
             <label class="block text-xs font-bold text-espresso/80 mb-1">אזור ראשי *</label>
             <select id="fieldRegion" class="w-full bg-cream border border-sand focus:border-roast rounded-xl px-3 py-2.5 text-sm outline-none">
               <option value="תל אביב">🏙️ תל אביב</option>
+              <option value="שפלה ומרכז">🌾 שפלה ומרכז</option>
               <option value="פרדס חנה והסביבה">🍊 פרדס חנה והסביבה</option>
               <option value="חיפה והסביבה">🌊 חיפה והסביבה</option>
               <option value="צפון">🌲 צפון</option>
@@ -244,6 +245,10 @@
             <label class="cursor-pointer">
               <input type="checkbox" value="restaurant" class="peer sr-only" />
               <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-terracottaLight peer-checked:border-terracotta peer-checked:text-terracotta">🍽️ מסעדה ואוכל</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" value="pizza" class="peer sr-only" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-bold border border-sand bg-cream peer-checked:bg-amber-100 peer-checked:border-amber-500 peer-checked:text-amber-900">🍕 פיצרייה</span>
             </label>
             <label class="cursor-pointer">
               <input type="checkbox" value="shabbat" class="peer sr-only" />
@@ -412,8 +417,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'gadi_coffee_guide_v15';
-    const LEGACY_STORAGE_KEYS = ['gadi_coffee_guide_v14', 'gadi_coffee_guide_v13', 'gadi_coffee_guide_v12', 'gadi_coffee_guide_v11', 'gadi_coffee_guide_v10_clean'];
+    const STORAGE_KEY = 'gadi_coffee_guide_v19';
+    const LEGACY_STORAGE_KEYS = ['gadi_coffee_guide_v18', 'gadi_coffee_guide_v17', 'gadi_coffee_guide_v16', 'gadi_coffee_guide_v15', 'gadi_coffee_guide_v14', 'gadi_coffee_guide_v13', 'gadi_coffee_guide_v12', 'gadi_coffee_guide_v11', 'gadi_coffee_guide_v10_clean'];
 
     // Normalize legacy Hebrew tags into canonical keys so filters & badges stay consistent
     const TAG_NORMALIZATION_MAP = {
@@ -423,27 +428,35 @@
       'ספיישלטי': 'specialty',
       'חדש': 'new',
       'מסעדה': 'restaurant',
+      'פיצה': 'pizza',
+      'פיצרייה': 'pizza',
       'shabbat': 'shabbat',
       'bakery': 'bakery',
       'cart': 'cart',
       'specialty': 'specialty',
       'new': 'new',
       'restaurant': 'restaurant',
+      'pizza': 'pizza',
       'cafe': 'cafe'
     };
-
-    function normalizeTags(tags) {
-      if (!Array.isArray(tags)) return [];
-      const set = new Set();
-      tags.forEach((t) => {
-        const mapped = TAG_NORMALIZATION_MAP[t];
-        if (mapped) set.add(mapped);
-      });
-      return Array.from(set);
-    }
-
-    // Full dataset of all 157 places (Moshitz Coffee Roastery + 156 accumulated places)
+    // Full dataset of all places (including top pizzerias across Israel)
     const INITIAL_PLACES = [
+      // ================= TOP PIZZERIAS IN ISRAEL =================
+      { id: 'pizza-har-sinai', name: 'פיצה הר סיני (Har Sinai)', region: 'תל אביב', subRegion: 'רוטשילד / נחלת בנימין', address: 'הר סיני 1, תל אביב-יפו', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'פיצרייה אייקונית מאחורי בית הכנסת הגדול בתל אביב • בצק מחמצת מעולה, שילובים מפתיעים ואווירת רחוב תוססת.', favorite: true, visited: false },
+      { id: 'pizza-fresca', name: 'פרסקה (Fresca)', region: 'צפון', subRegion: 'כנרת וגליל תחתון', address: 'קיבוץ מסדה, עמק הירדן', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'אחת הפיצריות הנחשבות בישראל • פיצה נפוליטנית אמיתית בטאבון עצים בקיבוץ מסדה ליד הכנרת.', favorite: true, visited: false },
+      { id: 'pizza-la-tigre', name: 'לה טיגרה (La Tigre)', region: 'תל אביב', subRegion: 'פלורנטין', address: 'ידידיה פרנקל 9, תל אביב-יפו', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'פיצה נפוליטנית קלאסית בסטנדרט גבוה בלב פלורנטין.', favorite: true, visited: false },
+      { id: 'pizza-brooklyn', name: 'פיצה ברוקלין (Brooklyn Pizza)', region: 'תל אביב', subRegion: 'מרכז העיר', address: 'דיזנגוף 276 / קינג ג׳ורג׳, תל אביב-יפו', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'סלייסים ניו-יורקיים דקים, קריספיים וענקיים.', favorite: false, visited: false },
+      { id: 'pizza-lila', name: 'פיצה לילה (Lila Pizza)', region: 'תל אביב', subRegion: 'נווה צדק / פלורנטין', address: 'מרחביה 4, תל אביב-יפו', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'פיצה ארטיזנלית מעולה, בצק תפוח ואוורירי ותוספות יצירתיות.', favorite: false, visited: false },
+      { id: 'pizza-teder', name: 'פיצה תדר (Teder)', region: 'תל אביב', subRegion: 'פארק המסילה', address: 'דרך יפו 9, בית רומנו, תל אביב-יפו', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'הפיצה המיתולוגית של אייל שני בבית רומנו.', favorite: false, visited: false },
+      { id: 'pizza-artezan', name: 'ארטזן (Artezan)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['pizza', 'restaurant', 'bakery'], notes: 'פיצה נפוליטנית ובצקי מחמצת מעולים בפרדס חנה.', favorite: false, visited: false },
+      { id: 'pizza-neapolitan-haifa', name: 'נפוליטן (Neapolitan)', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'הנמל / שדרות בן גוריון, חיפה', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'אחת הפיצריות הנפוליטניות המובילות בחיפה • בצק תפוח ואוורירי מטאבון אבן וחומרי גלם מאיטליה.', favorite: true, visited: false },
+      { id: 'pizza-fabrica-rehovot', name: 'פבריקה (Fabrica)', region: 'שפלה ומרכז', subRegion: 'רחובות', address: 'הרצל / פארק המדע, רחובות', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'פיצריית שף נפוליטנית מוערכת ברחובות • בצק מחמצת בהתפחה ארוכה ותוספות מעולות.', favorite: true, visited: false },
+      { id: 'pizza-gusto', name: 'גוסטו (Gusto)', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'שדרות מוריה, חיפה', hours: '', categories: ['pizza', 'restaurant', 'shabbat'], notes: 'פיצרייה נפוליטנית מובילה על ציר מוריה בחיפה.', favorite: false, visited: false },
+      { id: 'pizza-talpiot', name: 'פיצה תלפיות', region: 'חיפה והסביבה', subRegion: 'חיפה', address: 'סירקין 28, שוק תלפיות, חיפה', hours: '', categories: ['pizza', 'restaurant'], notes: 'פיצות מעולות בלב שוק תלפיות בחיפה.', favorite: false, visited: false },
+      { id: 'pizza-flora', name: 'פיצה פלורה (Flora)', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'מרכז העיר / נחלאות, ירושלים', hours: '', categories: ['pizza', 'restaurant'], notes: 'אחת הפיצריות הנחשבות בירושלים — בצק נפוליטני ותוספות עונתיות.', favorite: true, visited: false },
+      { id: 'pizza-la-piedra', name: 'לה פיידרה (La Piedra)', region: 'ירושלים והרי יהודה', subRegion: 'ירושלים', address: 'אגרון 1, ירושלים', hours: '', categories: ['pizza', 'restaurant'], notes: 'פיצה נפוליטנית כשרה ומוערכת מאוד בירושלים.', favorite: false, visited: false },
+      { id: 'pizza-krupa', name: 'כרובית / קרופה (Krupa)', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'באר שבע', hours: '', categories: ['pizza', 'restaurant'], notes: 'פיצה נפוליטנית מומלצת בבאר שבע.', favorite: false, visited: false },
+
       // ================= NEW TOP ITEM - NORTH / UPPER GALILEE =================
       { id: 'nr-ug-moshitz', name: 'קפה מושיץ (Moshitz Coffee Roastery)', region: 'צפון', subRegion: 'גליל עליון', address: 'קיבוץ מחניים', hours: 'נפתח ב-08:00 (סגור בימי א׳)', categories: ['cafe', 'specialty'], notes: 'דירוג 4.8 ⭐ (357 ביקורות) | 1–50 ₪ | בית קלייה ובית קפה מעולה במחניים • טלפון: 04-693-3281.', favorite: true, visited: false },
 
@@ -480,7 +493,8 @@
 
       // ================= EXISTING TEL AVIV CAFES & BAKERIES (47) =================
       { id: 'tlv-d298', name: 'D298', region: 'תל אביב', subRegion: 'צפון הישן / דיזנגוף', address: 'דיזנגוף 298, תל אביב-יפו', hours: "א'-ה' 07:30-20:00, ו' 07:30-17:00, שבת 08:00-20:00", categories: ['cafe', 'shabbat', 'new', 'specialty'], notes: 'בית קפה שכונתי בצפון דיזנגוף (טלפון: 073-727-2988, טווח מחירים 1–50 ₪). פתוח רצוף כל השבוע כולל שבת מ-08:00.', favorite: true, visited: false },
-      // ================= PARDES HANNA & SURROUNDINGS (13 existing + 37 new from Top 10 x4) =================
+      // ================= PARDES HANNA & SURROUNDINGS (14 existing + 37 new from Top 10 x4) =================
+      { id: 'ph-rooster', name: 'Rooster (רוסטר)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['cafe', 'specialty'], notes: 'בית קפה ובית קלייה מומלץ בפרדס חנה • קפה ספיישלטי איכותי ואווירה מעולה.', favorite: true, visited: false },
       // --- Pardes Hanna Top 10 ---
       { id: 'ph-top-1', name: 'דיוואן (Diwan)', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant'], notes: 'מקום 1 בדירוג פרדס חנה • מסעדה מומלצת לאכול בפרדס חנה.', favorite: true, visited: false },
       { id: 'ph-top-2', name: 'בית תבורי', region: 'פרדס חנה והסביבה', subRegion: 'פרדס חנה', address: 'פרדס חנה-כרכור', hours: '', categories: ['restaurant', 'cafe'], notes: 'מקום 2 בדירוג פרדס חנה • אוכל וקפה באווירה מיוחדת.', favorite: false, visited: false },
@@ -496,7 +510,7 @@
       // --- Caesarea Top 10 ---
       { id: 'cs-top-1', name: 'קולינה (Colina)', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['restaurant'], notes: 'מקום 1 בדירוג קיסריה • מסעדה מומלצת בקיסריה.', favorite: true, visited: false },
       { id: 'cs-top-2', name: "צ'יקי קרלו", region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['restaurant'], notes: 'מקום 2 בדירוג קיסריה • מסעדה מומלצת בקיסריה.', favorite: false, visited: false },
-      { id: 'cs-top-3', name: 'פיצה רוטשי', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['restaurant'], notes: 'מקום 3 בדירוג קיסריה • פיצרייה מעולה בקיסריה.', favorite: false, visited: false },
+      { id: 'cs-top-3', name: 'פיצה רוטשי', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['pizza', 'restaurant'], notes: 'מקום 3 בדירוג קיסריה • פיצרייה מעולה בקיסריה.', favorite: false, visited: false },
       { id: 'cs-top-4', name: 'הלנה בנמל', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'נמל קיסריה', hours: '', categories: ['restaurant', 'shabbat'], notes: 'מקום 4 בדירוג קיסריה • מסעדת שף על המים בנמל קיסריה.', favorite: true, visited: false },
       { id: 'cs-top-5', name: 'מריאנה קייק בוטיק', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['bakery', 'cafe'], notes: 'מקום 5 בדירוג קיסריה • קונדיטוריית בוטיק ועוגות.', favorite: false, visited: false },
       { id: 'cs-top-6', name: 'מיני מארט בייקרי', region: 'פרדס חנה והסביבה', subRegion: 'קיסריה', address: 'קיסריה', hours: '', categories: ['bakery', 'cafe'], notes: 'מקום 6 בדירוג קיסריה • בייקרי ומאפים.', favorite: false, visited: false },
@@ -519,7 +533,7 @@
 
       // --- Binyamina Top 10 ---
       { id: 'bn-top-1', name: 'לחם בורקין', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['bakery', 'cafe', 'restaurant'], notes: 'מקום 1 בדירוג בנימינה • מאפיית בוטיק ובית קפה מוביל בבנימינה.', favorite: true, visited: false },
-      { id: 'bn-top-2', name: 'פיצי ביגי', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant'], notes: 'מקום 2 בדירוג בנימינה • פיצרייה מומלצת בבנימינה.', favorite: false, visited: false },
+      { id: 'bn-top-2', name: 'פיצי ביגי', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['pizza', 'restaurant'], notes: 'מקום 2 בדירוג בנימינה • פיצרייה מומלצת בבנימינה.', favorite: false, visited: false },
       { id: 'bn-top-3', name: 'וולף (Wolf)', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant'], notes: 'מקום 3 בדירוג בנימינה • מקום מומלץ לאכול בבנימינה.', favorite: false, visited: false },
       { id: 'bn-top-4', name: 'רון פטיסרי', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['bakery', 'cafe'], notes: 'מקום 4 בדירוג בנימינה • פטיסרי וקונדיטוריה מעולה בבנימינה.', favorite: false, visited: false },
       { id: 'bn-top-5', name: 'יומה (Yuma)', region: 'פרדס חנה והסביבה', subRegion: 'בנימינה', address: 'בנימינה', hours: '', categories: ['restaurant', 'cafe'], notes: 'מקום 5 בדירוג בנימינה • מסעדה ובית קפה בבנימינה.', favorite: false, visited: false },
@@ -616,8 +630,8 @@
       { id: 'jlm-4', name: 'קפה בארזה', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'רחוב לודוויג בלום, מוצא עילית', hours: "א' 08:00-16:00, ב'-ד' עד 17:00/18:00, ה' עד 18:30, ו' עד 16:30", categories: ['cafe'], notes: 'בית קפה במוצא עילית.', favorite: false, visited: false },
       { id: 'jlm-5', name: 'קפה עמית - עגלת קפה חברתית', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'מושב מסילת ציון', hours: "ה' ושבת 09:00-18:00, ו' 09:00-15:00", categories: ['cart', 'shabbat'], notes: 'עגלת קפה חברתית במושב מסילת ציון, פתוחה בשבת.', favorite: false, visited: false },
       { id: 'jlm-6', name: 'אלה קפה בעמק', region: 'ירושלים והרי יהודה', subRegion: 'הרי יהודה', address: 'משק 83, גבעת ישעיהו', hours: "א'-ה' 08:00-16:00, ו' עד 14:00", categories: ['cart'], notes: 'עגלת קפה במשק 83, גבעת ישעיהו.', favorite: false, visited: false },
-
-      // ================= SOUTH & DEAD SEA (11) =================
+      // ================= SOUTH & DEAD SEA (12) =================
+      { id: 'sth-12', name: 'קפה צין (Cafe Zin)', region: 'דרום וים המלח', subRegion: 'מצפה רמון והר הנגב', address: 'מצפה רמון', hours: '', categories: ['cafe', 'specialty', 'shabbat'], notes: 'בית קפה ובית קלייה איכותי במצפה רמון • קפה ספיישלטי מעולה, מאפים ואווירת מדבר רגועה.', favorite: true, visited: false },
       { id: 'sth-9', name: 'קפה ברקאי', region: 'דרום וים המלח', subRegion: 'ים המלח', address: 'מתחם תיירות ים המלח, אבנת', hours: "א'-ה' 09:00-16:30, ו' עד 16:00", categories: ['cafe'], notes: 'בית קפה במתחם תיירות ים המלח באבנת.', favorite: false, visited: false },
       { id: 'sth-10', name: 'עגלת קפה לכישה', region: 'דרום וים המלח', subRegion: 'לכיש והנגב', address: 'רחוב השריג, כרמי קטיף', hours: "א'-ג', ה' 09:00-14:00, ו' 08:30-13:00, מוצ\"ש 19:00-23:00", categories: ['cart'], notes: 'עגלת קפה בכרמי קטיף.', favorite: false, visited: false },
       { id: 'sth-11', name: 'הדבשת - עגלת קפה במדבר', region: 'דרום וים המלח', subRegion: 'באר שבע והסביבה', address: 'מעלה החטיבה 1, באר שבע', hours: "א'-ב' 08:00-16:00, ג'-ה' 08:00-22:00, ו' עד 14:30", categories: ['cart'], notes: 'עגלת קפה במדבר במעלה החטיבה 1, באר שבע.', favorite: false, visited: false },
@@ -634,6 +648,7 @@
     const REGIONS = [
       { id: 'all', label: 'הכל' },
       { id: 'תל אביב', label: '🏙️ תל אביב' },
+      { id: 'שפלה ומרכז', label: '🌾 שפלה ומרכז' },
       { id: 'פרדס חנה והסביבה', label: '🍊 פרדס חנה והסביבה' },
       { id: 'חיפה והסביבה', label: '🌊 חיפה והסביבה' },
       { id: 'צפון', label: '🌲 צפון' },
@@ -642,6 +657,10 @@
     ];
 
     const SUB_REGIONS_MAP = {
+      'שפלה ומרכז': [
+        { id: 'all', label: 'הכל באזור' },
+        { id: 'רחובות', label: 'רחובות' }
+      ],
       'תל אביב': [
         { id: 'all', label: 'הכל בתל אביב' },
         { id: 'שוק הכרמל', label: '🛒 שוק הכרמל' },
@@ -670,6 +689,7 @@
       ],
       'דרום וים המלח': [
         { id: 'all', label: 'הכל' },
+        { id: 'מצפה רמון והר הנגב', label: 'מצפה רמון והר הנגב' },
         { id: 'באר שבע והסביבה', label: 'באר שבע והסביבה' },
         { id: 'ים המלח', label: 'ים המלח' },
         { id: 'לכיש והנגב', label: 'לכיש והנגב' }
@@ -679,6 +699,7 @@
     const CATEGORIES = [
       { id: 'all', label: 'הכל' },
       { id: 'fav', label: '⭐ מועדפים' },
+      { id: 'pizza', label: '🍕 פיצריות' },
       { id: 'restaurant', label: '🍽️ מסעדות ואוכל' },
       { id: 'shabbat', label: '☀️ פתוח בשבת' },
       { id: 'bakery', label: '🥐 מאפיות' },
@@ -920,6 +941,7 @@
     // Render Category Badge
     function renderCategoryBadge(cat) {
       const meta = {
+        pizza: { label: 'פיצרייה', icon: '🍕', cls: 'bg-amber-50 text-amber-900 border-amber-300' },
         restaurant: { label: 'מסעדות ואוכל', icon: '🍽️', cls: 'bg-terracottaLight text-terracotta border-terracotta/25' },
         shabbat: { label: 'פתוח בשבת', icon: '☀️', cls: 'bg-goldLight text-amber-900 border-amber-200' },
         bakery: { label: 'מאפייה', icon: '🥐', cls: 'bg-roastLight text-roast border-roast/20' },
