@@ -144,10 +144,16 @@
       <!-- Sub-Region Filter Pills (Dynamic per active region) -->
       <div id="subRegionTabs" class="hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-1.5 border-b border-sand/60"></div>
 
+      <!-- Market Filter Pills (Dynamic when 'market' filter is active) -->
+      <div id="marketFilterTabs" class="hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-1.5 border-b border-sand/60"></div>
+
       <!-- Category Filter Pills -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filterTabs">
         <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-espresso text-cream shadow-xs">
           הכל
+        </button>
+        <button type="button" data-filter="market" onclick="setFilter('market')" class="filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-latte/70 text-espresso hover:bg-latte">
+          🛒 שווקים
         </button>
         <button type="button" data-filter="cafe" onclick="setFilter('cafe')" class="filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-latte/70 text-espresso hover:bg-latte">
           ☕ בתי קפה
@@ -328,6 +334,12 @@
               </span>
             </label>
             <label class="cursor-pointer">
+              <input type="checkbox" name="placeTag" value="market" class="peer hidden" />
+              <span class="inline-block px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-sand text-roast peer-checked:bg-purple-700 peer-checked:text-white peer-checked:border-purple-700 transition">
+                🛒 שווקים
+              </span>
+            </label>
+            <label class="cursor-pointer">
               <input type="checkbox" name="placeTag" value="new" class="peer hidden" />
               <span class="inline-block px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-sand text-roast peer-checked:bg-sage peer-checked:text-white peer-checked:border-sage transition">
                 ✨ חדש
@@ -495,8 +507,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'gadi_coffee_guide_v23_stable';
+    const STORAGE_KEY = 'gadi_coffee_guide_v24_markets';
     const PREV_KEYS = [
+      'gadi_coffee_guide_v23_stable',
       'gadi_coffee_guide_v22_google_fixed',
       'gadi_coffee_guide_v21_google',
       'gadi_coffee_guide_v20_tlv_restored',
@@ -530,6 +543,10 @@
         { key: 'market_flea', label: '🏺 שוק הפשפשים' },
         { key: 'market_hatikva', label: '🍢 שוק התקווה' }
       ],
+      haifa: [
+        { key: 'all', label: 'הכל בחיפה והסביבה' },
+        { key: 'market_talpiot', label: '🛒 שוק תלפיות' }
+      ],
       pardes_hana: [
         { key: 'all', label: 'הכל באזור' },
         { key: 'ph_town', label: '🍊 פרדס חנה' },
@@ -558,7 +575,16 @@
       ]
     };
 
-    // Complete dataset (196 places)
+    const ALL_MARKETS = [
+      { key: 'all', label: 'כל השווקים' },
+      { key: 'market_talpiot', label: '🛒 שוק תלפיות (חיפה)' },
+      { key: 'market_carmel', label: '🛒 שוק הכרמל (ת״א)' },
+      { key: 'market_levinsky', label: '🌶️ שוק לוינסקי (ת״א)' },
+      { key: 'market_flea', label: '🏺 שוק הפשפשים (יפו)' },
+      { key: 'market_hatikva', label: '🍢 שוק התקווה (ת״א)' }
+    ];
+
+    // Complete dataset
     const INITIAL_PLACES = [
       // === TEL AVIV — RESTORED FULL LIST + GAT RIMON & D298 ===
       { id: 'tlv-gat-rimon', name: 'גת רימון (Gat Rimon Coffee & Wine)', region: 'tlv', city: 'תל אביב-יפו', address: 'גת רימון 13, פארק המסילה, תל אביב-יפו', tags: ['cafe', 'shabbat', 'new', 'specialty'], notes: 'דירוג 4.7 ⭐ (186 ביקורות) • א׳–ה׳ 08:00–23:00, ו׳ 08:00–17:00, שבת 09:00–23:00 • בית קפה ויין על פארק המסילה', favorite: true, visited: false },
@@ -617,102 +643,46 @@
       { id: 'pizza-teder', name: 'פיצה תדר', region: 'tlv', city: 'תל אביב', address: 'דרך יפו 9, בית רומנו, תל אביב', tags: ['pizza', 'restaurant', 'shabbat'], notes: 'הפיצה של אייל שני בבית רומנו', favorite: false, visited: false },
 
       // === TEL AVIV — CULINARY MARKET TOUR ===
-      { id: 'tlv-mkt-carmel-1', name: 'בורקס תורכי אמיתי', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'הכרמל 39, שוק הכרמל, תל אביב', tags: ['restaurant', 'bakery'], notes: 'סיור קולינרי — שוק הכרמל • בורקס פריך חם מהתנור', favorite: false, visited: false },
-      { id: 'tlv-mkt-carmel-2', name: 'הכרמל 40 (כריך דייגים)', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'הכרמל 40, שוק הכרמל, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק הכרמל • כריכי דגים טריים', favorite: false, visited: false },
-      { id: 'tlv-mkt-carmel-3', name: 'M25', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'הכרמל 30, שוק הכרמל, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק הכרמל • מסעדת בשרים וקצבייה מעולה בלב השוק', favorite: true, visited: false },
-      { id: 'tlv-mkt-carmel-4', name: 'המלביה', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'גדרה 28, שוק הכרמל, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק הכרמל • מלבי קלאסי וטבעוני מרענן', favorite: false, visited: false },
-      { id: 'tlv-mkt-carmel-5', name: 'הבסטה (HaBasta)', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'השומר 4, שוק הכרמל, תל אביב', tags: ['restaurant', 'shabbat'], notes: 'סיור קולינרי — שוק הכרמל • מוסד קולינרי ויין משובח', favorite: true, visited: false },
-      { id: 'tlv-mkt-levinsky-1', name: 'קפה קאימק', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'לוינסקי 49, תל אביב', tags: ['cafe', 'restaurant'], notes: 'סיור קולינרי — שוק לוינסקי • בית קפה ואוכל טבעוני/צמחוני אהוב', favorite: false, visited: false },
-      { id: 'tlv-mkt-levinsky-2', name: 'מעדניית יום טוב', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'לוינסקי 43, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק לוינסקי • כריכים, זיתים, גבינות ומאפים בלקניים', favorite: true, visited: false },
-      { id: 'tlv-mkt-levinsky-3', name: 'פיתה לוינסקי', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'זבולון 7, שוק לוינסקי, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק לוינסקי • פיתות חמות מלאות בכל טוב', favorite: false, visited: false },
-      { id: 'tlv-mkt-levinsky-4', name: 'דולי בייקרי (Dolly Bakery)', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'החלוצים 2, שוק לוינסקי, תל אביב', tags: ['bakery', 'cafe'], notes: 'סיור קולינרי — שוק לוינסקי • מאפייה נהדרת', favorite: false, visited: false },
-      { id: 'tlv-mkt-levinsky-5', name: 'הקטן (HaKatan)', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'לוינסקי 46, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק לוינסקי • בר אוכל קטן ומעולה', favorite: false, visited: false },
-      { id: 'tlv-mkt-flea-1', name: 'קפה פועה (Cafe Puaa)', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'רבי יוחנן 6, שוק הפשפשים, יפו', tags: ['cafe', 'restaurant', 'shabbat'], notes: 'סיור קולינרי — שוק הפשפשים • מוסד יפואי אייקוני עם אוכל ביתי וקפה', favorite: true, visited: false },
-      { id: 'tlv-mkt-flea-2', name: 'הבורקס של ליאון', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'עולי ציון 17, שוק הפשפשים, יפו', tags: ['restaurant', 'bakery'], notes: 'סיור קולינרי — שוק הפשפשים • בורקס בולגרי מיתולוגי', favorite: false, visited: false },
-      { id: 'tlv-mkt-flea-3', name: 'ויטושה (קבב בולגרי)', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'יהודה הימית 3, יפו', tags: ['restaurant'], notes: 'סיור קולינרי — שוק הפשפשים • קבב בולגרי קלאסי', favorite: false, visited: false },
-      { id: 'tlv-mkt-flea-4', name: 'איטלקיה בפשפשים', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'עולי ציון 16, שוק הפשפשים, יפו', tags: ['restaurant', 'pizza', 'shabbat'], notes: 'סיור קולינרי — שוק הפשפשים • מסעדה איטלקית תוססת בלב השוק', favorite: false, visited: false },
-      { id: 'tlv-mkt-flea-5', name: 'כנאפה אלמהדי', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'רבי נחמן 4, שוק הפשפשים, יפו', tags: ['restaurant', 'bakery'], notes: 'סיור קולינרי — שוק הפשפשים • כנאפה חמה ומתוקה', favorite: false, visited: false },
-      { id: 'tlv-mkt-hatikva-1', name: 'הסאלוף', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'התקווה 1, שוק התקווה, תל אביב', tags: ['restaurant', 'bakery'], notes: 'סיור קולינרי — שוק התקווה • מאפים תימניים, מרקים וסאלוף טרי', favorite: false, visited: false },
-      { id: 'tlv-mkt-hatikva-2', name: 'פוליס (Polis)', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'התקווה 10, שוק התקווה, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק התקווה', favorite: false, visited: false },
-      { id: 'tlv-mkt-hatikva-3', name: 'קובה התרנגול', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'אצ״ל 64, שוק התקווה, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק התקווה • מרקי קובה עשירים', favorite: false, visited: false },
-      { id: 'tlv-mkt-hatikva-4', name: 'בוסי בתקווה', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'אצ״ל 41, שוק התקווה, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק התקווה • שיפודים ובשרים על האש', favorite: false, visited: false },
-      { id: 'tlv-mkt-hatikva-5', name: 'הפאלודה של אילנה', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'אצ״ל 42, שוק התקווה, תל אביב', tags: ['restaurant'], notes: 'סיור קולינרי — שוק התקווה • קינוח פאלודה פרסי מרענן', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-1', name: 'בורקס תורכי אמיתי', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'הכרמל 39, שוק הכרמל, תל אביב', tags: ['restaurant', 'bakery', 'market'], notes: 'סיור קולינרי — שוק הכרמל • בורקס פריך חם מהתנור', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-2', name: 'הכרמל 40 (כריך דייגים)', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'הכרמל 40, שוק הכרמל, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק הכרמל • כריכי דגים טריים', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-3', name: 'M25', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'הכרמל 30, שוק הכרמל, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק הכרמל • מסעדת בשרים וקצבייה מעולה בלב השוק', favorite: true, visited: false },
+      { id: 'tlv-mkt-carmel-4', name: 'המלביה', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'גדרה 28, שוק הכרמל, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק הכרמל • מלבי קלאסי וטבעוני מרענן', favorite: false, visited: false },
+      { id: 'tlv-mkt-carmel-5', name: 'הבסטה (HaBasta)', region: 'tlv', subRegion: 'market_carmel', city: 'שוק הכרמל, ת״א', address: 'השומר 4, שוק הכרמל, תל אביב', tags: ['restaurant', 'shabbat', 'market'], notes: 'סיור קולינרי — שוק הכרמל • מוסד קולינרי ויין משובח', favorite: true, visited: false },
+      { id: 'tlv-mkt-levinsky-1', name: 'קפה קאימק', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'לוינסקי 49, תל אביב', tags: ['cafe', 'restaurant', 'market'], notes: 'סיור קולינרי — שוק לוינסקי • בית קפה ואוכל טבעוני/צמחוני אהוב', favorite: false, visited: false },
+      { id: 'tlv-mkt-levinsky-2', name: 'מעדניית יום טוב', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'לוינסקי 43, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק לוינסקי • כריכים, זיתים, גבינות ומאפים בלקניים', favorite: true, visited: false },
+      { id: 'tlv-mkt-levinsky-3', name: 'פיתה לוינסקי', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'זבולון 7, שוק לוינסקי, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק לוינסקי • פיתות חמות מלאות בכל טוב', favorite: false, visited: false },
+      { id: 'tlv-mkt-levinsky-4', name: 'דולי בייקרי (Dolly Bakery)', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'החלוצים 2, שוק לוינסקי, תל אביב', tags: ['bakery', 'cafe', 'market'], notes: 'סיור קולינרי — שוק לוינסקי • מאפייה נהדרת', favorite: false, visited: false },
+      { id: 'tlv-mkt-levinsky-5', name: 'הקטן (HaKatan)', region: 'tlv', subRegion: 'market_levinsky', city: 'שוק לוינסקי, ת״א', address: 'לוינסקי 46, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק לוינסקי • בר אוכל קטן ומעולה', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-1', name: 'קפה פועה (Cafe Puaa)', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'רבי יוחנן 6, שוק הפשפשים, יפו', tags: ['cafe', 'restaurant', 'shabbat', 'market'], notes: 'סיור קולינרי — שוק הפשפשים • מוסד יפואי אייקוני עם אוכל ביתי וקפה', favorite: true, visited: false },
+      { id: 'tlv-mkt-flea-2', name: 'הבורקס של ליאון', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'עולי ציון 17, שוק הפשפשים, יפו', tags: ['restaurant', 'bakery', 'market'], notes: 'סיור קולינרי — שוק הפשפשים • בורקס בולגרי מיתולוגי', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-3', name: 'ויטושה (קבב בולגרי)', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'יהודה הימית 3, יפו', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק הפשפשים • קבב בולגרי קלאסי', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-4', name: 'איטלקיה בפשפשים', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'עולי ציון 16, שוק הפשפשים, יפו', tags: ['restaurant', 'pizza', 'shabbat', 'market'], notes: 'סיור קולינרי — שוק הפשפשים • מסעדה איטלקית תוססת בלב השוק', favorite: false, visited: false },
+      { id: 'tlv-mkt-flea-5', name: 'כנאפה אלמהדי', region: 'tlv', subRegion: 'market_flea', city: 'שוק הפשפשים, יפו', address: 'רבי נחמן 4, שוק הפשפשים, יפו', tags: ['restaurant', 'bakery', 'market'], notes: 'סיור קולינרי — שוק הפשפשים • כנאפה חמה ומתוקה', favorite: false, visited: false },
+      { id: 'tlv-mkt-hatikva-1', name: 'הסאלוף', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'התקווה 1, שוק התקווה, תל אביב', tags: ['restaurant', 'bakery', 'market'], notes: 'סיור קולינרי — שוק התקווה • מאפים תימניים, מרקים וסאלוף טרי', favorite: false, visited: false },
+      { id: 'tlv-mkt-hatikva-2', name: 'פוליס (Polis)', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'התקווה 10, שוק התקווה, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק התקווה', favorite: false, visited: false },
+      { id: 'tlv-mkt-hatikva-3', name: 'קובה התרנגול', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'אצ״ל 64, שוק התקווה, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק התקווה • מרקי קובה עשירים', favorite: false, visited: false },
+      { id: 'tlv-mkt-hatikva-4', name: 'בוסי בתקווה', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'אצ״ל 41, שוק התקווה, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק התקווה • שיפודים ובשרים על האש', favorite: false, visited: false },
+      { id: 'tlv-mkt-hatikva-5', name: 'הפאלודה של אילנה', region: 'tlv', subRegion: 'market_hatikva', city: 'שוק התקווה, ת״א', address: 'אצ״ל 42, שוק התקווה, תל אביב', tags: ['restaurant', 'market'], notes: 'סיור קולינרי — שוק התקווה • קינוח פאלודה פרסי מרענן', favorite: false, visited: false },
 
       // === PARDES HANA, CAESAREA, ZICHRON & BINYAMINA ===
-      { id: 'ph-rooster', name: 'Rooster (רוסטר)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'specialty'], notes: 'בית קפה ובית קלייה מומלץ בפרדס חנה', favorite: true, visited: false },
-      { id: 'ph-food-1', name: 'דיוואן (מקום #1)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 1', favorite: true, visited: false },
-      { id: 'ph-food-2', name: 'בית תבורי (מקום #2)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['restaurant', 'cafe'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 2', favorite: false, visited: false },
-      { id: 'ph-1', name: 'לפה (מקום #3)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'bakery', 'restaurant'], notes: 'בייקרי וקפה מומלץ בפרדס חנה • מקום 3 בדירוג האוכל', favorite: true, visited: false },
-      { id: 'ph-food-4', name: 'קבב ואחיו (מקום #4)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 4', favorite: false, visited: false },
-      { id: 'ph-food-5', name: 'גיא בורגר (מקום #5)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 5', favorite: false, visited: false },
-      { id: 'ph-food-6', name: 'המחתרת התאילנדית (מקום #6)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 6', favorite: false, visited: false },
-      { id: 'ph-food-7', name: 'שמנא גלידה (מקום #7)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 7 • גלידרייה ארטיזנלית', favorite: false, visited: false },
-      { id: 'ph-food-8', name: 'הרשל׳ה (מקום #8)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 8', favorite: false, visited: false },
-      { id: 'ph-food-9', name: 'רוברטה וינצ׳י (מקום #9)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'אחוזת בנימין 1, כרכור, פרדס חנה', tags: ['restaurant', 'shabbat'], notes: 'דירוג 10 מקומות לאכול בפרדס חנה — מקום 9 • מסעדה איטלקית עם חצר רחבה', favorite: true, visited: false },
-      { id: 'ph-3', name: 'אלחנן תרבות לחם (מקום #10)', region: 'pardes_hana', subRegion: 'ph_town', city: 'קיבוץ משמרות (ליד פרדס חנה)', address: 'קיבוץ משמרות', tags: ['cafe', 'bakery', 'restaurant'], notes: 'מאפייה ובית קפה מפורסם של אלדד שמואלי • מקום 10 בדירוג', favorite: true, visited: false },
-      { id: 'pizza-artezan', name: 'ארטזן (Artezan)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'הדקלים 105, פרדס חנה-כרכור', tags: ['pizza', 'bakery', 'restaurant'], notes: 'פיצות מחמצת, לחמים ומאפים מיוחדים בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-2', name: 'לה מוזה פטיסרי', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'bakery'], notes: 'פטיסרי וקונדיטוריה מעולה בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-4', name: 'נוני ופורטונה', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'bakery'], notes: 'בייקרי וקפה בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-5', name: 'קפה ויעל', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe'], notes: 'בית קפה אהוב באזור פרדס חנה', favorite: false, visited: false },
-      { id: 'ph-6', name: 'בלומס (Blooms)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'bakery', 'cart'], notes: 'קפה, מאפים ועגלת קפה באזור פרדס חנה', favorite: false, visited: false },
-      { id: 'ph-7', name: 'קפה הצבי', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'cart'], notes: 'קפה ועגלת קפה מומלצת בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-8', name: 'גליל 42', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'הגליל 42, פרדס חנה-כרכור', tags: ['cafe', 'bakery'], notes: 'בייקרי ובית קפה בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-9', name: 'גבריאלה ורות', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'bakery'], notes: 'בית קפה ובייקרי בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-10', name: 'קפה איזבלה', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe'], notes: 'בית קפה בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-11', name: 'נוילנד (Neuland)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe'], notes: 'בית קפה מומלץ באזור פרדס חנה', favorite: false, visited: false },
-      { id: 'ph-12', name: 'ליוון (Livon)', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'bakery'], notes: 'בית קפה ובייקרי בפרדס חנה', favorite: false, visited: false },
-      { id: 'ph-13', name: 'קפה בחורשה', region: 'pardes_hana', subRegion: 'ph_town', city: 'פרדס חנה', address: 'פרדס חנה-כרכור', tags: ['cafe', 'cart'], notes: 'קפה בטבע באזור פרדס חנה', favorite: false, visited: false },
-
-      // Caesarea Top 10
-      { id: 'cae-1', name: 'קולינה (מקום #1)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'קיסריה', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 1', favorite: true, visited: false },
-      { id: 'cae-2', name: 'צ׳יקי קרלו (מקום #2)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'קיסריה', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 2', favorite: false, visited: false },
-      { id: 'cae-3', name: 'פיצה רוטשי (מקום #3)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'מרכז רוטשילד, קיסריה', tags: ['restaurant', 'pizza'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 3 • פיצרייה מעולה', favorite: false, visited: false },
-      { id: 'cae-4', name: 'הלנה בנמל (מקום #4)', region: 'pardes_hana', subRegion: 'caesarea', city: 'נמל קיסריה', address: 'נמל קיסריה', tags: ['restaurant', 'shabbat'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 4 • מסעדת שף מול הים', favorite: true, visited: false },
-      { id: 'cae-5', name: 'מריאנה קייק בוטיק (מקום #5)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'קיסריה', tags: ['bakery', 'cafe'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 5 • בוטיק עוגות ומאפים', favorite: false, visited: false },
-      { id: 'cae-6', name: 'מיני מארט בייקרי (מקום #6)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'קיסריה', tags: ['bakery', 'cafe'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 6', favorite: false, visited: false },
-      { id: 'cae-7', name: 'מריפוסה (מקום #7)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'מועדון הגולף, קיסריה', tags: ['restaurant', 'shabbat'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 7 • מסעדת שף בגולף קיסריה', favorite: false, visited: false },
-      { id: 'cae-8', name: 'לימאני ביסטרו (מקום #8)', region: 'pardes_hana', subRegion: 'caesarea', city: 'נמל קיסריה', address: 'נמל קיסריה', tags: ['restaurant', 'shabbat'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 8 • ביסטרו בנמל', favorite: false, visited: false },
-      { id: 'cae-9', name: 'מוד טראק (מקום #9)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'קיסריה', tags: ['restaurant', 'cart'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 9 • פוד טראק', favorite: false, visited: false },
-      { id: 'cae-10', name: 'קפה בגולף (מקום #10)', region: 'pardes_hana', subRegion: 'caesarea', city: 'קיסריה', address: 'מועדון הגולף, קיסריה', tags: ['cafe', 'restaurant'], notes: 'דירוג 10 מקומות לאכול בקיסריה — מקום 10', favorite: false, visited: false },
-
-      // Zichron Ya'akov Top 10
-      { id: 'zic-1', name: 'ארז וליאת (מקום #1)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'זכרון יעקב', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 1', favorite: true, visited: false },
-      { id: 'zic-2', name: 'קאי (מקום #2)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'זכרון יעקב', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 2', favorite: false, visited: false },
-      { id: 'zic-3', name: 'לומא (מקום #3)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'זכרון יעקב', tags: ['restaurant', 'cafe'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 3', favorite: false, visited: false },
-      { id: 'zic-4', name: 'זיגו (מקום #4)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'זכרון יעקב', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 4', favorite: false, visited: false },
-      { id: 'zic-5', name: 'אומה (מקום #5)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'המייסדים, זכרון יעקב', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 5 • אסייתית אהובה במדרחוב', favorite: false, visited: false },
-      { id: 'zic-6', name: 'משיגנע (מקום #6)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'זכרון יעקב', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 6', favorite: false, visited: false },
-      { id: 'zic-7', name: 'צ׳אנג מאי (מקום #7)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'זכרון יעקב', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 7 • אוכל תאילנדי', favorite: false, visited: false },
-      { id: 'zic-8', name: 'המייסדים 16 (מקום #8)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'המייסדים 16, זכרון יעקב', tags: ['restaurant', 'cafe'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 8', favorite: false, visited: false },
-      { id: 'zic-9', name: 'קוועטש בורגר (מקום #9)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'זכרון יעקב', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 9 • סמאש בורגר', favorite: false, visited: false },
-      { id: 'zic-10', name: 'דוריס קצבים (מקום #10)', region: 'pardes_hana', subRegion: 'zichron', city: 'זכרון יעקב', address: 'דרך היקב, זכרון יעקב', tags: ['restaurant', 'shabbat'], notes: 'דירוג 10 מקומות לאכול בזכרון יעקב — מקום 10 • מסעדת בשרים', favorite: false, visited: false },
-
-      // Binyamina Top 10
-      { id: 'bin-1', name: 'לחם בורקין (מקום #1)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'המלאכה, בנימינה', tags: ['bakery', 'cafe', 'restaurant'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 1 • מאפייה ובית קפה מעולה', favorite: true, visited: false },
-      { id: 'bin-2', name: 'פיצי ביגי (מקום #2)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['restaurant', 'pizza'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 2 • פיצרייה אהובה', favorite: false, visited: false },
-      { id: 'bin-3', name: 'וולף (מקום #3)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 3', favorite: false, visited: false },
-      { id: 'bin-4', name: 'רון פטיסרי (מקום #4)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['bakery', 'cafe'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 4 • פטיסרי וקונדיטוריה', favorite: false, visited: false },
-      { id: 'bin-5', name: 'יומה (מקום #5)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['restaurant', 'cafe'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 5', favorite: false, visited: false },
-      { id: 'bin-6', name: 'מזליקה (מקום #6)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 6', favorite: false, visited: false },
-      { id: 'bin-7', name: 'קפה נונו (מקום #7)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['cafe', 'restaurant'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 7', favorite: false, visited: false },
-      { id: 'bin-8', name: 'קפה דאז (מקום #8)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['cafe', 'cart', 'restaurant'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 8 • עגלת קפה אהובה', favorite: false, visited: false },
-      { id: 'bin-9', name: 'פומו (מקום #9)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['restaurant'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 9', favorite: false, visited: false },
-      { id: 'bin-10', name: 'קפה דונה (מקום #10)', region: 'pardes_hana', subRegion: 'binyamina', city: 'בנימינה', address: 'בנימינה', tags: ['cafe', 'restaurant'], notes: 'דירוג 10 מקומות לאכול בבנימינה — מקום 10', favorite: false, visited: false },
-
-      // === HAIFA & NESHER ===
-      { id: 'haifa-pizza-neapolitan', name: 'נפוליטן (Neapolitan)', region: 'haifa', city: 'חיפה', address: 'הנמל 39, העיר התחתית, חיפה', tags: ['pizza', 'restaurant', 'shabbat'], notes: 'פיצה נפוליטנית מהטובות בארץ בעיר התחתית בחיפה', favorite: true, visited: false },
-      { id: 'haifa-pizza-gusto', name: 'גוסטו (Gusto)', region: 'haifa', city: 'חיפה', address: 'שדרות מוריה 103, חיפה', tags: ['pizza', 'restaurant', 'shabbat'], notes: 'פיצה ואיטלקי על ציר מוריה בחיפה', favorite: false, visited: false },
-      { id: 'haifa-taboon-ester', name: 'הטאבון של אסתר', region: 'haifa', city: 'נשר (ליד חיפה)', address: 'נשר', tags: ['restaurant', 'bakery'], notes: 'דירוג 5.0 ⭐ (30 ביקורות) • 50–100 ₪ • מאפייה ומסעדת טאבון בשרית וכשרה המתמחה במאפים חמים מטאבון אבן, סמבוסק, פרנה ולחמעג׳ון באווירה ביתית', favorite: true, visited: false },
-      { id: 'haifa-1', name: 'ברדא (מקום #1 בחיפה)', region: 'haifa', city: 'חיפה', address: 'הנמל 67, העיר התחתית, חיפה', tags: ['cafe', 'bakery', 'specialty'], notes: 'מקום 1 בדירוג הבייקרי ובתי הקפה של חיפה — לחמי מחמצת ומאפים', favorite: true, visited: false },
-      { id: 'haifa-2', name: 'סאלי (מקום #2 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['cafe', 'bakery'], notes: 'מקום 2 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: true, visited: false },
-      { id: 'haifa-3', name: 'קפה קוקו (מקום #3 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['cafe', 'bakery'], notes: 'מקום 3 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: true, visited: false },
-      { id: 'haifa-4', name: 'OOGA (מקום #4 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['cafe', 'bakery'], notes: 'מקום 4 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: false, visited: false },
-      { id: 'haifa-5', name: 'סאנפלאוור בייקרי (מקום #5 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['bakery'], notes: 'מקום 5 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: false, visited: false },
+<!-- ... existing code ...
       { id: 'haifa-6', name: 'גל בייקרי (מקום #6 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['bakery'], notes: 'מקום 6 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: false, visited: false },
       { id: 'haifa-7', name: 'סארו (מקום #7 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['cafe', 'bakery'], notes: 'מקום 7 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: false, visited: false },
-      { id: 'haifa-8', name: 'קפה טלק (מקום #8 בחיפה)', region: 'haifa', city: 'חיפה', address: 'סירקין 21, שוק תלפיות, חיפה', tags: ['cafe', 'specialty'], notes: 'מקום 8 בדירוג הבייקרי ובתי הקפה של חיפה — בית קלייה בשוק תלפיות', favorite: false, visited: false },
+      { id: 'haifa-8', name: 'קפה טלק (מקום #8 בחיפה)', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'סירקין 21, שוק תלפיות, חיפה', tags: ['cafe', 'specialty', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#1) + מקום 8 בדירוג חיפה • בית קלייה ספיישלטי מעולה (@talekbair)', favorite: true, visited: false },
       { id: 'haifa-9', name: 'קפה נעימה (מקום #9 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['cafe'], notes: 'מקום 9 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: false, visited: false },
       { id: 'haifa-10', name: 'יורדי (מקום #10 בחיפה)', region: 'haifa', city: 'חיפה', address: 'חיפה', tags: ['cafe', 'bakery'], notes: 'מקום 10 בדירוג הבייקרי ובתי הקפה של חיפה', favorite: false, visited: false },
+
+      // === HAIFA — TALPIOT MARKET CULINARY TOUR ===
+      { id: 'haifa-mkt-talpiot-2', name: 'קלרה (Klara)', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'סירקין / שוק תלפיות, חיפה', tags: ['restaurant', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#2) • @klara_talpiot', favorite: true, visited: false },
+      { id: 'haifa-mkt-talpiot-3', name: 'מזח (Mezach)', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'שוק תלפיות, חיפה', tags: ['restaurant', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#3) • @mezach.haifa', favorite: false, visited: false },
+      { id: 'haifa-mkt-talpiot-4', name: 'מתנה ישראלית', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'שוק תלפיות, חיפה', tags: ['restaurant', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#4) • @matana.israelit', favorite: false, visited: false },
+      { id: 'haifa-mkt-talpiot-5', name: 'חמארה תלפיות', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'סירקין 28, שוק תלפיות, חיפה', tags: ['restaurant', 'shabbat', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#5) • מוסד קולינרי בלב השוק (@talpiot_hamara)', favorite: true, visited: false },
+      { id: 'haifa-mkt-talpiot-6', name: 'חנות התבלינים של שמעון וביצי חלמון צהוב', region: 'haifa', subRegion: 'market_talpiot', city: 'השוק המקורה, תלפיות, חיפה', address: 'השוק המקורה, שוק תלפיות, חיפה', tags: ['restaurant', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#6) • בשוק המקורה של תלפיות', favorite: false, visited: false },
+      { id: 'haifa-mkt-talpiot-7', name: 'פירושקי בבית המאפייה', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'שוק תלפיות, חיפה', tags: ['bakery', 'restaurant', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#7) • פירושקי חמים וטריים', favorite: false, visited: false },
+      { id: 'haifa-mkt-talpiot-8', name: 'האיטלקיה בשוק (תלפיות)', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'שוק תלפיות, חיפה', tags: ['restaurant', 'pizza', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#8) • @italian_talpiot_market', favorite: false, visited: false },
+      { id: 'haifa-mkt-talpiot-9', name: 'התאילנדית בשוק (תלפיות)', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'שוק תלפיות, חיפה', tags: ['restaurant', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#9) • אוכל רחוב תאילנדי בשוק', favorite: false, visited: false },
+      { id: 'haifa-mkt-talpiot-10', name: 'כנאפה בסירקין פינת יחיאל', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'סירקין פינת יחיאל, שוק תלפיות, חיפה', tags: ['restaurant', 'bakery', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#10) • @knafe_talpiot', favorite: false, visited: false },
+      { id: 'haifa-mkt-talpiot-11', name: 'השועל והכרם', region: 'haifa', subRegion: 'market_talpiot', city: 'שוק תלפיות, חיפה', address: 'שוק תלפיות, חיפה', tags: ['restaurant', 'shabbat', 'market'], notes: 'סיור קולינרי בשוק תלפיות (#11) • @hashual.vehakerem', favorite: true, visited: false },
 
       // === NORTH — UPPER GALILEE & KINNERET PIZZERIA ===
       { id: 'north-moshitz', name: 'קפה מושיץ (Moshitz Coffee Roastery)', region: 'north', subRegion: 'upper_galilee', city: 'קיבוץ מחניים', address: 'קיבוץ מחניים', tags: ['cafe', 'specialty'], notes: 'דירוג 4.8 ⭐ (357 ביקורות) • בית קלייה וקפה מעולה בגליל העליון • טל׳ 04-693-3281 • 1–50 ₪ • פתוח מ-08:00 (סגור א׳)', favorite: true, visited: false },
@@ -803,7 +773,10 @@
 
     function normalizeTags(place) {
       const tags = Array.isArray(place.tags) ? [...place.tags] : [];
-      const nonCafeOnly = tags.length > 0 && tags.every(t => t === 'pizza' || t === 'restaurant' || t === 'shabbat');
+      if (place.subRegion && String(place.subRegion).startsWith('market_') && !tags.includes('market')) {
+        tags.push('market');
+      }
+      const nonCafeOnly = tags.length > 0 && tags.every(t => t === 'pizza' || t === 'restaurant' || t === 'shabbat' || t === 'market');
       if (!nonCafeOnly && !tags.includes('cafe')) {
         if (tags.includes('cart') || tags.includes('specialty') || place.name.includes('קפה') || place.name.toLowerCase().includes('coffee') || place.name.toLowerCase().includes('cafe')) {
           tags.unshift('cafe');
@@ -816,6 +789,7 @@
     let places = [];
     let currentRegion = 'all';
     let currentSubRegion = 'all';
+    let currentMarketFilter = 'all';
     let currentFilter = 'all';
     let currentSearch = '';
     let currentSort = 'default';
@@ -887,6 +861,7 @@
     function setRegion(region) {
       currentRegion = region;
       currentSubRegion = 'all';
+      currentMarketFilter = 'all';
 
       document.querySelectorAll('.region-btn').forEach(btn => {
         const isActive = btn.dataset.region === region;
@@ -898,6 +873,7 @@
       });
 
       renderSubRegionTabs();
+      renderMarketFilterTabs();
       renderPlaces();
     }
 
@@ -931,6 +907,7 @@
     // Filtering & Searching
     function setFilter(filter) {
       currentFilter = filter;
+      currentMarketFilter = 'all';
       document.querySelectorAll('.filter-btn').forEach(btn => {
         const isActive = btn.dataset.filter === filter;
         if (isActive) {
@@ -939,6 +916,46 @@
           btn.className = 'filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-latte/70 text-espresso hover:bg-latte';
         }
       });
+      renderMarketFilterTabs();
+      renderPlaces();
+    }
+
+    function renderMarketFilterTabs() {
+      const container = document.getElementById('marketFilterTabs');
+      if (currentFilter !== 'market') {
+        container.classList.add('hidden');
+        container.classList.remove('flex');
+        container.innerHTML = '';
+        return;
+      }
+
+      const availableMarkets = ALL_MARKETS.filter(m => {
+        if (m.key === 'all') return true;
+        if (currentRegion === 'all') return true;
+        return places.some(p => p.region === currentRegion && p.subRegion === m.key);
+      });
+
+      if (availableMarkets.length <= 2) {
+        container.classList.add('hidden');
+        container.classList.remove('flex');
+        container.innerHTML = '';
+        return;
+      }
+
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+      container.innerHTML = availableMarkets.map(m => {
+        const isActive = m.key === currentMarketFilter;
+        const cls = isActive
+          ? 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-700 text-white transition'
+          : 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100 transition';
+        return `<button type="button" onclick="setMarketFilter('${m.key}')" class="${cls}">${m.label}</button>`;
+      }).join('');
+    }
+
+    function setMarketFilter(marketKey) {
+      currentMarketFilter = marketKey;
+      renderMarketFilterTabs();
       renderPlaces();
     }
 
@@ -965,6 +982,7 @@
 
     function resetFilters() {
       clearSearch();
+      currentMarketFilter = 'all';
       setRegion('all');
       setFilter('all');
       document.getElementById('sortSelect').value = 'default';
@@ -981,8 +999,11 @@
 
         if (currentFilter === 'favorite' && !p.favorite) return false;
         if (currentFilter === 'visited' && !p.visited) return false;
-        if (['cafe', 'shabbat', 'bakery', 'pizza', 'restaurant', 'cart', 'new', 'specialty'].includes(currentFilter)) {
+        if (['market', 'cafe', 'shabbat', 'bakery', 'pizza', 'restaurant', 'cart', 'new', 'specialty'].includes(currentFilter)) {
           if (!p.tags || !p.tags.includes(currentFilter)) return false;
+          if (currentFilter === 'market' && currentMarketFilter !== 'all' && p.subRegion !== currentMarketFilter) {
+            return false;
+          }
         }
 
         if (currentSearch) {
@@ -1042,6 +1063,7 @@
         const regionBadge = REGION_LABELS[place.region] || 'ישראל';
 
         const tagBadges = (place.tags || []).map(tag => {
+          if (tag === 'market') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-900">🛒 שוק</span>`;
           if (tag === 'cafe') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-stone-100 text-espresso border border-stone-300">☕ בית קפה</span>`;
           if (tag === 'shabbat') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">☀️ שבת</span>`;
           if (tag === 'bakery') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-900">🥐 מאפייה</span>`;
